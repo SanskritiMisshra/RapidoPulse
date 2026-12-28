@@ -1,0 +1,18 @@
+{
+  "file_count": 3,
+  "files": {
+    "primary/rides_data.csv": {
+      "sha256": "3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777",
+      "size_bytes": 6998303
+    },
+    "secondary/README.md": {
+      "sha256": "17f030386001f1385723d7ebea81b439dace9d1badff311f26c59ee09f8e3e83",
+      "size_bytes": 4213
+    },
+    "secondary/Sheet_1 (Bookings Data).xlsx": {
+      "sha256": "e9df490fa8d90d83c327babef7010133ad52af8c23444c001d3666ccdea87530",
+      "size_bytes": 12302785
+    }
+  },
+  "root": "D:/RapidoPulse/data/raw"
+}

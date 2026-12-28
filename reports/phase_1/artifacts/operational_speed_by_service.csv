@@ -1,0 +1,6 @@
+service,completed_bookings,completed_median_speed_kmh,completed_mean_speed_kmh,completed_max_speed_kmh,completed_gt_60_count,completed_gt_60_pct,completed_gt_100_count,completed_lt_3_count,all_gt_60_count,all_gt_60_pct
+bike,13567,23.69,35.12,297.12,2055,15.15,879,613,2304,15.23
+auto,11114,23.48,34.78,297.24,1603,14.42,708,515,1803,14.63
+cab economy,9148,24.11,35.57,297.9,1442,15.76,635,427,1591,15.59
+parcel,6747,24.03,35.69,293.82,1000,14.82,436,305,1109,14.87
+bike lite,4388,24.08,35.5,299.82,677,15.43,286,197,752,15.4

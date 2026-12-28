@@ -1,0 +1,11 @@
+/// PostgreSQL host parameter (override via Power BI Desktop Parameters; credentials managed via Data Source Settings as rapidopulse_bi_ro)
+expression PgHost = "127.0.0.1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 11111111-1111-4111-8111-000000000001
+
+/// PostgreSQL port parameter
+expression PgPort = "5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 11111111-1111-4111-8111-000000000002
+
+/// PostgreSQL database name parameter
+expression PgDatabase = "rapidopulse" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 11111111-1111-4111-8111-000000000003

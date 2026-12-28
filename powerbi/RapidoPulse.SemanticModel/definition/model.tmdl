@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["PgHost","PgPort","PgDatabase","dim_date","dim_time","dim_service","dim_ride_status","dim_payment_method","dim_location","fact_rides","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_date
+ref table dim_time
+ref table dim_service
+ref table dim_ride_status
+ref table dim_payment_method
+ref table dim_location
+ref table fact_rides
+ref table _Measures
+
+ref cultureInfo en-US

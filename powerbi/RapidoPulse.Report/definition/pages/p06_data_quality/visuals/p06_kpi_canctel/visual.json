@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p06_kpi_canctel",
+  "position": {
+    "x": 1093,
+    "y": 116,
+    "z": 1000,
+    "width": 173,
+    "height": 82
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cancelled Rides with Telemetry"
+                }
+              },
+              "queryRef": "_Measures.Cancelled Rides with Telemetry"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cancelled w/ Telemetry'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

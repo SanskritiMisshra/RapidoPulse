@@ -1,0 +1,11 @@
+check_code,check_name,severity,expected_value,actual_value,status,details
+STAR-001,"Fact table exact row count matches staging (50,000)",CRITICAL,50000,50000,PASS,Verifies zero rows dropped or duplicated between staging.rides_cleaned and analytics.fact_rides.
+STAR-002,One fact row per ride_id and zero missing staging rides,CRITICAL,"uniq=50000, missing=0","uniq=50000, missing=0",PASS,Confirms strict 1:1 ride_id grain and complete anti-join coverage.
+STAR-003,Dimension key cardinalities match exact source domains (zero fabricated records),CRITICAL,"date=61, time=1440, svc=5, status=2, pay=5, loc=13364","date=61, time=1440, svc=5, status=2, pay=5, loc=13364",PASS,Verifies exact source cardinality; confirms no Cash/Card or extra service categories were fabricated.
+STAR-004,Zero orphan foreign keys across all 7 fact_rides FK columns,CRITICAL,0 orphans,0 orphans,PASS,Checks all 7 star-schema foreign key joins.
+STAR-005,No FLOAT or DOUBLE PRECISION columns in analytics schema,CRITICAL,0,0,PASS,Enforces exact NUMERIC and BIGINT paise types across all analytics tables and views.
+STAR-006,All 12 quality flags match staging.rides_cleaned row-for-row,CRITICAL,0 mismatches,0 mismatches,PASS,Exact row-by-row parity of all 12 quality flags between staging and fact_rides.
+STAR-007,Role-playing pickup and drop locality mapping matches staging row-for-row,CRITICAL,0 mismatches,0 mismatches,PASS,Verifies role-playing dim_location resolves pickup and drop independently with zero corruption.
+STAR-008,Partial-month handling in dim_date distinguishes July (31d) vs June (14d) & August (16d),HIGH,"complete=31, partial=30","complete=31, partial=30",PASS,Verifies complete vs partial calendar month flags in dim_date.
+STAR-009,Seven duplicate-generator base localities preserved and flagged in dim_location,HIGH,7 flagged base localities,7 flagged base localities,PASS,"Flags Kothanur, Ramamurthy Nagar, Banaswadi, Kalyan Nagar, HRBR Layout, Hulimavu, Gottigere."
+STAR-010,"Completed + Cancelled = 50,000 and Passenger + Parcel = 50,000 via views (zero fan-out)",CRITICAL,"status_sum=50000, line_sum=50000, daily_sum=50000, hourly_sum=50000, pickup_sum=50000, drop_sum=50000","status_sum=50000, line_sum=50000, daily_sum=50000, hourly_sum=50000, pickup_sum=50000, drop_sum=50000",PASS,Proves zero join fan-out or double counting across every analytical view.

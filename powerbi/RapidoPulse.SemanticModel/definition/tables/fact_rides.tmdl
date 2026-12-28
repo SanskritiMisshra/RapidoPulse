@@ -1,0 +1,256 @@
+table fact_rides
+	lineageTag: 22222222-0007-4000-8000-000000000001
+
+	column ride_id
+		dataType: string
+		isKey
+		lineageTag: 22222222-0007-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: ride_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column service_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: service_key
+
+	column status_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: status_key
+
+	column payment_method_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: payment_method_key
+
+	column pickup_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: pickup_location_key
+
+	column drop_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000017
+		summarizeBy: none
+		sourceColumn: drop_location_key
+
+	column distance_km
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: 22222222-0007-4000-8000-000000000018
+		summarizeBy: none
+		sourceColumn: distance_km
+
+	column duration_min
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 22222222-0007-4000-8000-000000000019
+		summarizeBy: none
+		sourceColumn: duration_min
+
+	column implied_speed_kmh
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: 22222222-0007-4000-8000-000000000020
+		summarizeBy: none
+		sourceColumn: implied_speed_kmh
+
+	column fare_per_km_inr
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: 22222222-0007-4000-8000-000000000021
+		summarizeBy: none
+		sourceColumn: fare_per_km_inr
+
+	column base_ride_charge_inr
+		dataType: decimal
+		isHidden
+		formatString: "INR "#,##0.00
+		lineageTag: 22222222-0007-4000-8000-000000000022
+		summarizeBy: none
+		sourceColumn: base_ride_charge_inr
+
+	column misc_charge_inr
+		dataType: decimal
+		isHidden
+		formatString: "INR "#,##0.00
+		lineageTag: 22222222-0007-4000-8000-000000000023
+		summarizeBy: none
+		sourceColumn: misc_charge_inr
+
+	column total_recorded_fare_inr
+		dataType: decimal
+		isHidden
+		formatString: "INR "#,##0.00
+		lineageTag: 22222222-0007-4000-8000-000000000024
+		summarizeBy: none
+		sourceColumn: total_recorded_fare_inr
+
+	column base_ride_charge_paise
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000025
+		summarizeBy: none
+		sourceColumn: base_ride_charge_paise
+
+	column misc_charge_paise
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000026
+		summarizeBy: none
+		sourceColumn: misc_charge_paise
+
+	column total_fare_paise
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0007-4000-8000-000000000027
+		summarizeBy: none
+		sourceColumn: total_fare_paise
+
+	column is_completed
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000028
+		summarizeBy: none
+		sourceColumn: is_completed
+
+	column is_cancelled
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000029
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+	column is_parcel_service
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000030
+		summarizeBy: none
+		sourceColumn: is_parcel_service
+
+	column is_speed_implausible
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000031
+		summarizeBy: none
+		sourceColumn: is_speed_implausible
+
+	column is_speed_gt_60_kmh
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000032
+		summarizeBy: none
+		sourceColumn: is_speed_gt_60_kmh
+
+	column is_speed_extreme_gt_100_kmh
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000033
+		summarizeBy: none
+		sourceColumn: is_speed_extreme_gt_100_kmh
+
+	column is_speed_low_lt_3_kmh
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000034
+		summarizeBy: none
+		sourceColumn: is_speed_low_lt_3_kmh
+
+	column is_self_loop_raw
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000035
+		summarizeBy: none
+		sourceColumn: is_self_loop_raw
+
+	column is_self_loop_base_locality
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000036
+		summarizeBy: none
+		sourceColumn: is_self_loop_base_locality
+
+	column is_cancelled_with_telemetry
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000037
+		summarizeBy: none
+		sourceColumn: is_cancelled_with_telemetry
+
+	column is_payment_literal_nan
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000038
+		summarizeBy: none
+		sourceColumn: is_payment_literal_nan
+
+	column has_total_fare_float_drift
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000039
+		summarizeBy: none
+		sourceColumn: has_total_fare_float_drift
+
+	column is_synthetic_suffix_source
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000040
+		summarizeBy: none
+		sourceColumn: is_synthetic_suffix_source
+
+	column is_synthetic_suffix_destination
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000041
+		summarizeBy: none
+		sourceColumn: is_synthetic_suffix_destination
+
+	column is_fare_per_km_extreme
+		dataType: boolean
+		lineageTag: 22222222-0007-4000-8000-000000000042
+		summarizeBy: none
+		sourceColumn: is_fare_per_km_extreme
+
+	partition fact_rides = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+				analytics_fact_rides = Source{[Schema="analytics",Item="fact_rides"]}[Data],
+				SelectedColumns = Table.SelectColumns(
+					analytics_fact_rides,
+					{
+						"ride_id", "date_key", "time_key", "service_key", "status_key",
+						"payment_method_key", "pickup_location_key", "drop_location_key",
+						"distance_km", "duration_min", "implied_speed_kmh", "fare_per_km_inr",
+						"base_ride_charge_inr", "misc_charge_inr", "total_recorded_fare_inr",
+						"base_ride_charge_paise", "misc_charge_paise", "total_fare_paise",
+						"is_completed", "is_cancelled", "is_parcel_service",
+						"is_speed_implausible", "is_speed_gt_60_kmh", "is_speed_extreme_gt_100_kmh",
+						"is_speed_low_lt_3_kmh", "is_self_loop_raw", "is_self_loop_base_locality",
+						"is_cancelled_with_telemetry", "is_payment_literal_nan",
+						"has_total_fare_float_drift", "is_synthetic_suffix_source",
+						"is_synthetic_suffix_destination", "is_fare_per_km_extreme"
+					}
+				)
+			in
+				SelectedColumns

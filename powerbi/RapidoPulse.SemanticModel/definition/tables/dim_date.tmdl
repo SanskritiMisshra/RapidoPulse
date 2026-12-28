@@ -1,0 +1,116 @@
+table dim_date
+	lineageTag: 22222222-0001-4000-8000-000000000001
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column actual_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 22222222-0001-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: actual_date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+	column day_name
+		dataType: string
+		lineageTag: 22222222-0001-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week_num
+
+	column month_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: 22222222-0001-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column year_month
+		dataType: string
+		lineageTag: 22222222-0001-4000-8000-000000000017
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000018
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column quarter_label
+		dataType: string
+		lineageTag: 22222222-0001-4000-8000-000000000019
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000020
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column iso_week_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 22222222-0001-4000-8000-000000000021
+		summarizeBy: none
+		sourceColumn: iso_week_num
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 22222222-0001-4000-8000-000000000022
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_complete_month
+		dataType: boolean
+		lineageTag: 22222222-0001-4000-8000-000000000023
+		summarizeBy: none
+		sourceColumn: is_complete_month
+
+	column month_completeness_label
+		dataType: string
+		lineageTag: 22222222-0001-4000-8000-000000000024
+		summarizeBy: none
+		sourceColumn: month_completeness_label
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+				analytics_dim_date = Source{[Schema="analytics",Item="dim_date"]}[Data]
+			in
+				analytics_dim_date

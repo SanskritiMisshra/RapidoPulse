@@ -1,0 +1,1785 @@
+{
+  "file_audit": {
+    "dataset_role": "primary",
+    "directory": "D:/RapidoPulse/data/raw/primary",
+    "duplicate_file_groups": [],
+    "file_count": 1,
+    "files": [
+      {
+        "bom": null,
+        "column_count": 13,
+        "columns": [
+          "services",
+          "date",
+          "time",
+          "ride_status",
+          "source",
+          "destination",
+          "duration",
+          "ride_id",
+          "distance",
+          "ride_charge",
+          "misc_charge",
+          "total_fare",
+          "payment_method"
+        ],
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "file_name": "rides_data.csv",
+        "format": "csv",
+        "line_ending": "CRLF",
+        "read_errors": [],
+        "relative_path": "rides_data.csv",
+        "row_count": 50000,
+        "sha256": "3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777",
+        "sheet_names": null,
+        "sheet_profiles": null,
+        "size_bytes": 6998303,
+        "size_mb": 6.6741
+      }
+    ],
+    "has_read_errors": false,
+    "total_size_bytes": 6998303
+  },
+  "financial_audit": {
+    "by_payment_method": [
+      {
+        "completed_rides": 11225,
+        "gross_total_fare": 6131641.87,
+        "mean_total_fare": 546.25,
+        "median_total_fare": 542.86,
+        "payment_method": "Amazon Pay",
+        "share_of_completed_pct": 24.96,
+        "share_of_gross_fare_pct": 24.91
+      },
+      {
+        "completed_rides": 11268,
+        "gross_total_fare": 6171005.26,
+        "mean_total_fare": 547.66,
+        "median_total_fare": 549.04,
+        "payment_method": "GPay",
+        "share_of_completed_pct": 25.06,
+        "share_of_gross_fare_pct": 25.07
+      },
+      {
+        "completed_rides": 11315,
+        "gross_total_fare": 6201171.55,
+        "mean_total_fare": 548.05,
+        "median_total_fare": 544.18,
+        "payment_method": "Paytm",
+        "share_of_completed_pct": 25.16,
+        "share_of_gross_fare_pct": 25.19
+      },
+      {
+        "completed_rides": 11156,
+        "gross_total_fare": 6109164.37,
+        "mean_total_fare": 547.61,
+        "median_total_fare": 542.78,
+        "payment_method": "QR scan",
+        "share_of_completed_pct": 24.81,
+        "share_of_gross_fare_pct": 24.82
+      }
+    ],
+    "by_service": [
+      {
+        "cancellation_rate_pct": 9.84,
+        "cancelled_rides": 1213,
+        "completed_rides": 11114,
+        "fare_distance_pearson_r": -0.013079,
+        "gross_total_fare": 6099731.32,
+        "max_total_fare": 1047.77,
+        "mean_distance_km": 25.53,
+        "mean_duration_min": 65.04,
+        "mean_misc_charge": 24.93,
+        "mean_ride_charge": 523.9,
+        "mean_total_fare": 548.83,
+        "median_fare_per_km": 21.39,
+        "median_total_fare": 549.96,
+        "min_total_fare": 51.08,
+        "service": "auto",
+        "share_of_gross_fare_pct": 24.78,
+        "std_total_fare": 276.58,
+        "total_rides": 12327
+      },
+      {
+        "cancellation_rate_pct": 10.32,
+        "cancelled_rides": 1561,
+        "completed_rides": 13567,
+        "fare_distance_pearson_r": -0.009747,
+        "gross_total_fare": 7432783.95,
+        "max_total_fare": 1047.8,
+        "mean_distance_km": 25.35,
+        "mean_duration_min": 64.04,
+        "mean_misc_charge": 24.98,
+        "mean_ride_charge": 522.88,
+        "mean_total_fare": 547.86,
+        "median_fare_per_km": 21.62,
+        "median_total_fare": 542.43,
+        "min_total_fare": 53.75,
+        "service": "bike",
+        "share_of_gross_fare_pct": 30.2,
+        "std_total_fare": 275.42,
+        "total_rides": 15128
+      },
+      {
+        "cancellation_rate_pct": 10.16,
+        "cancelled_rides": 496,
+        "completed_rides": 4388,
+        "fare_distance_pearson_r": -0.013331,
+        "gross_total_fare": 2387720.59,
+        "max_total_fare": 1048.73,
+        "mean_distance_km": 25.65,
+        "mean_duration_min": 63.97,
+        "mean_misc_charge": 24.85,
+        "mean_ride_charge": 519.29,
+        "mean_total_fare": 544.15,
+        "median_fare_per_km": 21.48,
+        "median_total_fare": 540.37,
+        "min_total_fare": 58.37,
+        "service": "bike lite",
+        "share_of_gross_fare_pct": 9.7,
+        "std_total_fare": 273.4,
+        "total_rides": 4884
+      },
+      {
+        "cancellation_rate_pct": 10.33,
+        "cancelled_rides": 1054,
+        "completed_rides": 9148,
+        "fare_distance_pearson_r": 0.003244,
+        "gross_total_fare": 5006233.04,
+        "max_total_fare": 1044.48,
+        "mean_distance_km": 25.5,
+        "mean_duration_min": 64.18,
+        "mean_misc_charge": 24.77,
+        "mean_ride_charge": 522.48,
+        "mean_total_fare": 547.25,
+        "median_fare_per_km": 21.62,
+        "median_total_fare": 545.35,
+        "min_total_fare": 52.53,
+        "service": "cab economy",
+        "share_of_gross_fare_pct": 20.34,
+        "std_total_fare": 273.76,
+        "total_rides": 10202
+      },
+      {
+        "cancellation_rate_pct": 9.55,
+        "cancelled_rides": 712,
+        "completed_rides": 6747,
+        "fare_distance_pearson_r": 0.013953,
+        "gross_total_fare": 3686514.15,
+        "max_total_fare": 1048.8,
+        "mean_distance_km": 25.65,
+        "mean_duration_min": 64.42,
+        "mean_misc_charge": 25.34,
+        "mean_ride_charge": 521.06,
+        "mean_total_fare": 546.39,
+        "median_fare_per_km": 21.64,
+        "median_total_fare": 543.79,
+        "min_total_fare": 50.58,
+        "service": "parcel",
+        "share_of_gross_fare_pct": 14.98,
+        "std_total_fare": 274.97,
+        "total_rides": 7459
+      }
+    ],
+    "overall_plausibility": {
+      "completed_valid_rows": 44964,
+      "fare_per_km_stats": {
+        "max": 995.8,
+        "mean": 43.76,
+        "median": 21.54,
+        "min": 1.19,
+        "p05": 4.26,
+        "p25": 12.0,
+        "p75": 41.51,
+        "p95": 159.55,
+        "rows_gt_100_per_km": 4164,
+        "rows_lt_5_per_km": 3050
+      },
+      "fare_per_min_stats": {
+        "max": 102.5,
+        "mean": 12.71,
+        "median": 8.5,
+        "min": 0.45
+      },
+      "misc_charge_vs_ride_charge_pearson_r": -0.000794,
+      "ride_charge_vs_distance_pearson_r": -0.004698,
+      "ride_charge_vs_distance_spearman_rho": -0.004784,
+      "total_fare_vs_distance_pearson_r": -0.004726,
+      "total_fare_vs_distance_spearman_rho": -0.00483,
+      "total_fare_vs_duration_pearson_r": -0.013001,
+      "total_fare_vs_duration_spearman_rho": -0.013011
+    },
+    "platform_revenue_governance": {
+      "cancellation_fee_present": false,
+      "commission_or_take_rate_present": false,
+      "currency_assumption": "INR (assumed from Bangalore context; not explicitly encoded in schema)",
+      "currency_column_present": false,
+      "defensible_metric_label": "Gross Completed Booking Value / Gross Fare Value (NOT Rapido Net Revenue)",
+      "driver_payout_present": false,
+      "gst_or_tax_breakdown_present": false,
+      "promo_discount_or_subsidy_present": false
+    },
+    "reconciliation": {
+      "aggregate_abs_diff": 0.0,
+      "cancelled_rows_with_any_fare": 0,
+      "completed_rows_evaluated": 44964,
+      "exact_float_zero_diff_rows": 39837,
+      "exceeding_0_01_rows": 0,
+      "max_abs_row_diff": 2.2737367544323206e-13,
+      "sum_misc_charge": 1122494.27,
+      "sum_ride_charge": 23490488.78,
+      "sum_ride_plus_misc": 24612983.05,
+      "sum_total_fare": 24612983.05,
+      "within_0_01_currency_unit_rows": 44964,
+      "within_1e9_tolerance_rows": 44964
+    }
+  },
+  "geographic_audit": {
+    "coordinate_columns_present": [],
+    "destination_case_collisions": 0,
+    "destination_whitespace_issues": 0,
+    "distinct_drop_locations": 12977,
+    "distinct_od_routes": 49993,
+    "distinct_pickup_locations": 12982,
+    "distinct_total_locations_union": 13364,
+    "drop_frequency_stats": {
+      "max": 23,
+      "mean": 3.85,
+      "median": 4.0,
+      "min": 1
+    },
+    "drop_only_locations": 382,
+    "external_geocoding_required": true,
+    "has_coordinates": false,
+    "max_rides_on_single_route": 2,
+    "non_bangalore_synthetic_suffix_evidence": {
+      "Arc": {
+        "destination_rows": 542,
+        "distinct_locations": 151,
+        "source_rows": 519
+      },
+      "Cove": {
+        "destination_rows": 555,
+        "distinct_locations": 152,
+        "source_rows": 576
+      },
+      "Cut": {
+        "destination_rows": 544,
+        "distinct_locations": 152,
+        "source_rows": 543
+      },
+      "Cutting": {
+        "destination_rows": 539,
+        "distinct_locations": 152,
+        "source_rows": 548
+      },
+      "Dam": {
+        "destination_rows": 550,
+        "distinct_locations": 152,
+        "source_rows": 543
+      },
+      "Harbor": {
+        "destination_rows": 560,
+        "distinct_locations": 152,
+        "source_rows": 624
+      },
+      "Mews": {
+        "destination_rows": 545,
+        "distinct_locations": 152,
+        "source_rows": 573
+      },
+      "Pass": {
+        "destination_rows": 565,
+        "distinct_locations": 152,
+        "source_rows": 604
+      },
+      "Pointe": {
+        "destination_rows": 549,
+        "distinct_locations": 152,
+        "source_rows": 524
+      },
+      "Ridge": {
+        "destination_rows": 547,
+        "distinct_locations": 152,
+        "source_rows": 557
+      },
+      "Valley": {
+        "destination_rows": 570,
+        "distinct_locations": 152,
+        "source_rows": 541
+      },
+      "Works": {
+        "destination_rows": 485,
+        "distinct_locations": 152,
+        "source_rows": 569
+      }
+    },
+    "pickup_frequency_stats": {
+      "max": 23,
+      "mean": 3.85,
+      "median": 4.0,
+      "min": 1
+    },
+    "pickup_only_locations": 387,
+    "repeat_route_distance_consistency": {
+      "max_within_route_distance_range_km": 41.43,
+      "mean_within_route_distance_range_km": 22.75,
+      "mean_within_route_distance_std_km": 16.09,
+      "routes_with_2plus_rides": 7,
+      "sample_inconsistent_routes": [
+        {
+          "max_km": 49.94,
+          "min_km": 8.51,
+          "range_km": 41.43,
+          "rides": 2,
+          "route": "Anekal Woods -> Yelahanka Complex"
+        },
+        {
+          "max_km": 41.33,
+          "min_km": 5.92,
+          "range_km": 35.41,
+          "rides": 2,
+          "route": "Jayanagar Cut -> Yelahanka Landing"
+        },
+        {
+          "max_km": 49.12,
+          "min_km": 17.15,
+          "range_km": 31.97,
+          "rides": 2,
+          "route": "Kundalahalli 6th Stage -> Gottigere 5th Stage"
+        },
+        {
+          "max_km": 23.65,
+          "min_km": 5.57,
+          "range_km": 18.08,
+          "rides": 2,
+          "route": "Naganathapura Close -> Koramangala 7th Block Vista"
+        },
+        {
+          "max_km": 35.22,
+          "min_km": 17.88,
+          "range_km": 17.34,
+          "rides": 2,
+          "route": "Magadi Road 5th Stage -> Rachenahalli Landing"
+        }
+      ]
+    },
+    "routes_appearing_once": 49986,
+    "routes_appearing_once_pct": 99.99,
+    "row_count": 50000,
+    "same_od_distance_stats": {
+      "max_km": 46.92,
+      "mean_km": 34.08,
+      "median_km": 32.18,
+      "min_km": 25.04
+    },
+    "same_source_and_destination_count": 4,
+    "same_source_and_destination_pct": 0.008,
+    "shared_pickup_and_drop_locations": 12595,
+    "source_case_collisions": 0,
+    "source_whitespace_issues": 0,
+    "theoretical_max_od_pairs": 168467414,
+    "top_drop_locations": [
+      {
+        "count": 23,
+        "location": "Gottigere Landing",
+        "pct_of_rows": 0.046
+      },
+      {
+        "count": 20,
+        "location": "Gottigere Square",
+        "pct_of_rows": 0.04
+      },
+      {
+        "count": 17,
+        "location": "Kudlu Square",
+        "pct_of_rows": 0.034
+      },
+      {
+        "count": 17,
+        "location": "HRBR Layout Drive",
+        "pct_of_rows": 0.034
+      },
+      {
+        "count": 16,
+        "location": "Hulimavu Drive",
+        "pct_of_rows": 0.032
+      },
+      {
+        "count": 16,
+        "location": "Harohalli Landing",
+        "pct_of_rows": 0.032
+      },
+      {
+        "count": 16,
+        "location": "Gottigere 6th Block",
+        "pct_of_rows": 0.032
+      },
+      {
+        "count": 15,
+        "location": "Kalyan Nagar Trail",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Hulimavu Square",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "HRBR Layout Square",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Kadubeesanahalli Square",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Ramamurthy Nagar 6th Block",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Gottigere District",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 14,
+        "location": "Hulimavu Esplanade",
+        "pct_of_rows": 0.028
+      },
+      {
+        "count": 14,
+        "location": "Kudlu Gate Landing",
+        "pct_of_rows": 0.028
+      }
+    ],
+    "top_location_suffixes": {
+      "1st Stage": 146,
+      "2nd Block": 146,
+      "2nd Stage": 322,
+      "3rd Block": 146,
+      "3rd Stage": 146,
+      "4th Block": 233,
+      "4th Stage": 146,
+      "5th Block": 146,
+      "5th Stage": 146,
+      "6th Block": 234,
+      "6th Stage": 146,
+      "Alcove": 146,
+      "Arcade": 146,
+      "Area": 146,
+      "Bay": 146,
+      "Boulevard": 146,
+      "Bridge": 146,
+      "Circle": 146,
+      "Close": 146,
+      "Colony": 146
+    },
+    "top_pickup_locations": [
+      {
+        "count": 23,
+        "location": "Kothanur Landing",
+        "pct_of_rows": 0.046
+      },
+      {
+        "count": 20,
+        "location": "Vijayanagar Square",
+        "pct_of_rows": 0.04
+      },
+      {
+        "count": 20,
+        "location": "Banaswadi Landing",
+        "pct_of_rows": 0.04
+      },
+      {
+        "count": 19,
+        "location": "HRBR Layout Landing",
+        "pct_of_rows": 0.038
+      },
+      {
+        "count": 18,
+        "location": "Ramamurthy Nagar Landing",
+        "pct_of_rows": 0.036
+      },
+      {
+        "count": 17,
+        "location": "Banaswadi Square",
+        "pct_of_rows": 0.034
+      },
+      {
+        "count": 16,
+        "location": "HRBR Layout Square",
+        "pct_of_rows": 0.032
+      },
+      {
+        "count": 15,
+        "location": "Kalyan Nagar Landing",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Chokkanahalli Landing",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Kothanur 6th Block",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 15,
+        "location": "Kalyan Nagar Close",
+        "pct_of_rows": 0.03
+      },
+      {
+        "count": 14,
+        "location": "HRBR Layout Bay",
+        "pct_of_rows": 0.028
+      },
+      {
+        "count": 14,
+        "location": "HRBR Layout Cutting",
+        "pct_of_rows": 0.028
+      },
+      {
+        "count": 14,
+        "location": "Kothanur Colony",
+        "pct_of_rows": 0.028
+      },
+      {
+        "count": 14,
+        "location": "Kothanur Square",
+        "pct_of_rows": 0.028
+      }
+    ],
+    "top_routes": [
+      {
+        "count": 2,
+        "route": "Jayanagar Cut -> Yelahanka Landing"
+      },
+      {
+        "count": 2,
+        "route": "Naganathapura Close -> Koramangala 7th Block Vista"
+      },
+      {
+        "count": 2,
+        "route": "Basaveshwaranagar Place -> Kalena Agrahara Fork"
+      },
+      {
+        "count": 2,
+        "route": "Kundalahalli 6th Stage -> Gottigere 5th Stage"
+      },
+      {
+        "count": 2,
+        "route": "Magadi Road 5th Stage -> Rachenahalli Landing"
+      },
+      {
+        "count": 2,
+        "route": "HSR Layout Crescent -> Tavarekere View"
+      },
+      {
+        "count": 2,
+        "route": "Anekal Woods -> Yelahanka Complex"
+      },
+      {
+        "count": 1,
+        "route": "Balagere Harbor -> Harohalli Nagar"
+      },
+      {
+        "count": 1,
+        "route": "Basavanagudi 3rd Block -> Bikasipura 1st Stage"
+      },
+      {
+        "count": 1,
+        "route": "Babusapalya Cove -> Kothaguda Terrace"
+      },
+      {
+        "count": 1,
+        "route": "Mahadevapura Mews -> Kanakapura Arc"
+      },
+      {
+        "count": 1,
+        "route": "Ganganagar Cove -> Basaveshwaranagar Colony"
+      },
+      {
+        "count": 1,
+        "route": "HSR Layout Area -> JP Nagar Viewpoint"
+      },
+      {
+        "count": 1,
+        "route": "Arekere Heights -> Dooravani Nagar Pointe"
+      },
+      {
+        "count": 1,
+        "route": "Electronic City Village -> Ganganagar Station"
+      }
+    ]
+  },
+  "quality_audit": {
+    "category_consistency": {
+      "missing_expected_services": [],
+      "payment_method_contains_cash": false,
+      "payment_methods_case_collisions": 0,
+      "payment_methods_observed": [
+        "Amazon Pay",
+        "GPay",
+        "Paytm",
+        "QR scan"
+      ],
+      "services_case_collisions": 0,
+      "services_observed": [
+        "auto",
+        "bike",
+        "bike lite",
+        "cab economy",
+        "parcel"
+      ],
+      "statuses_observed": [
+        "cancelled",
+        "completed"
+      ],
+      "unexpected_payment_methods": [],
+      "unexpected_services": [],
+      "unexpected_statuses": []
+    },
+    "cross_field_rules": {
+      "cancelled_rows": 5036,
+      "cancelled_with_non_null_distance": 5036,
+      "cancelled_with_non_null_duration": 5036,
+      "cancelled_with_non_null_misc_charge": 0,
+      "cancelled_with_non_null_payment_method": 0,
+      "cancelled_with_non_null_ride_charge": 0,
+      "cancelled_with_non_null_total_fare": 0,
+      "cancelled_with_raw_literal_nan_payment": 5036,
+      "completed_missing_misc_charge": 0,
+      "completed_missing_payment_method": 0,
+      "completed_missing_ride_charge": 0,
+      "completed_missing_total_fare": 0,
+      "completed_rows": 44964,
+      "same_source_and_destination_rows": 4
+    },
+    "duplicates": {
+      "duplicate_ride_ids": 0,
+      "duplicate_rows_excluding_ride_id": 0,
+      "exact_full_row_duplicates": 0,
+      "ride_id_format_non_compliant": 0
+    },
+    "float_precision_artifacts": {
+      "distance": {
+        "rows_with_gt_2_decimal_places": 0,
+        "sample_values": []
+      },
+      "misc_charge": {
+        "rows_with_gt_2_decimal_places": 0,
+        "sample_values": []
+      },
+      "ride_charge": {
+        "rows_with_gt_2_decimal_places": 0,
+        "sample_values": []
+      },
+      "total_fare": {
+        "rows_with_gt_2_decimal_places": 10671,
+        "sample_values": [
+          "364.34999999999997",
+          "161.26999999999998",
+          "216.14999999999998",
+          "494.59999999999997",
+          "459.69000000000005"
+        ]
+      }
+    },
+    "kinematic_plausibility": {
+      "by_service": {
+        "auto": {
+          "count": 12327,
+          "gt_100_kmh_count": 796,
+          "gt_60_kmh_count": 1803,
+          "gt_60_kmh_pct": 14.63,
+          "lt_3_kmh_count": 565,
+          "max_kmh": 297.24,
+          "mean_kmh": 35.01,
+          "median_kmh": 23.6,
+          "min_kmh": 0.54,
+          "p95_kmh": 113.19
+        },
+        "bike": {
+          "count": 15128,
+          "gt_100_kmh_count": 990,
+          "gt_60_kmh_count": 2304,
+          "gt_60_kmh_pct": 15.23,
+          "lt_3_kmh_count": 698,
+          "max_kmh": 297.12,
+          "mean_kmh": 35.25,
+          "median_kmh": 23.81,
+          "min_kmh": 0.54,
+          "p95_kmh": 113.28
+        },
+        "bike lite": {
+          "count": 4884,
+          "gt_100_kmh_count": 320,
+          "gt_60_kmh_count": 752,
+          "gt_60_kmh_pct": 15.4,
+          "lt_3_kmh_count": 216,
+          "max_kmh": 299.82,
+          "mean_kmh": 35.44,
+          "median_kmh": 24.13,
+          "min_kmh": 0.55,
+          "p95_kmh": 111.68
+        },
+        "cab economy": {
+          "count": 10202,
+          "gt_100_kmh_count": 703,
+          "gt_60_kmh_count": 1591,
+          "gt_60_kmh_pct": 15.59,
+          "lt_3_kmh_count": 471,
+          "max_kmh": 299.1,
+          "mean_kmh": 35.44,
+          "median_kmh": 23.98,
+          "min_kmh": 0.57,
+          "p95_kmh": 115.46
+        },
+        "parcel": {
+          "count": 7459,
+          "gt_100_kmh_count": 484,
+          "gt_60_kmh_count": 1109,
+          "gt_60_kmh_pct": 14.87,
+          "lt_3_kmh_count": 347,
+          "max_kmh": 293.82,
+          "mean_kmh": 35.66,
+          "median_kmh": 24.06,
+          "min_kmh": 0.55,
+          "p95_kmh": 114.36
+        }
+      },
+      "distance_duration_pearson_r": 0.008928,
+      "max_speed_kmh": 299.82,
+      "mean_speed_kmh": 35.31,
+      "median_speed_kmh": 23.85,
+      "min_speed_kmh": 0.54,
+      "p95_speed_kmh": 113.81,
+      "rows_speed_gt_100_kmh": 3293,
+      "rows_speed_gt_100_kmh_pct": 6.59,
+      "rows_speed_gt_60_kmh": 7559,
+      "rows_speed_gt_60_kmh_pct": 15.12,
+      "rows_speed_gt_80_kmh": 4936,
+      "rows_speed_gt_80_kmh_pct": 9.87,
+      "rows_speed_lt_3_kmh": 2297,
+      "rows_speed_lt_3_kmh_pct": 4.59,
+      "valid_rows": 50000
+    },
+    "missingness_by_column": {
+      "date": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "destination": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "distance": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "duration": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "misc_charge": {
+        "pandas_na_count": 5036,
+        "pandas_na_pct": 10.072,
+        "raw_empty_string_count": 5036,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "payment_method": {
+        "pandas_na_count": 5036,
+        "pandas_na_pct": 10.072,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {
+          "nan": 5036
+        },
+        "raw_literal_null_count": 5036,
+        "whitespace_padded_count": 0
+      },
+      "ride_charge": {
+        "pandas_na_count": 5036,
+        "pandas_na_pct": 10.072,
+        "raw_empty_string_count": 5036,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "ride_id": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "ride_status": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "services": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "source": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "time": {
+        "pandas_na_count": 0,
+        "pandas_na_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      },
+      "total_fare": {
+        "pandas_na_count": 5036,
+        "pandas_na_pct": 10.072,
+        "raw_empty_string_count": 5036,
+        "raw_literal_null_breakdown": {},
+        "raw_literal_null_count": 0,
+        "whitespace_padded_count": 0
+      }
+    },
+    "numeric_checks": {
+      "distance": {
+        "count": 50000,
+        "iqr": 24.6,
+        "iqr_1_5_high": 0,
+        "iqr_1_5_low": 0,
+        "iqr_1_5_lower_fence": -23.64,
+        "iqr_1_5_upper_fence": 74.76,
+        "iqr_3_0_extreme": 0,
+        "negative_count": 0,
+        "q1": 13.26,
+        "q3": 37.86,
+        "zero_count": 0,
+        "zscore_gt_3": 0
+      },
+      "duration": {
+        "count": 50000,
+        "iqr": 55.0,
+        "iqr_1_5_high": 0,
+        "iqr_1_5_low": 0,
+        "iqr_1_5_lower_fence": -45.5,
+        "iqr_1_5_upper_fence": 174.5,
+        "iqr_3_0_extreme": 0,
+        "negative_count": 0,
+        "q1": 37.0,
+        "q3": 92.0,
+        "zero_count": 0,
+        "zscore_gt_3": 0
+      },
+      "misc_charge": {
+        "count": 44964,
+        "iqr": 25.11,
+        "iqr_1_5_high": 0,
+        "iqr_1_5_low": 0,
+        "iqr_1_5_lower_fence": -25.265,
+        "iqr_1_5_upper_fence": 75.175,
+        "iqr_3_0_extreme": 0,
+        "negative_count": 0,
+        "q1": 12.4,
+        "q3": 37.51,
+        "zero_count": 8,
+        "zscore_gt_3": 0
+      },
+      "ride_charge": {
+        "count": 44964,
+        "iqr": 475.71,
+        "iqr_1_5_high": 0,
+        "iqr_1_5_low": 0,
+        "iqr_1_5_lower_fence": -429.9075,
+        "iqr_1_5_upper_fence": 1472.9325,
+        "iqr_3_0_extreme": 0,
+        "negative_count": 0,
+        "q1": 283.6575,
+        "q3": 759.3675,
+        "zero_count": 0,
+        "zscore_gt_3": 0
+      },
+      "total_fare": {
+        "count": 44964,
+        "iqr": 476.5825,
+        "iqr_1_5_high": 0,
+        "iqr_1_5_low": 0,
+        "iqr_1_5_lower_fence": -405.9538,
+        "iqr_1_5_upper_fence": 1500.3763,
+        "iqr_3_0_extreme": 0,
+        "negative_count": 0,
+        "q1": 308.92,
+        "q3": 785.5025,
+        "zero_count": 0,
+        "zscore_gt_3": 0
+      }
+    },
+    "row_count": 50000,
+    "temporal_validity": {
+      "dates_after_kaggle_publication_2024_08_16": 0,
+      "invalid_dates": 0,
+      "invalid_timestamps": 0
+    }
+  },
+  "raw_immutability_check": {
+    "is_intact": true,
+    "missing_files": [],
+    "modified_files": [],
+    "unexpected_files": [],
+    "verified_file_count": 3
+  },
+  "schema_audit": {
+    "candidate_foreign_keys_or_dimensions": [
+      {
+        "column": "services",
+        "distinct_values": 5,
+        "role": "dimension_lookup_candidate"
+      },
+      {
+        "column": "ride_status",
+        "distinct_values": 2,
+        "role": "dimension_lookup_candidate"
+      },
+      {
+        "column": "source",
+        "distinct_values": 12982,
+        "role": "dimension_lookup_candidate"
+      },
+      {
+        "column": "destination",
+        "distinct_values": 12977,
+        "role": "dimension_lookup_candidate"
+      },
+      {
+        "column": "payment_method",
+        "distinct_values": 4,
+        "role": "dimension_lookup_candidate"
+      }
+    ],
+    "candidate_primary_keys": [
+      "ride_id"
+    ],
+    "categorical_columns": [
+      "services",
+      "ride_status",
+      "source",
+      "destination",
+      "ride_id",
+      "payment_method"
+    ],
+    "column_count": 13,
+    "columns": [
+      {
+        "ambiguity_note": "Mixes passenger transport with parcel delivery.",
+        "column_name": "services",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 5,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "auto",
+          "bike",
+          "bike lite",
+          "cab economy",
+          "parcel"
+        ],
+        "semantic_role": "categorical_low_cardinality",
+        "uniqueness_ratio": 0.0001,
+        "unit_or_currency_assumption": "categorical_label",
+        "value_distribution": {
+          "auto": {
+            "count": 12327,
+            "pct_of_rows": 24.654
+          },
+          "bike": {
+            "count": 15128,
+            "pct_of_rows": 30.256
+          },
+          "bike lite": {
+            "count": 4884,
+            "pct_of_rows": 9.768
+          },
+          "cab economy": {
+            "count": 10202,
+            "pct_of_rows": 20.404
+          },
+          "parcel": {
+            "count": 7459,
+            "pct_of_rows": 14.918
+          }
+        },
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Timezone unspecified (assumed IST/Asia/Kolkata).",
+        "column_name": "date",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 61,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "2024-06-21",
+          "2024-06-23",
+          "2024-06-24",
+          "2024-06-26",
+          "2024-06-28"
+        ],
+        "semantic_role": "date",
+        "uniqueness_ratio": 0.00122,
+        "unit_or_currency_assumption": "ISO-8601 YYYY-MM-DD",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Published doc states HH:MM:SS; raw data contains constant microsecond suffix.",
+        "column_name": "time",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 49363,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "00:26:44.542646",
+          "00:57:02.542646",
+          "01:00:58.542646",
+          "01:01:29.542646",
+          "01:09:16.542646"
+        ],
+        "semantic_role": "time",
+        "uniqueness_ratio": 0.98726,
+        "unit_or_currency_assumption": "HH:MM:SS.ffffff",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Only 'completed'/'cancelled'; lacks actor attribution (customer vs driver) or no-driver status.",
+        "column_name": "ride_status",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 2,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "cancelled",
+          "completed"
+        ],
+        "semantic_role": "categorical_low_cardinality",
+        "uniqueness_ratio": 4e-05,
+        "unit_or_currency_assumption": "categorical_label",
+        "value_distribution": {
+          "cancelled": {
+            "count": 5036,
+            "pct_of_rows": 10.072
+          },
+          "completed": {
+            "count": 44964,
+            "pct_of_rows": 89.928
+          }
+        },
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Synthetic locality + suffix combinations; no coordinates or standardized zone ID.",
+        "column_name": "source",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 12982,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "Arekere Heights",
+          "Babusapalya Cove",
+          "Balagere 1st Stage",
+          "Balagere Harbor",
+          "Banashankari Viewpoint"
+        ],
+        "semantic_role": "categorical_high_cardinality",
+        "uniqueness_ratio": 0.25964,
+        "unit_or_currency_assumption": "free_text_location",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Synthetic locality + suffix combinations; no coordinates or standardized zone ID.",
+        "column_name": "destination",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 12977,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "Agara Mews",
+          "Attibele Plaza",
+          "Avalahalli Cove",
+          "Bagalur Lane",
+          "Basaveshwaranagar Colony"
+        ],
+        "semantic_role": "categorical_high_cardinality",
+        "uniqueness_ratio": 0.25954,
+        "unit_or_currency_assumption": "free_text_location",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Populated for cancelled rides; statistically independent of distance.",
+        "column_name": "duration",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 110,
+        "numeric_summary": {
+          "max": 119.0,
+          "mean": 64.3201,
+          "median": 64.0,
+          "min": 10.0,
+          "p05": 15.0,
+          "p25": 37.0,
+          "p75": 92.0,
+          "p95": 114.0,
+          "std": 31.8523
+        },
+        "pandas_dtype": "int64",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "104",
+          "105",
+          "11",
+          "112",
+          "114"
+        ],
+        "semantic_role": "numeric_discrete",
+        "uniqueness_ratio": 0.0022,
+        "unit_or_currency_assumption": "minutes (assumed from Kaggle card)",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "No customer_id or driver_id present.",
+        "column_name": "ride_id",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 50000,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "RD0256680118366791",
+          "RD0654632158879742",
+          "RD0988431403518514",
+          "RD1055432783395596",
+          "RD1117035760652729"
+        ],
+        "semantic_role": "identifier_candidate_pk",
+        "uniqueness_ratio": 1.0,
+        "unit_or_currency_assumption": "string identifier (^RD\\d{16}$)",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Populated for cancelled rides; independent of OD pair, duration, and fare.",
+        "column_name": "distance",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 4901,
+        "numeric_summary": {
+          "max": 50.0,
+          "mean": 25.5282,
+          "median": 25.46,
+          "min": 1.0,
+          "p05": 3.41,
+          "p25": 13.26,
+          "p75": 37.86,
+          "p95": 47.55,
+          "std": 14.1771
+        },
+        "pandas_dtype": "float64",
+        "pandas_null_count": 0,
+        "pandas_null_pct": 0.0,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "10.31",
+          "12.8",
+          "15.18",
+          "16.61",
+          "17.52"
+        ],
+        "semantic_role": "numeric_continuous",
+        "uniqueness_ratio": 0.09802,
+        "unit_or_currency_assumption": "kilometers (assumed from Kaggle card)",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Null for cancelled rides; independent of distance, duration, and service tier.",
+        "column_name": "ride_charge",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 35870,
+        "numeric_summary": {
+          "max": 999.96,
+          "mean": 522.4288,
+          "median": 520.03,
+          "min": 50.03,
+          "p05": 97.4,
+          "p25": 283.6575,
+          "p75": 759.3675,
+          "p95": 951.984,
+          "std": 274.726
+        },
+        "pandas_dtype": "float64",
+        "pandas_null_count": 5036,
+        "pandas_null_pct": 10.072,
+        "raw_empty_string_count": 5036,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "105.99",
+          "131.29",
+          "147.64",
+          "164.02",
+          "177.7"
+        ],
+        "semantic_role": "numeric_continuous",
+        "uniqueness_ratio": 0.7174,
+        "unit_or_currency_assumption": "INR (assumed; currency not encoded)",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Described as tolls/surcharges; uniform 0-50 regardless of service or route.",
+        "column_name": "misc_charge",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 5001,
+        "numeric_summary": {
+          "max": 50.0,
+          "mean": 24.9643,
+          "median": 25.07,
+          "min": 0.0,
+          "p05": 2.51,
+          "p25": 12.4,
+          "p75": 37.51,
+          "p95": 47.49,
+          "std": 14.4594
+        },
+        "pandas_dtype": "float64",
+        "pandas_null_count": 5036,
+        "pandas_null_pct": 10.072,
+        "raw_empty_string_count": 5036,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "1.91",
+          "13.24",
+          "14.11",
+          "14.13",
+          "14.95"
+        ],
+        "semantic_role": "numeric_continuous",
+        "uniqueness_ratio": 0.10002,
+        "unit_or_currency_assumption": "INR (assumed; currency not encoded)",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Gross customer fare (ride_charge + misc_charge), NOT Rapido net revenue.",
+        "column_name": "total_fare",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 37414,
+        "numeric_summary": {
+          "max": 1048.8,
+          "mean": 547.3931,
+          "median": 544.92,
+          "min": 50.58,
+          "p05": 121.99,
+          "p25": 308.92,
+          "p75": 785.5025,
+          "p95": 976.4285,
+          "std": 275.0948
+        },
+        "pandas_dtype": "float64",
+        "pandas_null_count": 5036,
+        "pandas_null_pct": 10.072,
+        "raw_empty_string_count": 5036,
+        "raw_literal_null_token_count": 0,
+        "raw_literal_null_tokens": {},
+        "row_count": 50000,
+        "sample_values": [
+          "110.1",
+          "116.46",
+          "119.69",
+          "161.26999999999998",
+          "172.29"
+        ],
+        "semantic_role": "numeric_continuous",
+        "uniqueness_ratio": 0.74828,
+        "unit_or_currency_assumption": "INR (assumed; currency not encoded)",
+        "value_distribution": null,
+        "values_with_leading_or_trailing_whitespace": 0
+      },
+      {
+        "ambiguity_note": "Only 4 digital options (no Cash/Cards); cancelled rows store literal string 'nan'.",
+        "column_name": "payment_method",
+        "column_name_has_whitespace": false,
+        "distinct_non_null_count": 4,
+        "numeric_summary": null,
+        "pandas_dtype": "str",
+        "pandas_null_count": 5036,
+        "pandas_null_pct": 10.072,
+        "raw_empty_string_count": 0,
+        "raw_literal_null_token_count": 5036,
+        "raw_literal_null_tokens": {
+          "nan": 5036
+        },
+        "row_count": 50000,
+        "sample_values": [
+          "Amazon Pay",
+          "GPay",
+          "Paytm",
+          "QR scan"
+        ],
+        "semantic_role": "categorical_low_cardinality",
+        "uniqueness_ratio": 8e-05,
+        "unit_or_currency_assumption": "categorical_label",
+        "value_distribution": {
+          "Amazon Pay": {
+            "count": 11225,
+            "pct_of_rows": 22.45
+          },
+          "GPay": {
+            "count": 11268,
+            "pct_of_rows": 22.536
+          },
+          "Paytm": {
+            "count": 11315,
+            "pct_of_rows": 22.63
+          },
+          "QR scan": {
+            "count": 11156,
+            "pct_of_rows": 22.312
+          }
+        },
+        "values_with_leading_or_trailing_whitespace": 0
+      }
+    ],
+    "date_and_time_columns": [
+      "date",
+      "time"
+    ],
+    "id_pattern_check": {
+      "column": "ride_id",
+      "expected_regex": "^RD\\d{16}$",
+      "matching_rows": 50000,
+      "non_matching_rows": 0
+    },
+    "numeric_columns": [
+      "duration",
+      "distance",
+      "ride_charge",
+      "misc_charge",
+      "total_fare"
+    ],
+    "original_columns": [
+      "services",
+      "date",
+      "time",
+      "ride_status",
+      "source",
+      "destination",
+      "duration",
+      "ride_id",
+      "distance",
+      "ride_charge",
+      "misc_charge",
+      "total_fare",
+      "payment_method"
+    ],
+    "row_count": 50000
+  },
+  "temporal_audit": {
+    "calendar_span_days_inclusive": 61,
+    "daily_counts": {
+      "2024-06-17": 753,
+      "2024-06-18": 783,
+      "2024-06-19": 795,
+      "2024-06-20": 776,
+      "2024-06-21": 841,
+      "2024-06-22": 799,
+      "2024-06-23": 786,
+      "2024-06-24": 856,
+      "2024-06-25": 808,
+      "2024-06-26": 832,
+      "2024-06-27": 852,
+      "2024-06-28": 797,
+      "2024-06-29": 781,
+      "2024-06-30": 818,
+      "2024-07-01": 799,
+      "2024-07-02": 830,
+      "2024-07-03": 801,
+      "2024-07-04": 811,
+      "2024-07-05": 832,
+      "2024-07-06": 841,
+      "2024-07-07": 794,
+      "2024-07-08": 842,
+      "2024-07-09": 842,
+      "2024-07-10": 792,
+      "2024-07-11": 826,
+      "2024-07-12": 828,
+      "2024-07-13": 788,
+      "2024-07-14": 871,
+      "2024-07-15": 842,
+      "2024-07-16": 840,
+      "2024-07-17": 837,
+      "2024-07-18": 844,
+      "2024-07-19": 807,
+      "2024-07-20": 800,
+      "2024-07-21": 805,
+      "2024-07-22": 817,
+      "2024-07-23": 821,
+      "2024-07-24": 803,
+      "2024-07-25": 825,
+      "2024-07-26": 817,
+      "2024-07-27": 827,
+      "2024-07-28": 825,
+      "2024-07-29": 871,
+      "2024-07-30": 825,
+      "2024-07-31": 849,
+      "2024-08-01": 819,
+      "2024-08-02": 815,
+      "2024-08-03": 888,
+      "2024-08-04": 831,
+      "2024-08-05": 845,
+      "2024-08-06": 807,
+      "2024-08-07": 795,
+      "2024-08-08": 839,
+      "2024-08-09": 811,
+      "2024-08-10": 860,
+      "2024-08-11": 810,
+      "2024-08-12": 807,
+      "2024-08-13": 828,
+      "2024-08-14": 823,
+      "2024-08-15": 812,
+      "2024-08-16": 781
+    },
+    "daily_uniformity_chi2": {
+      "chi2": 48.0795,
+      "df": 60,
+      "p_value": 0.866066
+    },
+    "daily_volume_stats": {
+      "cv_pct": 3.13,
+      "max_rides_per_day": 888,
+      "mean_rides_per_day": 819.67,
+      "min_rides_per_day": 753,
+      "std_rides_per_day": 25.63
+    },
+    "day_of_week_distribution": {
+      "Friday": {
+        "avg_rides_per_occurrence": 814.33,
+        "calendar_occurrences": 9,
+        "pct_of_valid": 14.658,
+        "ride_count": 7329
+      },
+      "Monday": {
+        "avg_rides_per_occurrence": 825.78,
+        "calendar_occurrences": 9,
+        "pct_of_valid": 14.864,
+        "ride_count": 7432
+      },
+      "Saturday": {
+        "avg_rides_per_occurrence": 823.0,
+        "calendar_occurrences": 8,
+        "pct_of_valid": 13.168,
+        "ride_count": 6584
+      },
+      "Sunday": {
+        "avg_rides_per_occurrence": 817.5,
+        "calendar_occurrences": 8,
+        "pct_of_valid": 13.08,
+        "ride_count": 6540
+      },
+      "Thursday": {
+        "avg_rides_per_occurrence": 822.67,
+        "calendar_occurrences": 9,
+        "pct_of_valid": 14.808,
+        "ride_count": 7404
+      },
+      "Tuesday": {
+        "avg_rides_per_occurrence": 820.44,
+        "calendar_occurrences": 9,
+        "pct_of_valid": 14.768,
+        "ride_count": 7384
+      },
+      "Wednesday": {
+        "avg_rides_per_occurrence": 814.11,
+        "calendar_occurrences": 9,
+        "pct_of_valid": 14.654,
+        "ride_count": 7327
+      }
+    },
+    "distinct_dates_count": 61,
+    "earliest_date": "2024-06-17",
+    "invalid_date_count": 0,
+    "latest_date": "2024-08-16",
+    "missing_dates": [],
+    "missing_dates_count": 0,
+    "monthly_breakdown": [
+      {
+        "calendar_days_in_month": 30,
+        "first_date": "2024-06-17",
+        "is_complete_calendar_month": false,
+        "last_date": "2024-06-30",
+        "observed_days": 14,
+        "ride_count": 11277,
+        "year_month": "2024-06"
+      },
+      {
+        "calendar_days_in_month": 31,
+        "first_date": "2024-07-01",
+        "is_complete_calendar_month": true,
+        "last_date": "2024-07-31",
+        "observed_days": 31,
+        "ride_count": 25552,
+        "year_month": "2024-07"
+      },
+      {
+        "calendar_days_in_month": 31,
+        "first_date": "2024-08-01",
+        "is_complete_calendar_month": false,
+        "last_date": "2024-08-16",
+        "observed_days": 16,
+        "ride_count": 13171,
+        "year_month": "2024-08"
+      }
+    ],
+    "row_count": 50000,
+    "service_mix_pct_by_month": {
+      "2024-06": {
+        "auto": 25.02,
+        "bike": 30.56,
+        "bike lite": 9.54,
+        "cab economy": 20.32,
+        "parcel": 14.56
+      },
+      "2024-07": {
+        "auto": 24.86,
+        "bike": 29.82,
+        "bike lite": 10.05,
+        "cab economy": 20.41,
+        "parcel": 14.87
+      },
+      "2024-08": {
+        "auto": 23.95,
+        "bike": 30.84,
+        "bike lite": 9.42,
+        "cab economy": 20.46,
+        "parcel": 15.32
+      }
+    },
+    "time_audit": {
+      "commute_vs_overnight_hourly_avg": {
+        "commute_hours_08_10_17_20_avg": 2107.57,
+        "overnight_hours_01_04_avg": 2063.25,
+        "ratio_commute_to_overnight": 1.0215
+      },
+      "distinct_microsecond_suffixes": 49,
+      "earliest_timestamp": "2024-06-17 00:00:55.769574",
+      "hourly_distribution": {
+        "00": {
+          "pct_of_valid": 4.074,
+          "ride_count": 2037
+        },
+        "01": {
+          "pct_of_valid": 4.21,
+          "ride_count": 2105
+        },
+        "02": {
+          "pct_of_valid": 4.0,
+          "ride_count": 2000
+        },
+        "03": {
+          "pct_of_valid": 4.132,
+          "ride_count": 2066
+        },
+        "04": {
+          "pct_of_valid": 4.164,
+          "ride_count": 2082
+        },
+        "05": {
+          "pct_of_valid": 4.206,
+          "ride_count": 2103
+        },
+        "06": {
+          "pct_of_valid": 4.146,
+          "ride_count": 2073
+        },
+        "07": {
+          "pct_of_valid": 4.224,
+          "ride_count": 2112
+        },
+        "08": {
+          "pct_of_valid": 4.212,
+          "ride_count": 2106
+        },
+        "09": {
+          "pct_of_valid": 4.37,
+          "ride_count": 2185
+        },
+        "10": {
+          "pct_of_valid": 4.228,
+          "ride_count": 2114
+        },
+        "11": {
+          "pct_of_valid": 4.362,
+          "ride_count": 2181
+        },
+        "12": {
+          "pct_of_valid": 4.14,
+          "ride_count": 2070
+        },
+        "13": {
+          "pct_of_valid": 4.222,
+          "ride_count": 2111
+        },
+        "14": {
+          "pct_of_valid": 4.034,
+          "ride_count": 2017
+        },
+        "15": {
+          "pct_of_valid": 4.164,
+          "ride_count": 2082
+        },
+        "16": {
+          "pct_of_valid": 4.052,
+          "ride_count": 2026
+        },
+        "17": {
+          "pct_of_valid": 4.19,
+          "ride_count": 2095
+        },
+        "18": {
+          "pct_of_valid": 4.188,
+          "ride_count": 2094
+        },
+        "19": {
+          "pct_of_valid": 4.172,
+          "ride_count": 2086
+        },
+        "20": {
+          "pct_of_valid": 4.146,
+          "ride_count": 2073
+        },
+        "21": {
+          "pct_of_valid": 4.166,
+          "ride_count": 2083
+        },
+        "22": {
+          "pct_of_valid": 4.192,
+          "ride_count": 2096
+        },
+        "23": {
+          "pct_of_valid": 4.006,
+          "ride_count": 2003
+        }
+      },
+      "hourly_uniformity_chi2": {
+        "chi2": 23.0963,
+        "df": 23,
+        "p_value": 0.455158
+      },
+      "invalid_timestamp_count": 0,
+      "latest_timestamp": "2024-08-16 23:59:24.658424",
+      "rows_with_fractional_seconds": 50000,
+      "top_microsecond_suffixes": {
+        "611537": 2962,
+        "627163": 2806,
+        "642844": 2848,
+        "658424": 3022,
+        "689686": 2807
+      }
+    },
+    "weekday_vs_weekend": {
+      "ratio_weekday_to_weekend": 0.999,
+      "weekday_avg_per_day": 819.47,
+      "weekend_avg_per_day": 820.25
+    }
+  }
+}

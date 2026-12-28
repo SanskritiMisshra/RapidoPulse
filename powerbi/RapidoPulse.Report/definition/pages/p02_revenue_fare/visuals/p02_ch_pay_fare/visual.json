@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p02_ch_pay_fare",
+  "position": {
+    "x": 734,
+    "y": 208,
+    "z": 1000,
+    "width": 532,
+    "height": 222
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_payment_method"
+                    }
+                  },
+                  "Property": "payment_method_clean"
+                }
+              },
+              "queryRef": "dim_payment_method.payment_method_clean"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Completed Booking Value"
+                }
+              },
+              "queryRef": "_Measures.Gross Completed Booking Value"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross Completed Booking Value by Payment Rail (Cash/Card Absent)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+table dim_location
+	lineageTag: 22222222-0006-4000-8000-000000000001
+
+	column location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0006-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column original_locality_name
+		dataType: string
+		lineageTag: 22222222-0006-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: original_locality_name
+
+	column derived_base_locality
+		dataType: string
+		lineageTag: 22222222-0006-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: derived_base_locality
+
+	column extracted_suffix
+		dataType: string
+		lineageTag: 22222222-0006-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: extracted_suffix
+
+	column is_locality_normalized
+		dataType: boolean
+		lineageTag: 22222222-0006-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: is_locality_normalized
+
+	column is_synthetic_non_bangalore_suffix
+		dataType: boolean
+		lineageTag: 22222222-0006-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: is_synthetic_non_bangalore_suffix
+
+	column is_duplicate_generator_base_locality
+		dataType: boolean
+		lineageTag: 22222222-0006-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: is_duplicate_generator_base_locality
+
+	partition dim_location = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+				analytics_dim_location = Source{[Schema="analytics",Item="dim_location"]}[Data]
+			in
+				analytics_dim_location

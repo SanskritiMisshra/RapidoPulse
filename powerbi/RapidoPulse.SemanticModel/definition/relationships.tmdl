@@ -1,0 +1,37 @@
+relationship rel_fact_rides_dim_date
+	fromColumn: fact_rides.date_key
+	toColumn: dim_date.date_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_rides_dim_time
+	fromColumn: fact_rides.time_key
+	toColumn: dim_time.time_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_rides_dim_service
+	fromColumn: fact_rides.service_key
+	toColumn: dim_service.service_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_rides_dim_ride_status
+	fromColumn: fact_rides.status_key
+	toColumn: dim_ride_status.status_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_rides_dim_payment_method
+	fromColumn: fact_rides.payment_method_key
+	toColumn: dim_payment_method.payment_method_key
+	crossFilteringBehavior: oneDirection
+
+/// Active primary locality role: Pickup Locality
+relationship rel_fact_rides_dim_location_pickup
+	fromColumn: fact_rides.pickup_location_key
+	toColumn: dim_location.location_key
+	crossFilteringBehavior: oneDirection
+
+/// Inactive secondary locality role: Drop Locality (activated via USERELATIONSHIP in Drop DAX measures)
+relationship rel_fact_rides_dim_location_drop
+	isActive: false
+	fromColumn: fact_rides.drop_location_key
+	toColumn: dim_location.location_key
+	crossFilteringBehavior: oneDirection

@@ -1,0 +1,8 @@
+variable,n,mean,median,std,skewness,excess_kurtosis,iqr_1_5_outliers,iqr_1_5_outlier_pct,z_gt_3_outliers,z_gt_3_outlier_pct
+"distance (km, all)",50000,25.53,25.46,14.18,-0.0004,-1.2046,0,0.0,0,0.0
+"duration (min, all)",50000,64.32,64.0,31.85,0.0096,-1.2051,0,0.0,0,0.0
+"ride_charge (INR, completed)",44964,522.43,520.03,274.73,0.0131,-1.2068,0,0.0,0,0.0
+"misc_charge (INR, completed)",44964,24.96,25.07,14.46,-0.0013,-1.2051,0,0.0,0,0.0
+"total_fare (INR, completed)",44964,547.39,544.92,275.09,0.0132,-1.2009,0,0.0,0,0.0
+implied_speed_kmh (completed),44964,35.25,23.81,38.04,2.627,8.7488,3892,8.66,1153,2.56
+"fare_per_km (INR/km, completed)",44964,43.76,21.54,74.61,5.045,33.7814,4988,11.09,1003,2.23

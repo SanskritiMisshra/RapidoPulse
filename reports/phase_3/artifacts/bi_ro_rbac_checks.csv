@@ -1,0 +1,25 @@
+check_code,role,description,expected,actual,status
+P3-RBAC-T01,bi_ro,bi_ro can SELECT from analytics.dim_date,ALLOWED,returned=61,PASS
+P3-RBAC-T02,bi_ro,bi_ro can SELECT from analytics.dim_time,ALLOWED,returned=1440,PASS
+P3-RBAC-T03,bi_ro,bi_ro can SELECT from analytics.dim_service,ALLOWED,returned=5,PASS
+P3-RBAC-T04,bi_ro,bi_ro can SELECT from analytics.dim_ride_status,ALLOWED,returned=2,PASS
+P3-RBAC-T05,bi_ro,bi_ro can SELECT from analytics.dim_payment_method,ALLOWED,returned=5,PASS
+P3-RBAC-T06,bi_ro,bi_ro can SELECT from analytics.dim_location,ALLOWED,returned=13364,PASS
+P3-RBAC-T07,bi_ro,bi_ro can SELECT from analytics.fact_rides,ALLOWED,returned=50000,PASS
+P3-RBAC-V01,bi_ro,bi_ro can SELECT from analytics.vw_executive_ride_summary,ALLOWED,returned=1,PASS
+P3-RBAC-V02,bi_ro,bi_ro can SELECT from analytics.vw_completed_vs_cancelled_metrics,ALLOWED,returned=2,PASS
+P3-RBAC-V03,bi_ro,bi_ro can SELECT from analytics.vw_service_line_performance,ALLOWED,returned=2,PASS
+P3-RBAC-V04,bi_ro,bi_ro can SELECT from analytics.vw_service_category_performance,ALLOWED,returned=5,PASS
+P3-RBAC-V05,bi_ro,bi_ro can SELECT from analytics.vw_gross_completed_booking_value,ALLOWED,returned=6,PASS
+P3-RBAC-V06,bi_ro,bi_ro can SELECT from analytics.vw_payment_method_breakdown,ALLOWED,returned=5,PASS
+P3-RBAC-V07,bi_ro,bi_ro can SELECT from analytics.vw_pickup_drop_locality_analysis,ALLOWED,returned=152,PASS
+P3-RBAC-V08,bi_ro,bi_ro can SELECT from analytics.vw_daily_ride_distribution,ALLOWED,returned=61,PASS
+P3-RBAC-V09,bi_ro,bi_ro can SELECT from analytics.vw_hourly_ride_distribution,ALLOWED,returned=24,PASS
+P3-RBAC-V10,bi_ro,bi_ro can SELECT from analytics.vw_data_quality_monitoring,ALLOWED,returned=12,PASS
+P3-RBAC-W01,bi_ro,bi_ro cannot INSERT into analytics.dim_service,DENIED,permission denied for table dim_service,PASS
+P3-RBAC-W02,bi_ro,bi_ro cannot UPDATE analytics.fact_rides,DENIED,permission denied for table fact_rides,PASS
+P3-RBAC-W03,bi_ro,bi_ro cannot DELETE from analytics.fact_rides,DENIED,permission denied for table fact_rides,PASS
+P3-RBAC-W04,bi_ro,bi_ro cannot CREATE table in analytics,DENIED,permission denied for schema analytics,PASS
+P3-RBAC-D01,bi_ro,bi_ro cannot SELECT from raw.rides_source,DENIED,permission denied for schema raw,PASS
+P3-RBAC-D02,bi_ro,bi_ro cannot SELECT from staging.rides_cleaned,DENIED,permission denied for schema staging,PASS
+P3-RBAC-D03,bi_ro,bi_ro cannot SELECT from audit.etl_runs,DENIED,permission denied for schema audit,PASS

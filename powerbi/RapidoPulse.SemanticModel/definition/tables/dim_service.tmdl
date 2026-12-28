@@ -1,0 +1,43 @@
+table dim_service
+	lineageTag: 22222222-0003-4000-8000-000000000001
+
+	column service_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0003-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: service_key
+
+	column original_service_name
+		dataType: string
+		lineageTag: 22222222-0003-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: original_service_name
+
+	column service_line
+		dataType: string
+		lineageTag: 22222222-0003-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: service_line
+
+	column display_name
+		dataType: string
+		lineageTag: 22222222-0003-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: display_name
+
+	column is_parcel_service
+		dataType: boolean
+		lineageTag: 22222222-0003-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: is_parcel_service
+
+	partition dim_service = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+				analytics_dim_service = Source{[Schema="analytics",Item="dim_service"]}[Data]
+			in
+				analytics_dim_service

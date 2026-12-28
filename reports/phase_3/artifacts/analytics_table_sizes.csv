@@ -1,0 +1,8 @@
+table_name,heap_bytes,indexes_bytes,total_bytes
+analytics.dim_date,16384,32768,81920
+analytics.dim_location,2088960,1802240,3923968
+analytics.dim_payment_method,8192,32768,73728
+analytics.dim_ride_status,8192,49152,90112
+analytics.dim_service,8192,49152,90112
+analytics.dim_time,114688,147456,294912
+analytics.fact_rides,12214272,13860864,26107904

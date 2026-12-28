@@ -1,0 +1,4 @@
+year_month,month_status,first_date,last_date,observed_days,calendar_days,coverage_pct,total_bookings,completed_bookings,cancelled_bookings,cancellation_rate_pct,avg_bookings_per_active_day,completed_gross_fare_inr,avg_gross_fare_per_active_day_inr
+2024-06,Partial Month,2024-06-17,2024-06-30,14,30,46.67,11277,10134,1143,10.14,805.5,5548695.6,396335.4
+2024-07,Complete Month,2024-07-01,2024-07-31,31,31,100.0,25552,22912,2640,10.33,824.26,12516755.8,403766.32
+2024-08,Partial Month,2024-08-01,2024-08-16,16,31,51.61,13171,11918,1253,9.51,823.19,6547531.65,409220.73

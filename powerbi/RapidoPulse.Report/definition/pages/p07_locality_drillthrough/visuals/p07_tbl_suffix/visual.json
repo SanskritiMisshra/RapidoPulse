@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p07_tbl_suffix",
+  "position": {
+    "x": 20,
+    "y": 130,
+    "z": 1000,
+    "width": 1240,
+    "height": 530
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_location"
+                    }
+                  },
+                  "Property": "original_locality_name"
+                }
+              },
+              "queryRef": "dim_location.original_locality_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_location"
+                    }
+                  },
+                  "Property": "extracted_suffix"
+                }
+              },
+              "queryRef": "dim_location.extracted_suffix"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_location"
+                    }
+                  },
+                  "Property": "is_synthetic_non_bangalore_suffix"
+                }
+              },
+              "queryRef": "dim_location.is_synthetic_non_bangalore_suffix"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pickup Rides"
+                }
+              },
+              "queryRef": "_Measures.Pickup Rides"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Drop Rides"
+                }
+              },
+              "queryRef": "_Measures.Drop Rides"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Completed Booking Value"
+                }
+              },
+              "queryRef": "_Measures.Gross Completed Booking Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Completed Distance (km)"
+                }
+              },
+              "queryRef": "_Measures.Avg Completed Distance (km)"
+            }
+          ]
+        }
+      }
+    },
+    "vcObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Raw Synthetic Locality Strings & Suffix Breakdown for Selected Base Locality'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

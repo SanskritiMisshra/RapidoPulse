@@ -1,0 +1,14 @@
+column_name,pandas_dtype,semantic_role,row_count,pandas_null_count,pandas_null_pct,raw_empty_string_count,raw_literal_null_token_count,distinct_non_null_count,uniqueness_ratio,min,median,mean,max,unit_or_currency_assumption
+services,str,categorical_low_cardinality,50000,0,0.0,0,0,5,0.0001,,,,,categorical_label
+date,str,date,50000,0,0.0,0,0,61,0.00122,,,,,ISO-8601 YYYY-MM-DD
+time,str,time,50000,0,0.0,0,0,49363,0.98726,,,,,HH:MM:SS.ffffff
+ride_status,str,categorical_low_cardinality,50000,0,0.0,0,0,2,4e-05,,,,,categorical_label
+source,str,categorical_high_cardinality,50000,0,0.0,0,0,12982,0.25964,,,,,free_text_location
+destination,str,categorical_high_cardinality,50000,0,0.0,0,0,12977,0.25954,,,,,free_text_location
+duration,int64,numeric_discrete,50000,0,0.0,0,0,110,0.0022,10.0,64.0,64.3201,119.0,minutes (assumed from Kaggle card)
+ride_id,str,identifier_candidate_pk,50000,0,0.0,0,0,50000,1.0,,,,,string identifier (^RD\d{16}$)
+distance,float64,numeric_continuous,50000,0,0.0,0,0,4901,0.09802,1.0,25.46,25.5282,50.0,kilometers (assumed from Kaggle card)
+ride_charge,float64,numeric_continuous,50000,5036,10.072,5036,0,35870,0.7174,50.03,520.03,522.4288,999.96,INR (assumed; currency not encoded)
+misc_charge,float64,numeric_continuous,50000,5036,10.072,5036,0,5001,0.10002,0.0,25.07,24.9643,50.0,INR (assumed; currency not encoded)
+total_fare,float64,numeric_continuous,50000,5036,10.072,5036,0,37414,0.74828,50.58,544.92,547.3931,1048.8,INR (assumed; currency not encoded)
+payment_method,str,categorical_low_cardinality,50000,5036,10.072,0,5036,4,8e-05,,,,,categorical_label

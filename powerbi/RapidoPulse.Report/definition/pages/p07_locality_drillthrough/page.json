@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.2.0/schema.json",
+  "name": "p07_locality_drillthrough",
+  "displayName": "Locality Detail (Drillthrough)",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "drillthrough_locality",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "param_base_locality",
+        "boundFilter": "flt_base_locality",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_location"
+              }
+            },
+            "Property": "derived_base_locality"
+          }
+        }
+      }
+    ]
+  }
+}

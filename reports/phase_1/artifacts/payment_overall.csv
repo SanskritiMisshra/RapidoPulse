@@ -1,0 +1,6 @@
+payment_method,channel_type,total_bookings,share_of_all_bookings_pct,completed_bookings,share_of_completed_pct,completed_gross_fare_inr,gross_fare_share_pct,avg_completed_fare_inr,median_completed_fare_inr
+Paytm,Digital / UPI-Wallet,11315,22.63,11315,25.16,6201171.55,25.19,548.05,544.18
+GPay,Digital / UPI-Wallet,11268,22.54,11268,25.06,6171005.26,25.07,547.66,549.04
+Amazon Pay,Digital / UPI-Wallet,11225,22.45,11225,24.96,6131641.87,24.91,546.25,542.86
+QR scan,Digital / UPI-Wallet,11156,22.31,11156,24.81,6109164.37,24.82,547.61,542.78
+Not Applicable (Cancelled),Not Applicable,5036,10.07,0,0.0,0.0,0.0,0.0,0.0

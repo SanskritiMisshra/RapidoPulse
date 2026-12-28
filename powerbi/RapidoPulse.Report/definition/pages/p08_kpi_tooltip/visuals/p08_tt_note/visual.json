@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p08_tt_note",
+  "position": {
+    "x": 12,
+    "y": 172,
+    "z": 2500,
+    "width": 336,
+    "height": 36
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Gross Completed Booking Value (Assumed INR) — Synthetic Dataset.",
+                    "textStyle": {
+                      "color": "#374151",
+                      "fontSize": "8.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "vcObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": "#FEFCE8"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+check_code,check_name,severity,expected_value,actual_value,status,details
+VAL-001,Raw table exact row count,CRITICAL,50000,50000,PASS,"Verifies all 50,000 source CSV records landed in raw.rides_source."
+VAL-002,Staging table exact row count,CRITICAL,50000,50000,PASS,Verifies zero records dropped during staging transformation.
+VAL-003,Zero missing raw records in staging,CRITICAL,0,0,PASS,Every ride_id in raw.rides_source exists in staging.rides_cleaned.
+VAL-004,Unique ride_id count matches row count,CRITICAL,50000,50000,PASS,Confirms 1:1 grain per ride_id with zero duplicate keys.
+VAL-005,Zero invalid service or status categories,CRITICAL,0,0,PASS,Validates allowed domain values for services and ride_status.
+VAL-006,Cancelled payment normalization preserves raw literal nan,HIGH,"raw_nan=5036, staging_na=5036, staging_nan=0","raw_nan=5036, staging_na=5036, staging_nan=0",PASS,Raw layer preserves literal nan; staging maps cancelled payments cleanly without touching raw.
+VAL-007,No FLOAT or DOUBLE PRECISION columns in staging,CRITICAL,0,0,PASS,Enforces exact NUMERIC and BIGINT paise types for financial and distance precision.
+VAL-008,Speed anomaly flags match exact mathematical rules,HIGH,0 mismatches,0 mismatches,PASS,"Verifies is_speed_gt_60_kmh, is_speed_extreme_gt_100_kmh, is_speed_low_lt_3_kmh, and is_speed_implausible."
+VAL-009,Self-loop and cancelled-telemetry flags match rules,HIGH,0 mismatches,0 mismatches,PASS,"Verifies exact self-loop, base-locality intra-area, and cancelled-telemetry flags."
+VAL-010,Derived base localities non-empty and exact cardinality,MEDIUM,"src=152, dst=152, blanks=0","src=152, dst=152, blanks=0",PASS,Confirms deterministic SQL locality parsing matches 152 base localities with zero blanks.
+VAL-011,Analytics schema reserved and empty in Phase 2,INFO,0 tables,0 tables,PASS,Ensures Phase 3 dimensional modeling has not begun prematurely.
+VAL-012,Synthetic data quality flags retained (non-destructive),INFO,"All 50,000 rows retained with flags","speed_gt60=7559, speed_gt100=3293, speed_lt3=2296, self_loop=4, base_intra=340, canc_telem=5036",WARNING,Dataset contains verified synthetic anomalies retained via flags; must not be represented as real Rapido telemetry.

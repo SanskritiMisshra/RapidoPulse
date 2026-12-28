@@ -1,0 +1,8 @@
+day_of_week,day_type,calendar_occurrences,total_bookings,raw_share_pct,avg_bookings_per_occurrence,completed_bookings,cancellation_rate_pct,completed_gross_fare_inr,avg_gross_fare_per_occurrence_inr
+Monday,Weekday,9,7432,14.86,825.78,6679,10.13,3643778.5,404864.28
+Tuesday,Weekday,9,7384,14.77,820.44,6659,9.82,3648502.4,405389.16
+Wednesday,Weekday,9,7327,14.65,814.11,6575,10.26,3586588.3,398509.81
+Thursday,Weekday,9,7404,14.81,822.67,6637,10.36,3624621.0,402735.67
+Friday,Weekday,9,7329,14.66,814.33,6585,10.15,3617335.58,401926.18
+Saturday,Weekend,8,6584,13.17,823.0,5913,10.19,3245860.48,405732.56
+Sunday,Weekend,8,6540,13.08,817.5,5916,9.54,3246296.79,405787.1

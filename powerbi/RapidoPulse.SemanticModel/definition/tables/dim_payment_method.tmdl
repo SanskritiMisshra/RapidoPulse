@@ -1,0 +1,37 @@
+table dim_payment_method
+	lineageTag: 22222222-0005-4000-8000-000000000001
+
+	column payment_method_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0005-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: payment_method_key
+
+	column payment_method_clean
+		dataType: string
+		lineageTag: 22222222-0005-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: payment_method_clean
+
+	column payment_channel_group
+		dataType: string
+		lineageTag: 22222222-0005-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: payment_channel_group
+
+	column is_applicable_payment
+		dataType: boolean
+		lineageTag: 22222222-0005-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: is_applicable_payment
+
+	partition dim_payment_method = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+				analytics_dim_payment_method = Source{[Schema="analytics",Item="dim_payment_method"]}[Data]
+			in
+				analytics_dim_payment_method

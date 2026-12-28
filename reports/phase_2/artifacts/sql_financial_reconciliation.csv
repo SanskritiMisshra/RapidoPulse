@@ -1,0 +1,10 @@
+control_code,control_name,lhs_paise,rhs_paise,diff_paise,lhs_inr,rhs_inr,status,notes
+FIN-001,Raw source total_fare vs Staging all-booking total_fare,2461298305,2461298305,0,24612983.05,24612983.05,PASS,Independent raw-to-staging decimal/paise verification.
+FIN-002,Staging base ride_charge + misc_charge vs completed total_fare,2461298305,2461298305,0,24612983.05,24612983.05,PASS,Component additive reconciliation in exact BIGINT paise.
+FIN-003,All-booking recorded fare vs completed-only gross booking value,2461298305,2461298305,0,24612983.05,24612983.05,PASS,"Confirms zero fare leakage on all 5,036 cancelled bookings."
+FIN-004,Cancelled booking recorded fare equals zero paise,0,0,0,0.0,0.0,PASS,Reproduces Phase 1 zero-cancelled-fare finding directly in PostgreSQL.
+FIN-005,Passenger Mobility + Parcel Logistics vs Completed Gross Booking Value,2461298305,2461298305,0,24612983.05,24612983.05,PASS,Verifies exact service-line additivity (Passenger 85.02% + Parcel 14.98%).
+FIN-006,Sum of 5 Service Categories vs Completed Gross Booking Value,2461298305,2461298305,0,24612983.05,24612983.05,PASS,Cross-dimension service rollup reconciliation.
+FIN-007,Sum of 4 Digital Payment Rails vs Completed Gross Booking Value,2461298305,2461298305,0,24612983.05,24612983.05,PASS,Cross-dimension payment rollup reconciliation (completed rides only).
+FIN-008,Sum of Monthly Rollups vs Completed Gross Booking Value,2461298305,2461298305,0,24612983.05,24612983.05,PASS,Cross-dimension calendar month rollup reconciliation.
+FIN-009,"NUMERIC(10,2) total_fare_inr vs BIGINT total_fare_paise parity",2461298305,2461298305,0,24612983.05,24612983.05,PASS,"Confirms zero rounding divergence between NUMERIC(10,2) and BIGINT paise columns."

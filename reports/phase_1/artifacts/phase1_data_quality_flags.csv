@@ -1,0 +1,14 @@
+issue_id,severity,quality_flag,flagged_rows,denominator_rows,flagged_pct,treatment,description
+DQ-001,Critical,is_synthetic_microsecond_cluster,50000,50000,100.0,Retained (non-destructive boolean flag),"All 50,000 timestamps collapse into 49 Windows ~15.6ms timer ticks."
+DQ-002,Critical,fare_distance_decoupling,44964,50000,89.93,Retained (non-destructive boolean flag),Completed total_fare vs distance r=-0.0047; flat pricing across all 5 services.
+DQ-003,High,is_speed_gt_60_kmh,7559,50000,15.12,Retained (non-destructive boolean flag),Implied average urban speed > 60 km/h (max 299.82 km/h); retained with flag.
+DQ-003b,High,is_speed_gt_100_kmh,3293,50000,6.59,Retained (non-destructive boolean flag),Physically impossible urban average speed > 100 km/h; retained with flag.
+DQ-003c,Medium,is_speed_lt_3_kmh,2297,50000,4.59,Retained (non-destructive boolean flag),Implied average speed < 3 km/h (slower than walking); retained with flag.
+DQ-004,High,is_cancelled_with_telemetry,5036,50000,10.07,Retained (non-destructive boolean flag),100% of cancelled rides carry populated distance (1-50 km) and duration (10-119 min).
+DQ-005a,High,is_synthetic_suffix_source,12304,50000,24.61,Retained (non-destructive boolean flag),"Pickup strings use fictional non-Bangalore suffixes (Harbor, Cove, Pier, Quay, Dam, Mews)."
+DQ-005b,Medium,is_self_loop_raw,4,50000,0.01,Retained (non-destructive boolean flag),Exact source == destination trips with 25-47 km distances.
+DQ-005c,Low,is_self_loop_base_locality,340,50000,0.68,Retained (non-destructive boolean flag),Intra-locality trips sharing the same derived base Bangalore locality.
+DQ-006,Medium,payment_method_is_literal_nan,5036,50000,10.07,Retained (non-destructive boolean flag),Cancelled rows store payment_method as literal string 'nan'; normalized cleanly.
+DQ-007,Low,total_fare_has_float_drift,10671,50000,21.34,Retained (non-destructive boolean flag),Raw CSV total_fare has >2dp IEEE 754 float drift; normalized via integer paise.
+DQ-008,High,is_fare_per_km_extreme,7214,44964,16.04,Retained (non-destructive boolean flag),"Completed rides with fare/km > 100 INR (4,164) or < 5 INR (3,050)."
+DQ-009,Medium,is_partial_calendar_month,24448,50000,48.9,Retained (non-destructive boolean flag),Rows in partial boundary months 2024-06 (14d) and 2024-08 (16d).

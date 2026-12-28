@@ -1,0 +1,7 @@
+query_name,before_median_ms,after_median_ms,speedup_x,latency_reduction_pct,before_plan,after_plan,before_shared_hits,after_shared_hits
+Q1: Date-range completed KPI summary (July 2024 complete calendar month),41.696,36.23,1.15,13.1,Seq Scan,Bitmap Heap Scan | Bitmap Index Scan (idx_staging_rides_date_status),2878,2902
+"Q2: Service performance rollup (completed rides, covered by INCLUDE index)",34.338,8.361,4.11,75.7,Seq Scan,Index Only Scan (idx_staging_rides_service_status),2878,101
+Q3: Derived base locality corridor lookup,26.287,0.135,194.72,99.5,Seq Scan,Bitmap Heap Scan | Bitmap Index Scan (idx_staging_rides_base_localities),2878,16
+Q4: Completed payment channel breakdown (partial index target),39.86,5.06,7.88,87.3,Seq Scan,Index Only Scan (idx_staging_rides_payment_completed),2878,46
+Q5: Operational speed-anomaly monitoring (partial index target),37.295,2.129,17.52,94.3,Seq Scan,Index Only Scan (idx_staging_rides_speed_anomaly),2878,14
+Q6: Full-table monthly + service-line executive summary (intentionally full-scan baseline),74.015,71.367,1.04,3.6,Seq Scan,Seq Scan,2878,2878

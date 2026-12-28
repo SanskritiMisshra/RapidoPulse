@@ -1,0 +1,1859 @@
+{
+  "benchmarks": {
+    "comparison": [
+      {
+        "after_median_ms": 31.621,
+        "after_plan": "Index Only Scan (idx_fact_rides_date_status) | Seq Scan (dim_date) | Seq Scan (dim_ride_status) | Seq Scan (dim_service)",
+        "after_shared_hits": 236,
+        "before_median_ms": 52.398,
+        "before_plan": "Seq Scan (dim_date) | Seq Scan (dim_ride_status) | Seq Scan (dim_service) | Seq Scan (fact_rides)",
+        "before_shared_hits": 1495,
+        "latency_reduction_pct": 39.7,
+        "query_name": "AQ1: Complete-month (July 2024) completed gross booking value by service category",
+        "speedup_x": 1.66
+      },
+      {
+        "after_median_ms": 16.369,
+        "after_plan": "Index Only Scan (idx_fact_rides_service_status) | Seq Scan (dim_ride_status) | Seq Scan (dim_service)",
+        "after_shared_hits": 88,
+        "before_median_ms": 41.218,
+        "before_plan": "Seq Scan (dim_ride_status) | Seq Scan (dim_service) | Seq Scan (fact_rides)",
+        "before_shared_hits": 1493,
+        "latency_reduction_pct": 60.3,
+        "query_name": "AQ2: Single service-category KPI slice (Bike, completed — covering index target)",
+        "speedup_x": 2.52
+      },
+      {
+        "after_median_ms": 6.133,
+        "after_plan": "Index Only Scan (idx_fact_rides_payment_completed) | Seq Scan (dim_payment_method)",
+        "after_shared_hits": 47,
+        "before_median_ms": 31.311,
+        "before_plan": "Seq Scan (dim_payment_method) | Seq Scan (fact_rides)",
+        "before_shared_hits": 1492,
+        "latency_reduction_pct": 80.4,
+        "query_name": "AQ3: Payment rail completed gross booking value (Paytm — partial covering index target)",
+        "speedup_x": 5.11
+      },
+      {
+        "after_median_ms": 0.701,
+        "after_plan": "Index Only Scan (idx_fact_rides_pickup_loc) | Index Scan (idx_dim_location_base_locality)",
+        "after_shared_hits": 270,
+        "before_median_ms": 20.299,
+        "before_plan": "Seq Scan (dim_location) | Seq Scan (fact_rides)",
+        "before_shared_hits": 1746,
+        "latency_reduction_pct": 96.5,
+        "query_name": "AQ4: Derived base pickup locality lookup (Kothanur — dim_location + pickup FK index)",
+        "speedup_x": 28.96
+      },
+      {
+        "after_median_ms": 3.012,
+        "after_plan": "Index Only Scan (idx_fact_rides_speed_anomaly) | Seq Scan (dim_service)",
+        "after_shared_hits": 16,
+        "before_median_ms": 23.507,
+        "before_plan": "Seq Scan (dim_service) | Seq Scan (fact_rides)",
+        "before_shared_hits": 1492,
+        "latency_reduction_pct": 87.2,
+        "query_name": "AQ5: Operational speed-anomaly slice (Bike implausible speeds — compact partial index)",
+        "speedup_x": 7.8
+      },
+      {
+        "after_median_ms": 100.419,
+        "after_plan": "Index Only Scan (idx_fact_rides_drop_loc) | Seq Scan (dim_time) | Seq Scan (fact_rides) | Subquery Scan",
+        "after_shared_hits": 1644,
+        "before_median_ms": 100.725,
+        "before_plan": "Index Only Scan (fact_rides_pkey) | Seq Scan (dim_time) | Seq Scan (fact_rides) | Subquery Scan",
+        "before_shared_hits": 1808,
+        "latency_reduction_pct": 0.3,
+        "query_name": "AQ6: Executive hourly distribution via star schema view (full-table baseline)",
+        "speedup_x": 1.0
+      }
+    ],
+    "index_sizes": [
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_date_actual_date_key",
+        "table_name": "analytics.dim_date"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_date_pkey",
+        "table_name": "analytics.dim_date"
+      },
+      {
+        "index_bytes": 1073152,
+        "index_name": "analytics.dim_location_original_locality_name_key",
+        "table_name": "analytics.dim_location"
+      },
+      {
+        "index_bytes": 614400,
+        "index_name": "analytics.dim_location_pkey",
+        "table_name": "analytics.dim_location"
+      },
+      {
+        "index_bytes": 114688,
+        "index_name": "analytics.idx_dim_location_base_locality",
+        "table_name": "analytics.dim_location"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_payment_method_payment_method_clean_key",
+        "table_name": "analytics.dim_payment_method"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_payment_method_pkey",
+        "table_name": "analytics.dim_payment_method"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_ride_status_display_status_key",
+        "table_name": "analytics.dim_ride_status"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_ride_status_original_status_key",
+        "table_name": "analytics.dim_ride_status"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_ride_status_pkey",
+        "table_name": "analytics.dim_ride_status"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_service_display_name_key",
+        "table_name": "analytics.dim_service"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_service_original_service_name_key",
+        "table_name": "analytics.dim_service"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "analytics.dim_service_pkey",
+        "table_name": "analytics.dim_service"
+      },
+      {
+        "index_bytes": 49152,
+        "index_name": "analytics.dim_time_minute_of_day_key",
+        "table_name": "analytics.dim_time"
+      },
+      {
+        "index_bytes": 49152,
+        "index_name": "analytics.dim_time_pkey",
+        "table_name": "analytics.dim_time"
+      },
+      {
+        "index_bytes": 49152,
+        "index_name": "analytics.dim_time_time_label_key",
+        "table_name": "analytics.dim_time"
+      },
+      {
+        "index_bytes": 2490368,
+        "index_name": "analytics.fact_rides_pkey",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 2416640,
+        "index_name": "analytics.idx_fact_rides_date_status",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 1138688,
+        "index_name": "analytics.idx_fact_rides_drop_loc",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 1433600,
+        "index_name": "analytics.idx_fact_rides_payment_completed",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 2007040,
+        "index_name": "analytics.idx_fact_rides_pickup_loc",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 2457600,
+        "index_name": "analytics.idx_fact_rides_service_status",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 327680,
+        "index_name": "analytics.idx_fact_rides_speed_anomaly",
+        "table_name": "analytics.fact_rides"
+      },
+      {
+        "index_bytes": 1589248,
+        "index_name": "analytics.idx_fact_rides_time_key",
+        "table_name": "analytics.fact_rides"
+      }
+    ],
+    "iterations_per_query": 5,
+    "table_sizes": [
+      {
+        "heap_bytes": 16384,
+        "indexes_bytes": 32768,
+        "table_name": "analytics.dim_date",
+        "total_bytes": 81920
+      },
+      {
+        "heap_bytes": 2088960,
+        "indexes_bytes": 1802240,
+        "table_name": "analytics.dim_location",
+        "total_bytes": 3923968
+      },
+      {
+        "heap_bytes": 8192,
+        "indexes_bytes": 32768,
+        "table_name": "analytics.dim_payment_method",
+        "total_bytes": 73728
+      },
+      {
+        "heap_bytes": 8192,
+        "indexes_bytes": 49152,
+        "table_name": "analytics.dim_ride_status",
+        "total_bytes": 90112
+      },
+      {
+        "heap_bytes": 8192,
+        "indexes_bytes": 49152,
+        "table_name": "analytics.dim_service",
+        "total_bytes": 90112
+      },
+      {
+        "heap_bytes": 114688,
+        "indexes_bytes": 147456,
+        "table_name": "analytics.dim_time",
+        "total_bytes": 294912
+      },
+      {
+        "heap_bytes": 12214272,
+        "indexes_bytes": 13860864,
+        "table_name": "analytics.fact_rides",
+        "total_bytes": 26107904
+      }
+    ]
+  },
+  "bi_rbac_checks": [
+    {
+      "actual": "returned=61",
+      "check_code": "P3-RBAC-T01",
+      "description": "bi_ro can SELECT from analytics.dim_date",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=1440",
+      "check_code": "P3-RBAC-T02",
+      "description": "bi_ro can SELECT from analytics.dim_time",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=5",
+      "check_code": "P3-RBAC-T03",
+      "description": "bi_ro can SELECT from analytics.dim_service",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=2",
+      "check_code": "P3-RBAC-T04",
+      "description": "bi_ro can SELECT from analytics.dim_ride_status",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=5",
+      "check_code": "P3-RBAC-T05",
+      "description": "bi_ro can SELECT from analytics.dim_payment_method",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=13364",
+      "check_code": "P3-RBAC-T06",
+      "description": "bi_ro can SELECT from analytics.dim_location",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=50000",
+      "check_code": "P3-RBAC-T07",
+      "description": "bi_ro can SELECT from analytics.fact_rides",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=1",
+      "check_code": "P3-RBAC-V01",
+      "description": "bi_ro can SELECT from analytics.vw_executive_ride_summary",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=2",
+      "check_code": "P3-RBAC-V02",
+      "description": "bi_ro can SELECT from analytics.vw_completed_vs_cancelled_metrics",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=2",
+      "check_code": "P3-RBAC-V03",
+      "description": "bi_ro can SELECT from analytics.vw_service_line_performance",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=5",
+      "check_code": "P3-RBAC-V04",
+      "description": "bi_ro can SELECT from analytics.vw_service_category_performance",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=6",
+      "check_code": "P3-RBAC-V05",
+      "description": "bi_ro can SELECT from analytics.vw_gross_completed_booking_value",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=5",
+      "check_code": "P3-RBAC-V06",
+      "description": "bi_ro can SELECT from analytics.vw_payment_method_breakdown",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=152",
+      "check_code": "P3-RBAC-V07",
+      "description": "bi_ro can SELECT from analytics.vw_pickup_drop_locality_analysis",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=61",
+      "check_code": "P3-RBAC-V08",
+      "description": "bi_ro can SELECT from analytics.vw_daily_ride_distribution",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=24",
+      "check_code": "P3-RBAC-V09",
+      "description": "bi_ro can SELECT from analytics.vw_hourly_ride_distribution",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "returned=12",
+      "check_code": "P3-RBAC-V10",
+      "description": "bi_ro can SELECT from analytics.vw_data_quality_monitoring",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for table dim_service",
+      "check_code": "P3-RBAC-W01",
+      "description": "bi_ro cannot INSERT into analytics.dim_service",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for table fact_rides",
+      "check_code": "P3-RBAC-W02",
+      "description": "bi_ro cannot UPDATE analytics.fact_rides",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for table fact_rides",
+      "check_code": "P3-RBAC-W03",
+      "description": "bi_ro cannot DELETE from analytics.fact_rides",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for schema analytics",
+      "check_code": "P3-RBAC-W04",
+      "description": "bi_ro cannot CREATE table in analytics",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for schema raw",
+      "check_code": "P3-RBAC-D01",
+      "description": "bi_ro cannot SELECT from raw.rides_source",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for schema staging",
+      "check_code": "P3-RBAC-D02",
+      "description": "bi_ro cannot SELECT from staging.rides_cleaned",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "permission denied for schema audit",
+      "check_code": "P3-RBAC-D03",
+      "description": "bi_ro cannot SELECT from audit.etl_runs",
+      "expected": "DENIED",
+      "role": "bi_ro",
+      "status": "PASS"
+    }
+  ],
+  "initial_load": {
+    "dim_load_ms": 667.11,
+    "dimension_counts": {
+      "dim_date": 61,
+      "dim_location": 13364,
+      "dim_payment_method": 5,
+      "dim_ride_status": 2,
+      "dim_service": 5,
+      "dim_time": 1440
+    },
+    "duration_ms": 7874.12,
+    "fact_load_ms": 7125.98,
+    "rows_inserted": 50000,
+    "rows_read": 50000,
+    "rows_rejected": 0,
+    "rows_updated": 0,
+    "run_id": "56c3a6b7-9332-4461-a74e-565264b0cc9d",
+    "stage": "analytics_star_load",
+    "status": "SUCCESS"
+  },
+  "provision": {
+    "ddl_executed": [
+      "ddl/phase_3/01_create_dimensions.sql",
+      "ddl/phase_3/02_create_fact_rides.sql",
+      "views/01_create_analytical_views.sql"
+    ]
+  },
+  "raw_integrity_after": {
+    "is_intact": true,
+    "missing_files": [],
+    "modified_files": [],
+    "unexpected_files": [],
+    "verified_file_count": 3
+  },
+  "raw_integrity_before": {
+    "is_intact": true,
+    "missing_files": [],
+    "modified_files": [],
+    "unexpected_files": [],
+    "verified_file_count": 3
+  },
+  "restartability_load": {
+    "dim_load_ms": 742.75,
+    "dimension_counts": {
+      "dim_date": 61,
+      "dim_location": 13364,
+      "dim_payment_method": 5,
+      "dim_ride_status": 2,
+      "dim_service": 5,
+      "dim_time": 1440
+    },
+    "duration_ms": 2361.5,
+    "fact_load_ms": 1542.59,
+    "rows_inserted": 0,
+    "rows_read": 50000,
+    "rows_rejected": 0,
+    "rows_updated": 0,
+    "run_id": "a68ed2ae-229d-4037-b8fa-9e49d157cb87",
+    "stage": "analytics_star_load",
+    "status": "SUCCESS"
+  },
+  "validations": {
+    "bi_ro_view_snapshots": {
+      "vw_completed_vs_cancelled_metrics": {
+        "columns": [
+          "status_key",
+          "original_status",
+          "display_status",
+          "is_completed",
+          "is_cancelled",
+          "booking_count",
+          "booking_share_pct",
+          "recorded_fare_paise",
+          "recorded_fare_inr",
+          "avg_recorded_fare_per_booking_inr",
+          "avg_distance_km",
+          "avg_duration_min",
+          "cancelled_with_telemetry_count",
+          "speed_gt_60_kmh_count"
+        ],
+        "row_count": 2,
+        "sample_rows": [
+          {
+            "avg_distance_km": "25.50",
+            "avg_duration_min": "64.37",
+            "avg_recorded_fare_per_booking_inr": "547.39",
+            "booking_count": 44964,
+            "booking_share_pct": "89.93",
+            "cancelled_with_telemetry_count": 0,
+            "display_status": "Completed",
+            "is_cancelled": false,
+            "is_completed": true,
+            "original_status": "completed",
+            "recorded_fare_inr": "24612983.05",
+            "recorded_fare_paise": "2461298305",
+            "speed_gt_60_kmh_count": 6777,
+            "status_key": 1
+          },
+          {
+            "avg_distance_km": "25.78",
+            "avg_duration_min": "63.91",
+            "avg_recorded_fare_per_booking_inr": "0.00",
+            "booking_count": 5036,
+            "booking_share_pct": "10.07",
+            "cancelled_with_telemetry_count": 5036,
+            "display_status": "Cancelled",
+            "is_cancelled": true,
+            "is_completed": false,
+            "original_status": "cancelled",
+            "recorded_fare_inr": "0.00",
+            "recorded_fare_paise": "0",
+            "speed_gt_60_kmh_count": 782,
+            "status_key": 2
+          }
+        ]
+      },
+      "vw_daily_ride_distribution": {
+        "columns": [
+          "date_key",
+          "actual_date",
+          "year_month",
+          "month_name",
+          "is_complete_month",
+          "month_completeness_label",
+          "day_of_week_num",
+          "day_name",
+          "is_weekend",
+          "iso_week_num",
+          "total_bookings",
+          "completed_bookings",
+          "cancelled_bookings",
+          "cancellation_rate_pct",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr"
+        ],
+        "row_count": 61,
+        "sample_rows": [
+          {
+            "actual_date": "2024-06-17",
+            "cancellation_rate_pct": "11.95",
+            "cancelled_bookings": 90,
+            "completed_bookings": 663,
+            "date_key": 20240617,
+            "day_name": "Monday",
+            "day_of_week_num": 0,
+            "gross_completed_booking_value_inr": "356244.97",
+            "gross_completed_booking_value_paise": "35624497",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 753,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-18",
+            "cancellation_rate_pct": "7.92",
+            "cancelled_bookings": 62,
+            "completed_bookings": 721,
+            "date_key": 20240618,
+            "day_name": "Tuesday",
+            "day_of_week_num": 1,
+            "gross_completed_booking_value_inr": "401200.98",
+            "gross_completed_booking_value_paise": "40120098",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 783,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-19",
+            "cancellation_rate_pct": "11.95",
+            "cancelled_bookings": 95,
+            "completed_bookings": 700,
+            "date_key": 20240619,
+            "day_name": "Wednesday",
+            "day_of_week_num": 2,
+            "gross_completed_booking_value_inr": "382775.52",
+            "gross_completed_booking_value_paise": "38277552",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 795,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-20",
+            "cancellation_rate_pct": "9.92",
+            "cancelled_bookings": 77,
+            "completed_bookings": 699,
+            "date_key": 20240620,
+            "day_name": "Thursday",
+            "day_of_week_num": 3,
+            "gross_completed_booking_value_inr": "379597.72",
+            "gross_completed_booking_value_paise": "37959772",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 776,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-21",
+            "cancellation_rate_pct": "9.51",
+            "cancelled_bookings": 80,
+            "completed_bookings": 761,
+            "date_key": 20240621,
+            "day_name": "Friday",
+            "day_of_week_num": 4,
+            "gross_completed_booking_value_inr": "413764.89",
+            "gross_completed_booking_value_paise": "41376489",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 841,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-22",
+            "cancellation_rate_pct": "11.26",
+            "cancelled_bookings": 90,
+            "completed_bookings": 709,
+            "date_key": 20240622,
+            "day_name": "Saturday",
+            "day_of_week_num": 5,
+            "gross_completed_booking_value_inr": "386190.68",
+            "gross_completed_booking_value_paise": "38619068",
+            "is_complete_month": false,
+            "is_weekend": true,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 799,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-23",
+            "cancellation_rate_pct": "9.54",
+            "cancelled_bookings": 75,
+            "completed_bookings": 711,
+            "date_key": 20240623,
+            "day_name": "Sunday",
+            "day_of_week_num": 6,
+            "gross_completed_booking_value_inr": "396106.63",
+            "gross_completed_booking_value_paise": "39610663",
+            "is_complete_month": false,
+            "is_weekend": true,
+            "iso_week_num": 25,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 786,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-24",
+            "cancellation_rate_pct": "9.23",
+            "cancelled_bookings": 79,
+            "completed_bookings": 777,
+            "date_key": 20240624,
+            "day_name": "Monday",
+            "day_of_week_num": 0,
+            "gross_completed_booking_value_inr": "424135.90",
+            "gross_completed_booking_value_paise": "42413590",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 26,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 856,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-25",
+            "cancellation_rate_pct": "9.03",
+            "cancelled_bookings": 73,
+            "completed_bookings": 735,
+            "date_key": 20240625,
+            "day_name": "Tuesday",
+            "day_of_week_num": 1,
+            "gross_completed_booking_value_inr": "414953.41",
+            "gross_completed_booking_value_paise": "41495341",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 26,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 808,
+            "year_month": "2024-06"
+          },
+          {
+            "actual_date": "2024-06-26",
+            "cancellation_rate_pct": "8.65",
+            "cancelled_bookings": 72,
+            "completed_bookings": 760,
+            "date_key": 20240626,
+            "day_name": "Wednesday",
+            "day_of_week_num": 2,
+            "gross_completed_booking_value_inr": "411058.12",
+            "gross_completed_booking_value_paise": "41105812",
+            "is_complete_month": false,
+            "is_weekend": false,
+            "iso_week_num": 26,
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "total_bookings": 832,
+            "year_month": "2024-06"
+          }
+        ]
+      },
+      "vw_data_quality_monitoring": {
+        "columns": [
+          "flag_code",
+          "flag_column",
+          "severity",
+          "flagged_rows",
+          "denominator_rows",
+          "flagged_pct",
+          "governance_treatment",
+          "rule_definition"
+        ],
+        "row_count": 12,
+        "sample_rows": [
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-01",
+            "flag_column": "is_speed_implausible",
+            "flagged_pct": "19.71",
+            "flagged_rows": 9855,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Implied average speed > 60 km/h or < 3 km/h (exact decimal algebra).",
+            "severity": "HIGH"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-02",
+            "flag_column": "is_speed_gt_60_kmh",
+            "flagged_pct": "15.12",
+            "flagged_rows": 7559,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Implied average urban speed strictly > 60 km/h (distance_km * 60 > duration_min * 60).",
+            "severity": "HIGH"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-03",
+            "flag_column": "is_speed_extreme_gt_100_kmh",
+            "flagged_pct": "6.59",
+            "flagged_rows": 3293,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Physically impossible urban speed strictly > 100 km/h (max 299.82 km/h).",
+            "severity": "HIGH"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-04",
+            "flag_column": "is_speed_low_lt_3_kmh",
+            "flagged_pct": "4.59",
+            "flagged_rows": 2296,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Implied average speed strictly < 3 km/h (exact decimal algebra).",
+            "severity": "MEDIUM"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-05",
+            "flag_column": "is_self_loop_raw",
+            "flagged_pct": "0.01",
+            "flagged_rows": 4,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Exact pickup_location_key = drop_location_key (source_raw = destination_raw).",
+            "severity": "MEDIUM"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-06",
+            "flag_column": "is_self_loop_base_locality",
+            "flagged_pct": "0.68",
+            "flagged_rows": 340,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Intra-locality trip where pickup and drop share the same derived base Bangalore locality.",
+            "severity": "LOW"
+          },
+          {
+            "denominator_rows": 5036,
+            "flag_code": "DQF-07",
+            "flag_column": "is_cancelled_with_telemetry",
+            "flagged_pct": "100.00",
+            "flagged_rows": 5036,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Cancelled booking carrying populated distance_km and duration_min.",
+            "severity": "HIGH"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-08",
+            "flag_column": "is_payment_literal_nan",
+            "flagged_pct": "10.07",
+            "flagged_rows": 5036,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Raw CSV payment_method stored literal string \"nan\"; normalized in dim_payment_method.",
+            "severity": "MEDIUM"
+          },
+          {
+            "denominator_rows": 44964,
+            "flag_code": "DQF-09",
+            "flag_column": "has_total_fare_float_drift",
+            "flagged_pct": "23.73",
+            "flagged_rows": 10671,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Raw CSV total_fare had >2 decimal IEEE 754 drift; normalized to exact paise/NUMERIC(10,2).",
+            "severity": "LOW"
+          },
+          {
+            "denominator_rows": 50000,
+            "flag_code": "DQF-10",
+            "flag_column": "is_synthetic_suffix_source",
+            "flagged_pct": "24.61",
+            "flagged_rows": 12304,
+            "governance_treatment": "Retained (non-destructive boolean flag)",
+            "rule_definition": "Pickup locality string ends with a fictional non-Bangalore suffix (Harbor, Cove, Dam, Mews, etc.).",
+            "severity": "HIGH"
+          }
+        ]
+      },
+      "vw_executive_ride_summary": {
+        "columns": [
+          "total_bookings",
+          "completed_bookings",
+          "cancelled_bookings",
+          "completion_rate_pct",
+          "cancellation_rate_pct",
+          "total_recorded_fare_paise",
+          "total_recorded_fare_inr",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr",
+          "completed_base_ride_charge_paise",
+          "completed_base_ride_charge_inr",
+          "completed_misc_charge_paise",
+          "completed_misc_charge_inr",
+          "cancelled_recorded_fare_paise",
+          "avg_completed_fare_inr",
+          "avg_completed_distance_km",
+          "avg_completed_duration_min",
+          "passenger_mobility_bookings",
+          "parcel_logistics_bookings",
+          "earliest_ride_date",
+          "latest_ride_date",
+          "distinct_calendar_days"
+        ],
+        "row_count": 1,
+        "sample_rows": [
+          {
+            "avg_completed_distance_km": "25.50",
+            "avg_completed_duration_min": "64.37",
+            "avg_completed_fare_inr": "547.39",
+            "cancellation_rate_pct": "10.07",
+            "cancelled_bookings": 5036,
+            "cancelled_recorded_fare_paise": "0",
+            "completed_base_ride_charge_inr": "23490488.78",
+            "completed_base_ride_charge_paise": "2349048878",
+            "completed_bookings": 44964,
+            "completed_misc_charge_inr": "1122494.27",
+            "completed_misc_charge_paise": "112249427",
+            "completion_rate_pct": "89.93",
+            "distinct_calendar_days": 61,
+            "earliest_ride_date": "2024-06-17",
+            "gross_completed_booking_value_inr": "24612983.05",
+            "gross_completed_booking_value_paise": "2461298305",
+            "latest_ride_date": "2024-08-16",
+            "parcel_logistics_bookings": 7459,
+            "passenger_mobility_bookings": 42541,
+            "total_bookings": 50000,
+            "total_recorded_fare_inr": "24612983.05",
+            "total_recorded_fare_paise": "2461298305"
+          }
+        ]
+      },
+      "vw_gross_completed_booking_value": {
+        "columns": [
+          "year_month",
+          "month_name",
+          "is_complete_month",
+          "month_completeness_label",
+          "observed_active_days",
+          "service_line",
+          "total_bookings",
+          "completed_bookings",
+          "cancelled_bookings",
+          "base_ride_charge_paise",
+          "base_ride_charge_inr",
+          "misc_charge_paise",
+          "misc_charge_inr",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr",
+          "avg_gross_booking_value_per_active_day_inr",
+          "avg_completed_fare_inr"
+        ],
+        "row_count": 6,
+        "sample_rows": [
+          {
+            "avg_completed_fare_inr": "547.14",
+            "avg_gross_booking_value_per_active_day_inr": "57996.36",
+            "base_ride_charge_inr": "774251.36",
+            "base_ride_charge_paise": "77425136",
+            "cancelled_bookings": 158,
+            "completed_bookings": 1484,
+            "gross_completed_booking_value_inr": "811948.99",
+            "gross_completed_booking_value_paise": "81194899",
+            "is_complete_month": false,
+            "misc_charge_inr": "37697.63",
+            "misc_charge_paise": "3769763",
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "observed_active_days": 14,
+            "service_line": "Parcel Logistics",
+            "total_bookings": 1642,
+            "year_month": "2024-06"
+          },
+          {
+            "avg_completed_fare_inr": "547.60",
+            "avg_gross_booking_value_per_active_day_inr": "338339.04",
+            "base_ride_charge_inr": "4522383.70",
+            "base_ride_charge_paise": "452238370",
+            "cancelled_bookings": 985,
+            "completed_bookings": 8650,
+            "gross_completed_booking_value_inr": "4736746.61",
+            "gross_completed_booking_value_paise": "473674661",
+            "is_complete_month": false,
+            "misc_charge_inr": "214362.91",
+            "misc_charge_paise": "21436291",
+            "month_completeness_label": "Partial Month",
+            "month_name": "June",
+            "observed_active_days": 14,
+            "service_line": "Passenger Mobility",
+            "total_bookings": 9635,
+            "year_month": "2024-06"
+          },
+          {
+            "avg_completed_fare_inr": "549.12",
+            "avg_gross_booking_value_per_active_day_inr": "60669.21",
+            "base_ride_charge_inr": "1793841.57",
+            "base_ride_charge_paise": "179384157",
+            "cancelled_bookings": 374,
+            "completed_bookings": 3425,
+            "gross_completed_booking_value_inr": "1880745.43",
+            "gross_completed_booking_value_paise": "188074543",
+            "is_complete_month": true,
+            "misc_charge_inr": "86903.86",
+            "misc_charge_paise": "8690386",
+            "month_completeness_label": "Complete Month",
+            "month_name": "July",
+            "observed_active_days": 31,
+            "service_line": "Parcel Logistics",
+            "total_bookings": 3799,
+            "year_month": "2024-07"
+          },
+          {
+            "avg_completed_fare_inr": "545.80",
+            "avg_gross_booking_value_per_active_day_inr": "343097.11",
+            "base_ride_charge_inr": "10149644.02",
+            "base_ride_charge_paise": "1014964402",
+            "cancelled_bookings": 2266,
+            "completed_bookings": 19487,
+            "gross_completed_booking_value_inr": "10636010.37",
+            "gross_completed_booking_value_paise": "1063601037",
+            "is_complete_month": true,
+            "misc_charge_inr": "486366.35",
+            "misc_charge_paise": "48636635",
+            "month_completeness_label": "Complete Month",
+            "month_name": "July",
+            "observed_active_days": 31,
+            "service_line": "Passenger Mobility",
+            "total_bookings": 21753,
+            "year_month": "2024-07"
+          },
+          {
+            "avg_completed_fare_inr": "540.71",
+            "avg_gross_booking_value_per_active_day_inr": "62113.73",
+            "base_ride_charge_inr": "947472.31",
+            "base_ride_charge_paise": "94747231",
+            "cancelled_bookings": 180,
+            "completed_bookings": 1838,
+            "gross_completed_booking_value_inr": "993819.73",
+            "gross_completed_booking_value_paise": "99381973",
+            "is_complete_month": false,
+            "misc_charge_inr": "46347.42",
+            "misc_charge_paise": "4634742",
+            "month_completeness_label": "Partial Month",
+            "month_name": "August",
+            "observed_active_days": 16,
+            "service_line": "Parcel Logistics",
+            "total_bookings": 2018,
+            "year_month": "2024-08"
+          },
+          {
+            "avg_completed_fare_inr": "550.96",
+            "avg_gross_booking_value_per_active_day_inr": "347107.00",
+            "base_ride_charge_inr": "5302895.82",
+            "base_ride_charge_paise": "530289582",
+            "cancelled_bookings": 1073,
+            "completed_bookings": 10080,
+            "gross_completed_booking_value_inr": "5553711.92",
+            "gross_completed_booking_value_paise": "555371192",
+            "is_complete_month": false,
+            "misc_charge_inr": "250816.10",
+            "misc_charge_paise": "25081610",
+            "month_completeness_label": "Partial Month",
+            "month_name": "August",
+            "observed_active_days": 16,
+            "service_line": "Passenger Mobility",
+            "total_bookings": 11153,
+            "year_month": "2024-08"
+          }
+        ]
+      },
+      "vw_hourly_ride_distribution": {
+        "columns": [
+          "hour_24",
+          "hour_bucket",
+          "time_of_day_classification",
+          "total_bookings",
+          "hourly_booking_share_pct",
+          "completed_bookings",
+          "cancelled_bookings",
+          "cancellation_rate_pct",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr"
+        ],
+        "row_count": 24,
+        "sample_rows": [
+          {
+            "cancellation_rate_pct": "9.38",
+            "cancelled_bookings": 191,
+            "completed_bookings": 1846,
+            "gross_completed_booking_value_inr": "1022624.03",
+            "gross_completed_booking_value_paise": "102262403",
+            "hour_24": 0,
+            "hour_bucket": "00:00 - 00:59",
+            "hourly_booking_share_pct": "4.07",
+            "time_of_day_classification": "Late Night (00-05)",
+            "total_bookings": 2037
+          },
+          {
+            "cancellation_rate_pct": "11.16",
+            "cancelled_bookings": 235,
+            "completed_bookings": 1870,
+            "gross_completed_booking_value_inr": "1016063.39",
+            "gross_completed_booking_value_paise": "101606339",
+            "hour_24": 1,
+            "hour_bucket": "01:00 - 01:59",
+            "hourly_booking_share_pct": "4.21",
+            "time_of_day_classification": "Late Night (00-05)",
+            "total_bookings": 2105
+          },
+          {
+            "cancellation_rate_pct": "9.90",
+            "cancelled_bookings": 198,
+            "completed_bookings": 1802,
+            "gross_completed_booking_value_inr": "995830.06",
+            "gross_completed_booking_value_paise": "99583006",
+            "hour_24": 2,
+            "hour_bucket": "02:00 - 02:59",
+            "hourly_booking_share_pct": "4.00",
+            "time_of_day_classification": "Late Night (00-05)",
+            "total_bookings": 2000
+          },
+          {
+            "cancellation_rate_pct": "10.41",
+            "cancelled_bookings": 215,
+            "completed_bookings": 1851,
+            "gross_completed_booking_value_inr": "1002673.11",
+            "gross_completed_booking_value_paise": "100267311",
+            "hour_24": 3,
+            "hour_bucket": "03:00 - 03:59",
+            "hourly_booking_share_pct": "4.13",
+            "time_of_day_classification": "Late Night (00-05)",
+            "total_bookings": 2066
+          },
+          {
+            "cancellation_rate_pct": "9.89",
+            "cancelled_bookings": 206,
+            "completed_bookings": 1876,
+            "gross_completed_booking_value_inr": "1038613.45",
+            "gross_completed_booking_value_paise": "103861345",
+            "hour_24": 4,
+            "hour_bucket": "04:00 - 04:59",
+            "hourly_booking_share_pct": "4.16",
+            "time_of_day_classification": "Late Night (00-05)",
+            "total_bookings": 2082
+          },
+          {
+            "cancellation_rate_pct": "9.80",
+            "cancelled_bookings": 206,
+            "completed_bookings": 1897,
+            "gross_completed_booking_value_inr": "1029487.68",
+            "gross_completed_booking_value_paise": "102948768",
+            "hour_24": 5,
+            "hour_bucket": "05:00 - 05:59",
+            "hourly_booking_share_pct": "4.21",
+            "time_of_day_classification": "Late Night (00-05)",
+            "total_bookings": 2103
+          },
+          {
+            "cancellation_rate_pct": "10.27",
+            "cancelled_bookings": 213,
+            "completed_bookings": 1860,
+            "gross_completed_booking_value_inr": "1010354.53",
+            "gross_completed_booking_value_paise": "101035453",
+            "hour_24": 6,
+            "hour_bucket": "06:00 - 06:59",
+            "hourly_booking_share_pct": "4.15",
+            "time_of_day_classification": "Morning (06-11)",
+            "total_bookings": 2073
+          },
+          {
+            "cancellation_rate_pct": "10.42",
+            "cancelled_bookings": 220,
+            "completed_bookings": 1892,
+            "gross_completed_booking_value_inr": "1043842.56",
+            "gross_completed_booking_value_paise": "104384256",
+            "hour_24": 7,
+            "hour_bucket": "07:00 - 07:59",
+            "hourly_booking_share_pct": "4.22",
+            "time_of_day_classification": "Morning (06-11)",
+            "total_bookings": 2112
+          },
+          {
+            "cancellation_rate_pct": "9.45",
+            "cancelled_bookings": 199,
+            "completed_bookings": 1907,
+            "gross_completed_booking_value_inr": "1029483.13",
+            "gross_completed_booking_value_paise": "102948313",
+            "hour_24": 8,
+            "hour_bucket": "08:00 - 08:59",
+            "hourly_booking_share_pct": "4.21",
+            "time_of_day_classification": "Morning (06-11)",
+            "total_bookings": 2106
+          },
+          {
+            "cancellation_rate_pct": "10.07",
+            "cancelled_bookings": 220,
+            "completed_bookings": 1965,
+            "gross_completed_booking_value_inr": "1073773.83",
+            "gross_completed_booking_value_paise": "107377383",
+            "hour_24": 9,
+            "hour_bucket": "09:00 - 09:59",
+            "hourly_booking_share_pct": "4.37",
+            "time_of_day_classification": "Morning (06-11)",
+            "total_bookings": 2185
+          }
+        ]
+      },
+      "vw_payment_method_breakdown": {
+        "columns": [
+          "payment_method_key",
+          "payment_method_clean",
+          "payment_channel_group",
+          "is_applicable_payment",
+          "total_bookings",
+          "share_of_all_bookings_pct",
+          "completed_bookings",
+          "share_of_completed_bookings_pct",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr",
+          "gross_booking_value_share_pct",
+          "avg_completed_fare_inr"
+        ],
+        "row_count": 5,
+        "sample_rows": [
+          {
+            "avg_completed_fare_inr": "548.05",
+            "completed_bookings": 11315,
+            "gross_booking_value_share_pct": "25.19",
+            "gross_completed_booking_value_inr": "6201171.55",
+            "gross_completed_booking_value_paise": "620117155",
+            "is_applicable_payment": true,
+            "payment_channel_group": "Digital / UPI-Wallet",
+            "payment_method_clean": "Paytm",
+            "payment_method_key": 3,
+            "share_of_all_bookings_pct": "22.63",
+            "share_of_completed_bookings_pct": "25.16",
+            "total_bookings": 11315
+          },
+          {
+            "avg_completed_fare_inr": "547.66",
+            "completed_bookings": 11268,
+            "gross_booking_value_share_pct": "25.07",
+            "gross_completed_booking_value_inr": "6171005.26",
+            "gross_completed_booking_value_paise": "617100526",
+            "is_applicable_payment": true,
+            "payment_channel_group": "Digital / UPI-Wallet",
+            "payment_method_clean": "GPay",
+            "payment_method_key": 2,
+            "share_of_all_bookings_pct": "22.54",
+            "share_of_completed_bookings_pct": "25.06",
+            "total_bookings": 11268
+          },
+          {
+            "avg_completed_fare_inr": "546.25",
+            "completed_bookings": 11225,
+            "gross_booking_value_share_pct": "24.91",
+            "gross_completed_booking_value_inr": "6131641.87",
+            "gross_completed_booking_value_paise": "613164187",
+            "is_applicable_payment": true,
+            "payment_channel_group": "Digital / UPI-Wallet",
+            "payment_method_clean": "Amazon Pay",
+            "payment_method_key": 1,
+            "share_of_all_bookings_pct": "22.45",
+            "share_of_completed_bookings_pct": "24.96",
+            "total_bookings": 11225
+          },
+          {
+            "avg_completed_fare_inr": "547.61",
+            "completed_bookings": 11156,
+            "gross_booking_value_share_pct": "24.82",
+            "gross_completed_booking_value_inr": "6109164.37",
+            "gross_completed_booking_value_paise": "610916437",
+            "is_applicable_payment": true,
+            "payment_channel_group": "Digital / UPI-Wallet",
+            "payment_method_clean": "QR scan",
+            "payment_method_key": 4,
+            "share_of_all_bookings_pct": "22.31",
+            "share_of_completed_bookings_pct": "24.81",
+            "total_bookings": 11156
+          },
+          {
+            "avg_completed_fare_inr": null,
+            "completed_bookings": 0,
+            "gross_booking_value_share_pct": "0.00",
+            "gross_completed_booking_value_inr": "0.00",
+            "gross_completed_booking_value_paise": "0",
+            "is_applicable_payment": false,
+            "payment_channel_group": "Not Applicable",
+            "payment_method_clean": "Not Applicable (Cancelled)",
+            "payment_method_key": 5,
+            "share_of_all_bookings_pct": "10.07",
+            "share_of_completed_bookings_pct": "0.00",
+            "total_bookings": 5036
+          }
+        ]
+      },
+      "vw_pickup_drop_locality_analysis": {
+        "columns": [
+          "derived_base_locality",
+          "is_duplicate_generator_base_locality",
+          "pickup_bookings",
+          "drop_bookings",
+          "total_touchpoints",
+          "net_pickup_minus_drop",
+          "completed_pickups",
+          "pickup_cancellation_rate_pct",
+          "pickup_gross_booking_value_paise",
+          "pickup_gross_booking_value_inr",
+          "drop_gross_booking_value_paise",
+          "drop_gross_booking_value_inr",
+          "avg_completed_pickup_distance_km"
+        ],
+        "row_count": 152,
+        "sample_rows": [
+          {
+            "avg_completed_pickup_distance_km": "24.73",
+            "completed_pickups": 580,
+            "derived_base_locality": "Ramamurthy Nagar",
+            "drop_bookings": 666,
+            "drop_gross_booking_value_inr": "324113.09",
+            "drop_gross_booking_value_paise": "32411309",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": -21,
+            "pickup_bookings": 645,
+            "pickup_cancellation_rate_pct": "10.08",
+            "pickup_gross_booking_value_inr": "313166.08",
+            "pickup_gross_booking_value_paise": "31316608",
+            "total_touchpoints": 1311
+          },
+          {
+            "avg_completed_pickup_distance_km": "25.88",
+            "completed_pickups": 560,
+            "derived_base_locality": "Hulimavu",
+            "drop_bookings": 676,
+            "drop_gross_booking_value_inr": "338248.75",
+            "drop_gross_booking_value_paise": "33824875",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": -56,
+            "pickup_bookings": 620,
+            "pickup_cancellation_rate_pct": "9.68",
+            "pickup_gross_booking_value_inr": "306355.59",
+            "pickup_gross_booking_value_paise": "30635559",
+            "total_touchpoints": 1296
+          },
+          {
+            "avg_completed_pickup_distance_km": "24.79",
+            "completed_pickups": 583,
+            "derived_base_locality": "Kothanur",
+            "drop_bookings": 623,
+            "drop_gross_booking_value_inr": "294198.46",
+            "drop_gross_booking_value_paise": "29419846",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": 30,
+            "pickup_bookings": 653,
+            "pickup_cancellation_rate_pct": "10.72",
+            "pickup_gross_booking_value_inr": "315117.53",
+            "pickup_gross_booking_value_paise": "31511753",
+            "total_touchpoints": 1276
+          },
+          {
+            "avg_completed_pickup_distance_km": "25.48",
+            "completed_pickups": 566,
+            "derived_base_locality": "Banaswadi",
+            "drop_bookings": 629,
+            "drop_gross_booking_value_inr": "311845.12",
+            "drop_gross_booking_value_paise": "31184512",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": 10,
+            "pickup_bookings": 639,
+            "pickup_cancellation_rate_pct": "11.42",
+            "pickup_gross_booking_value_inr": "304900.43",
+            "pickup_gross_booking_value_paise": "30490043",
+            "total_touchpoints": 1268
+          },
+          {
+            "avg_completed_pickup_distance_km": "25.71",
+            "completed_pickups": 579,
+            "derived_base_locality": "Kalyan Nagar",
+            "drop_bookings": 635,
+            "drop_gross_booking_value_inr": "318894.58",
+            "drop_gross_booking_value_paise": "31889458",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": -4,
+            "pickup_bookings": 631,
+            "pickup_cancellation_rate_pct": "8.24",
+            "pickup_gross_booking_value_inr": "311375.33",
+            "pickup_gross_booking_value_paise": "31137533",
+            "total_touchpoints": 1266
+          },
+          {
+            "avg_completed_pickup_distance_km": "26.13",
+            "completed_pickups": 551,
+            "derived_base_locality": "Gottigere",
+            "drop_bookings": 649,
+            "drop_gross_booking_value_inr": "304676.07",
+            "drop_gross_booking_value_paise": "30467607",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": -37,
+            "pickup_bookings": 612,
+            "pickup_cancellation_rate_pct": "9.97",
+            "pickup_gross_booking_value_inr": "302912.00",
+            "pickup_gross_booking_value_paise": "30291200",
+            "total_touchpoints": 1261
+          },
+          {
+            "avg_completed_pickup_distance_km": "26.42",
+            "completed_pickups": 564,
+            "derived_base_locality": "HRBR Layout",
+            "drop_bookings": 610,
+            "drop_gross_booking_value_inr": "297125.34",
+            "drop_gross_booking_value_paise": "29712534",
+            "is_duplicate_generator_base_locality": true,
+            "net_pickup_minus_drop": 19,
+            "pickup_bookings": 629,
+            "pickup_cancellation_rate_pct": "10.33",
+            "pickup_gross_booking_value_inr": "294183.33",
+            "pickup_gross_booking_value_paise": "29418333",
+            "total_touchpoints": 1239
+          },
+          {
+            "avg_completed_pickup_distance_km": "26.18",
+            "completed_pickups": 306,
+            "derived_base_locality": "Chikkabellandur",
+            "drop_bookings": 351,
+            "drop_gross_booking_value_inr": "179043.98",
+            "drop_gross_booking_value_paise": "17904398",
+            "is_duplicate_generator_base_locality": false,
+            "net_pickup_minus_drop": -8,
+            "pickup_bookings": 343,
+            "pickup_cancellation_rate_pct": "10.79",
+            "pickup_gross_booking_value_inr": "174315.94",
+            "pickup_gross_booking_value_paise": "17431594",
+            "total_touchpoints": 694
+          },
+          {
+            "avg_completed_pickup_distance_km": "25.39",
+            "completed_pickups": 324,
+            "derived_base_locality": "Rajajinagar",
+            "drop_bookings": 336,
+            "drop_gross_booking_value_inr": "161482.12",
+            "drop_gross_booking_value_paise": "16148212",
+            "is_duplicate_generator_base_locality": false,
+            "net_pickup_minus_drop": 22,
+            "pickup_bookings": 358,
+            "pickup_cancellation_rate_pct": "9.50",
+            "pickup_gross_booking_value_inr": "177672.11",
+            "pickup_gross_booking_value_paise": "17767211",
+            "total_touchpoints": 694
+          },
+          {
+            "avg_completed_pickup_distance_km": "26.56",
+            "completed_pickups": 337,
+            "derived_base_locality": "Hosur",
+            "drop_bookings": 314,
+            "drop_gross_booking_value_inr": "151157.99",
+            "drop_gross_booking_value_paise": "15115799",
+            "is_duplicate_generator_base_locality": false,
+            "net_pickup_minus_drop": 55,
+            "pickup_bookings": 369,
+            "pickup_cancellation_rate_pct": "8.67",
+            "pickup_gross_booking_value_inr": "182646.79",
+            "pickup_gross_booking_value_paise": "18264679",
+            "total_touchpoints": 683
+          }
+        ]
+      },
+      "vw_service_category_performance": {
+        "columns": [
+          "service_key",
+          "original_service_name",
+          "display_name",
+          "service_line",
+          "total_bookings",
+          "booking_share_pct",
+          "completed_bookings",
+          "cancelled_bookings",
+          "completion_rate_pct",
+          "cancellation_rate_pct",
+          "base_ride_charge_paise",
+          "misc_charge_paise",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr",
+          "gross_booking_value_share_pct",
+          "avg_completed_fare_inr",
+          "avg_completed_distance_km",
+          "avg_completed_duration_min",
+          "speed_gt_60_kmh_pct"
+        ],
+        "row_count": 5,
+        "sample_rows": [
+          {
+            "avg_completed_distance_km": "25.35",
+            "avg_completed_duration_min": "64.04",
+            "avg_completed_fare_inr": "547.86",
+            "base_ride_charge_paise": "709391361",
+            "booking_share_pct": "30.26",
+            "cancellation_rate_pct": "10.32",
+            "cancelled_bookings": 1561,
+            "completed_bookings": 13567,
+            "completion_rate_pct": "89.68",
+            "display_name": "Bike",
+            "gross_booking_value_share_pct": "30.20",
+            "gross_completed_booking_value_inr": "7432783.95",
+            "gross_completed_booking_value_paise": "743278395",
+            "misc_charge_paise": "33887034",
+            "original_service_name": "bike",
+            "service_key": 2,
+            "service_line": "Passenger Mobility",
+            "speed_gt_60_kmh_pct": "15.23",
+            "total_bookings": 15128
+          },
+          {
+            "avg_completed_distance_km": "25.53",
+            "avg_completed_duration_min": "65.04",
+            "avg_completed_fare_inr": "548.83",
+            "base_ride_charge_paise": "582267412",
+            "booking_share_pct": "24.65",
+            "cancellation_rate_pct": "9.84",
+            "cancelled_bookings": 1213,
+            "completed_bookings": 11114,
+            "completion_rate_pct": "90.16",
+            "display_name": "Auto",
+            "gross_booking_value_share_pct": "24.78",
+            "gross_completed_booking_value_inr": "6099731.32",
+            "gross_completed_booking_value_paise": "609973132",
+            "misc_charge_paise": "27705720",
+            "original_service_name": "auto",
+            "service_key": 1,
+            "service_line": "Passenger Mobility",
+            "speed_gt_60_kmh_pct": "14.63",
+            "total_bookings": 12327
+          },
+          {
+            "avg_completed_distance_km": "25.50",
+            "avg_completed_duration_min": "64.18",
+            "avg_completed_fare_inr": "547.25",
+            "base_ride_charge_paise": "477967486",
+            "booking_share_pct": "20.40",
+            "cancellation_rate_pct": "10.33",
+            "cancelled_bookings": 1054,
+            "completed_bookings": 9148,
+            "completion_rate_pct": "89.67",
+            "display_name": "Cab Economy",
+            "gross_booking_value_share_pct": "20.34",
+            "gross_completed_booking_value_inr": "5006233.04",
+            "gross_completed_booking_value_paise": "500623304",
+            "misc_charge_paise": "22655818",
+            "original_service_name": "cab economy",
+            "service_key": 4,
+            "service_line": "Passenger Mobility",
+            "speed_gt_60_kmh_pct": "15.59",
+            "total_bookings": 10202
+          },
+          {
+            "avg_completed_distance_km": "25.65",
+            "avg_completed_duration_min": "64.42",
+            "avg_completed_fare_inr": "546.39",
+            "base_ride_charge_paise": "351556524",
+            "booking_share_pct": "14.92",
+            "cancellation_rate_pct": "9.55",
+            "cancelled_bookings": 712,
+            "completed_bookings": 6747,
+            "completion_rate_pct": "90.45",
+            "display_name": "Parcel",
+            "gross_booking_value_share_pct": "14.98",
+            "gross_completed_booking_value_inr": "3686514.15",
+            "gross_completed_booking_value_paise": "368651415",
+            "misc_charge_paise": "17094891",
+            "original_service_name": "parcel",
+            "service_key": 5,
+            "service_line": "Parcel Logistics",
+            "speed_gt_60_kmh_pct": "14.87",
+            "total_bookings": 7459
+          },
+          {
+            "avg_completed_distance_km": "25.65",
+            "avg_completed_duration_min": "63.97",
+            "avg_completed_fare_inr": "544.15",
+            "base_ride_charge_paise": "227866095",
+            "booking_share_pct": "9.77",
+            "cancellation_rate_pct": "10.16",
+            "cancelled_bookings": 496,
+            "completed_bookings": 4388,
+            "completion_rate_pct": "89.84",
+            "display_name": "Bike Lite",
+            "gross_booking_value_share_pct": "9.70",
+            "gross_completed_booking_value_inr": "2387720.59",
+            "gross_completed_booking_value_paise": "238772059",
+            "misc_charge_paise": "10905964",
+            "original_service_name": "bike lite",
+            "service_key": 3,
+            "service_line": "Passenger Mobility",
+            "speed_gt_60_kmh_pct": "15.40",
+            "total_bookings": 4884
+          }
+        ]
+      },
+      "vw_service_line_performance": {
+        "columns": [
+          "service_line",
+          "is_parcel_service",
+          "total_bookings",
+          "booking_share_pct",
+          "completed_bookings",
+          "cancelled_bookings",
+          "completion_rate_pct",
+          "cancellation_rate_pct",
+          "base_ride_charge_paise",
+          "base_ride_charge_inr",
+          "misc_charge_paise",
+          "misc_charge_inr",
+          "gross_completed_booking_value_paise",
+          "gross_completed_booking_value_inr",
+          "gross_booking_value_share_pct",
+          "avg_completed_fare_inr",
+          "avg_completed_distance_km",
+          "avg_completed_duration_min"
+        ],
+        "row_count": 2,
+        "sample_rows": [
+          {
+            "avg_completed_distance_km": "25.47",
+            "avg_completed_duration_min": "64.36",
+            "avg_completed_fare_inr": "547.57",
+            "base_ride_charge_inr": "19974923.54",
+            "base_ride_charge_paise": "1997492354",
+            "booking_share_pct": "85.08",
+            "cancellation_rate_pct": "10.16",
+            "cancelled_bookings": 4324,
+            "completed_bookings": 38217,
+            "completion_rate_pct": "89.84",
+            "gross_booking_value_share_pct": "85.02",
+            "gross_completed_booking_value_inr": "20926468.90",
+            "gross_completed_booking_value_paise": "2092646890",
+            "is_parcel_service": false,
+            "misc_charge_inr": "951545.36",
+            "misc_charge_paise": "95154536",
+            "service_line": "Passenger Mobility",
+            "total_bookings": 42541
+          },
+          {
+            "avg_completed_distance_km": "25.65",
+            "avg_completed_duration_min": "64.42",
+            "avg_completed_fare_inr": "546.39",
+            "base_ride_charge_inr": "3515565.24",
+            "base_ride_charge_paise": "351556524",
+            "booking_share_pct": "14.92",
+            "cancellation_rate_pct": "9.55",
+            "cancelled_bookings": 712,
+            "completed_bookings": 6747,
+            "completion_rate_pct": "90.45",
+            "gross_booking_value_share_pct": "14.98",
+            "gross_completed_booking_value_inr": "3686514.15",
+            "gross_completed_booking_value_paise": "368651415",
+            "is_parcel_service": true,
+            "misc_charge_inr": "170948.91",
+            "misc_charge_paise": "17094891",
+            "service_line": "Parcel Logistics",
+            "total_bookings": 7459
+          }
+        ]
+      }
+    },
+    "financial_failures": [],
+    "financial_reconciliation": [
+      {
+        "control_code": "P3-FIN-001",
+        "control_name": "Staging completed gross paise vs fact_rides completed gross paise",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Zero loss from staging to fact_rides.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-002",
+        "control_name": "fact_rides base + misc paise vs fact_rides completed gross paise",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Exact component additivity in fact_rides.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-003",
+        "control_name": "fact_rides all-booking paise vs completed-only paise (cancelled = 0)",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Zero fare leakage on 5,036 cancelled fact rows.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-004",
+        "control_name": "vw_executive_ride_summary gross paise vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Executive view reconciliation.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-005",
+        "control_name": "vw_service_line_performance (Passenger + Parcel) vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Passenger + Parcel exact additivity.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-006",
+        "control_name": "vw_service_category_performance (5 services) vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Zero double counting across 5 services.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-007",
+        "control_name": "vw_gross_completed_booking_value (Monthly x Service Line) vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Exact monthly x service-line reconciliation.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-008",
+        "control_name": "vw_payment_method_breakdown vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Exact payment rail reconciliation.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-009",
+        "control_name": "vw_pickup_drop_locality_analysis (pickup sum & drop sum) vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Verifies fan-out-safe pickup and drop locality rollups both equal INR 24,612,983.05.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "P3-FIN-010",
+        "control_name": "vw_daily_ride_distribution vs vw_hourly_ride_distribution vs fact_rides",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Confirms daily (61d) and hourly (24h) temporal views both reconcile to exact paise.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      }
+    ],
+    "integrity_checks": [
+      {
+        "actual_value": "50000",
+        "check_code": "STAR-001",
+        "check_name": "Fact table exact row count matches staging (50,000)",
+        "details": "Verifies zero rows dropped or duplicated between staging.rides_cleaned and analytics.fact_rides.",
+        "expected_value": "50000",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "uniq=50000, missing=0",
+        "check_code": "STAR-002",
+        "check_name": "One fact row per ride_id and zero missing staging rides",
+        "details": "Confirms strict 1:1 ride_id grain and complete anti-join coverage.",
+        "expected_value": "uniq=50000, missing=0",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "date=61, time=1440, svc=5, status=2, pay=5, loc=13364",
+        "check_code": "STAR-003",
+        "check_name": "Dimension key cardinalities match exact source domains (zero fabricated records)",
+        "details": "Verifies exact source cardinality; confirms no Cash/Card or extra service categories were fabricated.",
+        "expected_value": "date=61, time=1440, svc=5, status=2, pay=5, loc=13364",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0 orphans",
+        "check_code": "STAR-004",
+        "check_name": "Zero orphan foreign keys across all 7 fact_rides FK columns",
+        "details": "Checks all 7 star-schema foreign key joins.",
+        "expected_value": "0 orphans",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0",
+        "check_code": "STAR-005",
+        "check_name": "No FLOAT or DOUBLE PRECISION columns in analytics schema",
+        "details": "Enforces exact NUMERIC and BIGINT paise types across all analytics tables and views.",
+        "expected_value": "0",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0 mismatches",
+        "check_code": "STAR-006",
+        "check_name": "All 12 quality flags match staging.rides_cleaned row-for-row",
+        "details": "Exact row-by-row parity of all 12 quality flags between staging and fact_rides.",
+        "expected_value": "0 mismatches",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0 mismatches",
+        "check_code": "STAR-007",
+        "check_name": "Role-playing pickup and drop locality mapping matches staging row-for-row",
+        "details": "Verifies role-playing dim_location resolves pickup and drop independently with zero corruption.",
+        "expected_value": "0 mismatches",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "complete=31, partial=30",
+        "check_code": "STAR-008",
+        "check_name": "Partial-month handling in dim_date distinguishes July (31d) vs June (14d) & August (16d)",
+        "details": "Verifies complete vs partial calendar month flags in dim_date.",
+        "expected_value": "complete=31, partial=30",
+        "severity": "HIGH",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "7 flagged base localities",
+        "check_code": "STAR-009",
+        "check_name": "Seven duplicate-generator base localities preserved and flagged in dim_location",
+        "details": "Flags Kothanur, Ramamurthy Nagar, Banaswadi, Kalyan Nagar, HRBR Layout, Hulimavu, Gottigere.",
+        "expected_value": "7 flagged base localities",
+        "severity": "HIGH",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "status_sum=50000, line_sum=50000, daily_sum=50000, hourly_sum=50000, pickup_sum=50000, drop_sum=50000",
+        "check_code": "STAR-010",
+        "check_name": "Completed + Cancelled = 50,000 and Passenger + Parcel = 50,000 via views (zero fan-out)",
+        "details": "Proves zero join fan-out or double counting across every analytical view.",
+        "expected_value": "status_sum=50000, line_sum=50000, daily_sum=50000, hourly_sum=50000, pickup_sum=50000, drop_sum=50000",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      }
+    ],
+    "integrity_failures": [],
+    "run_id": "56c3a6b7-9332-4461-a74e-565264b0cc9d"
+  }
+}

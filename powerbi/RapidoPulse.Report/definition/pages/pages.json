@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p01_executive_overview",
+    "p02_revenue_fare",
+    "p03_service_performance",
+    "p04_locality_intelligence",
+    "p05_temporal_analysis",
+    "p06_data_quality",
+    "p07_locality_drillthrough",
+    "p08_kpi_tooltip"
+  ],
+  "activePageName": "p01_executive_overview"
+}

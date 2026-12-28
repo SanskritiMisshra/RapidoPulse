@@ -1,0 +1,59 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+
+# Testing / caching
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data directories (raw data is immutable and must not be committed without approval)
+data/
+data/raw/
+data/interim/
+data/processed/
+
+# Local PostgreSQL cluster files, dumps, and logs
+.pgdata/
+pgdata/
+*.sql.bak
+*.dump
+*.log
+
+# Power BI local cache and user settings (never commit caches or credentials)
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf
+
+# Credentials and environment secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token
+*.pem
+*.key
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

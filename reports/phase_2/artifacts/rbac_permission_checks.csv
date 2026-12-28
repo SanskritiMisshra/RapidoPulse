@@ -1,0 +1,10 @@
+check_code,role,description,expected,actual,status
+RBAC-01,bi_ro,bi_ro cannot SELECT from raw.rides_source,DENIED (InsufficientPrivilege),DENIED (permission denied for schema raw),PASS
+RBAC-02,bi_ro,bi_ro cannot SELECT from staging.rides_cleaned,DENIED (InsufficientPrivilege),DENIED (permission denied for schema staging),PASS
+RBAC-03,bi_ro,bi_ro cannot SELECT from audit.etl_runs,DENIED (InsufficientPrivilege),DENIED (permission denied for schema audit),PASS
+RBAC-04,bi_ro,bi_ro cannot CREATE table in analytics,DENIED (InsufficientPrivilege),DENIED (permission denied for schema analytics),PASS
+RBAC-05,bi_ro,bi_ro has USAGE privilege on analytics schema,ALLOWED,ALLOWED,PASS
+RBAC-06,etl,etl cannot DELETE from raw.rides_source,DENIED (InsufficientPrivilege),DENIED (permission denied for table rides_source),PASS
+RBAC-07,etl,etl cannot UPDATE raw.rides_source,DENIED (InsufficientPrivilege),DENIED (permission denied for table rides_source),PASS
+RBAC-08,etl,etl cannot DELETE from audit.etl_runs,DENIED (InsufficientPrivilege),DENIED (permission denied for table etl_runs),PASS
+RBAC-09,etl,etl can SELECT from raw.rides_source and staging.rides_cleaned,ALLOWED,ALLOWED,PASS

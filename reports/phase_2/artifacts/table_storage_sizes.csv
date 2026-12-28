@@ -1,0 +1,7 @@
+object_name,object_type,heap_bytes,indexes_bytes,total_bytes
+audit.etl_runs,table,8192,32768,49152
+audit.etl_validation_results,table,8192,16384,32768
+audit.financial_reconciliation,table,8192,16384,32768
+audit.raw_rejected_records,table,0,8192,16384
+raw.rides_source,table,14139392,3686400,17858560
+staging.rides_cleaned,table,23576576,9248768,32866304

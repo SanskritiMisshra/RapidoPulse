@@ -1,0 +1,26 @@
+source_base_locality,destination_base_locality,base_od_corridor,bookings,completed_bookings,avg_distance_km,min_distance_km,max_distance_km,distance_range_km,completed_gross_fare_inr
+Banerghatta Road,Kalyan Nagar,Banerghatta Road -> Kalyan Nagar,13,10,24.01,1.91,48.84,46.93,5955.93
+Kothanur,Gottigere,Kothanur -> Gottigere,13,10,25.29,1.98,49.49,47.51,4344.56
+Nelamangala,HRBR Layout,Nelamangala -> HRBR Layout,13,12,29.65,1.51,48.32,46.81,4935.42
+Hulimavu,Gottigere,Hulimavu -> Gottigere,12,10,30.93,6.29,49.79,43.5,6445.36
+Kothnur,Kothanur,Kothnur -> Kothanur,12,11,21.88,1.4,46.23,44.83,4970.31
+Ramamurthy Nagar,Gottigere,Ramamurthy Nagar -> Gottigere,12,11,25.89,1.6,49.41,47.81,5791.65
+Ramamurthy Nagar,Kothanur,Ramamurthy Nagar -> Kothanur,12,12,26.37,6.43,49.44,43.01,6231.73
+Banaswadi,Shivaji Nagar,Banaswadi -> Shivaji Nagar,11,10,27.42,2.87,43.94,41.07,5719.12
+Gottigere,Gottigere,Gottigere -> Gottigere,11,11,27.05,3.91,46.92,43.01,5847.26
+HRBR Layout,Banaswadi,HRBR Layout -> Banaswadi,11,9,20.22,1.27,46.46,45.19,6524.67
+Hosur Road,Banaswadi,Hosur Road -> Banaswadi,11,8,27.41,2.7,48.43,45.73,4447.5
+Kalyan Nagar,Chikkagubbi,Kalyan Nagar -> Chikkagubbi,11,9,30.46,5.25,48.14,42.89,5574.07
+Kalyan Nagar,Hennur Road,Kalyan Nagar -> Hennur Road,11,10,27.92,1.5,45.63,44.13,6014.12
+Pai Layout,Hulimavu,Pai Layout -> Hulimavu,11,9,26.34,3.1,47.43,44.33,4734.05
+RMV 2nd Stage,Kalyan Nagar,RMV 2nd Stage -> Kalyan Nagar,11,11,27.61,9.88,41.48,31.6,6802.07
+Ramamurthy Nagar,Banaswadi,Ramamurthy Nagar -> Banaswadi,11,9,24.96,7.03,48.41,41.38,5114.19
+Ramamurthy Nagar,Bommanahalli,Ramamurthy Nagar -> Bommanahalli,11,11,28.61,12.66,43.15,30.49,6267.94
+Ramamurthy Nagar,Kalyan Nagar,Ramamurthy Nagar -> Kalyan Nagar,11,10,20.8,3.55,48.23,44.68,6351.3
+Banaswadi,Kothanur,Banaswadi -> Kothanur,10,9,28.17,8.15,44.45,36.3,5990.04
+Banaswadi,Naganathapura,Banaswadi -> Naganathapura,10,9,29.41,4.76,44.37,39.61,5141.76
+Dasarahalli,Banaswadi,Dasarahalli -> Banaswadi,10,9,21.44,1.66,37.46,35.8,4400.28
+Dr. Shivaram Karanth Nagar,Kalyan Nagar,Dr. Shivaram Karanth Nagar -> Kalyan Nagar,10,10,36.71,6.42,48.72,42.3,4565.22
+Gottigere,Hulimavu,Gottigere -> Hulimavu,10,10,35.2,17.35,49.89,32.54,5844.1
+Gottigere,Nagawara,Gottigere -> Nagawara,10,7,26.7,3.24,49.3,46.06,4303.19
+Harohalli,Hulimavu,Harohalli -> Hulimavu,10,9,33.06,9.04,48.87,39.83,3954.17

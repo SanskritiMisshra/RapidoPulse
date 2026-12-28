@@ -1,0 +1,588 @@
+{
+  "benchmarks": {
+    "comparison": [
+      {
+        "after_median_ms": 36.23,
+        "after_plan": "Bitmap Heap Scan | Bitmap Index Scan (idx_staging_rides_date_status)",
+        "after_shared_hits": 2902,
+        "before_median_ms": 41.696,
+        "before_plan": "Seq Scan",
+        "before_shared_hits": 2878,
+        "latency_reduction_pct": 13.1,
+        "query_name": "Q1: Date-range completed KPI summary (July 2024 complete calendar month)",
+        "speedup_x": 1.15
+      },
+      {
+        "after_median_ms": 8.361,
+        "after_plan": "Index Only Scan (idx_staging_rides_service_status)",
+        "after_shared_hits": 101,
+        "before_median_ms": 34.338,
+        "before_plan": "Seq Scan",
+        "before_shared_hits": 2878,
+        "latency_reduction_pct": 75.7,
+        "query_name": "Q2: Service performance rollup (completed rides, covered by INCLUDE index)",
+        "speedup_x": 4.11
+      },
+      {
+        "after_median_ms": 0.135,
+        "after_plan": "Bitmap Heap Scan | Bitmap Index Scan (idx_staging_rides_base_localities)",
+        "after_shared_hits": 16,
+        "before_median_ms": 26.287,
+        "before_plan": "Seq Scan",
+        "before_shared_hits": 2878,
+        "latency_reduction_pct": 99.5,
+        "query_name": "Q3: Derived base locality corridor lookup",
+        "speedup_x": 194.72
+      },
+      {
+        "after_median_ms": 5.06,
+        "after_plan": "Index Only Scan (idx_staging_rides_payment_completed)",
+        "after_shared_hits": 46,
+        "before_median_ms": 39.86,
+        "before_plan": "Seq Scan",
+        "before_shared_hits": 2878,
+        "latency_reduction_pct": 87.3,
+        "query_name": "Q4: Completed payment channel breakdown (partial index target)",
+        "speedup_x": 7.88
+      },
+      {
+        "after_median_ms": 2.129,
+        "after_plan": "Index Only Scan (idx_staging_rides_speed_anomaly)",
+        "after_shared_hits": 14,
+        "before_median_ms": 37.295,
+        "before_plan": "Seq Scan",
+        "before_shared_hits": 2878,
+        "latency_reduction_pct": 94.3,
+        "query_name": "Q5: Operational speed-anomaly monitoring (partial index target)",
+        "speedup_x": 17.52
+      },
+      {
+        "after_median_ms": 71.367,
+        "after_plan": "Seq Scan",
+        "after_shared_hits": 2878,
+        "before_median_ms": 74.015,
+        "before_plan": "Seq Scan",
+        "before_shared_hits": 2878,
+        "latency_reduction_pct": 3.6,
+        "query_name": "Q6: Full-table monthly + service-line executive summary (intentionally full-scan baseline)",
+        "speedup_x": 1.04
+      }
+    ],
+    "index_sizes": [
+      {
+        "index_bytes": 16384,
+        "index_name": "audit.etl_runs_pkey",
+        "table_name": "audit.etl_runs"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "audit.idx_audit_etl_runs_started_at",
+        "table_name": "audit.etl_runs"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "audit.etl_validation_results_pkey",
+        "table_name": "audit.etl_validation_results"
+      },
+      {
+        "index_bytes": 16384,
+        "index_name": "audit.financial_reconciliation_pkey",
+        "table_name": "audit.financial_reconciliation"
+      },
+      {
+        "index_bytes": 8192,
+        "index_name": "audit.raw_rejected_records_pkey",
+        "table_name": "audit.raw_rejected_records"
+      },
+      {
+        "index_bytes": 2547712,
+        "index_name": "raw.rides_source_pkey",
+        "table_name": "raw.rides_source"
+      },
+      {
+        "index_bytes": 1138688,
+        "index_name": "raw.rides_source_source_row_number_key",
+        "table_name": "raw.rides_source"
+      },
+      {
+        "index_bytes": 1310720,
+        "index_name": "staging.idx_staging_rides_base_localities",
+        "table_name": "staging.rides_cleaned"
+      },
+      {
+        "index_bytes": 385024,
+        "index_name": "staging.idx_staging_rides_date_status",
+        "table_name": "staging.rides_cleaned"
+      },
+      {
+        "index_bytes": 1531904,
+        "index_name": "staging.idx_staging_rides_payment_completed",
+        "table_name": "staging.rides_cleaned"
+      },
+      {
+        "index_bytes": 3112960,
+        "index_name": "staging.idx_staging_rides_service_status",
+        "table_name": "staging.rides_cleaned"
+      },
+      {
+        "index_bytes": 360448,
+        "index_name": "staging.idx_staging_rides_speed_anomaly",
+        "table_name": "staging.rides_cleaned"
+      },
+      {
+        "index_bytes": 2547712,
+        "index_name": "staging.rides_cleaned_pkey",
+        "table_name": "staging.rides_cleaned"
+      }
+    ],
+    "iterations_per_query": 5,
+    "table_sizes": [
+      {
+        "heap_bytes": 8192,
+        "indexes_bytes": 32768,
+        "object_name": "audit.etl_runs",
+        "object_type": "table",
+        "total_bytes": 49152
+      },
+      {
+        "heap_bytes": 8192,
+        "indexes_bytes": 16384,
+        "object_name": "audit.etl_validation_results",
+        "object_type": "table",
+        "total_bytes": 32768
+      },
+      {
+        "heap_bytes": 8192,
+        "indexes_bytes": 16384,
+        "object_name": "audit.financial_reconciliation",
+        "object_type": "table",
+        "total_bytes": 32768
+      },
+      {
+        "heap_bytes": 0,
+        "indexes_bytes": 8192,
+        "object_name": "audit.raw_rejected_records",
+        "object_type": "table",
+        "total_bytes": 16384
+      },
+      {
+        "heap_bytes": 14139392,
+        "indexes_bytes": 3686400,
+        "object_name": "raw.rides_source",
+        "object_type": "table",
+        "total_bytes": 17858560
+      },
+      {
+        "heap_bytes": 23576576,
+        "indexes_bytes": 9248768,
+        "object_name": "staging.rides_cleaned",
+        "object_type": "table",
+        "total_bytes": 32866304
+      }
+    ]
+  },
+  "etl_initial_run": {
+    "raw_ingestion": {
+      "duration_ms": 2735.37,
+      "rows_inserted": 50000,
+      "rows_read": 50000,
+      "rows_rejected": 0,
+      "rows_updated": 0,
+      "run_id": "fe6225e0-76f4-40c4-8d0f-6d198b44881c",
+      "source_file_name": "rides_data.csv",
+      "source_file_sha256": "3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777",
+      "stage": "raw_ingestion",
+      "status": "SUCCESS"
+    },
+    "staging_transform": {
+      "duration_ms": 11444.19,
+      "rows_inserted": 50000,
+      "rows_read": 50000,
+      "rows_rejected": 0,
+      "rows_updated": 0,
+      "run_id": "25ad0fbd-5802-4aee-b202-e4a5d1f41c9d",
+      "source_file_sha256": "3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777",
+      "stage": "staging_transform",
+      "status": "SUCCESS"
+    }
+  },
+  "etl_restartability_run": {
+    "raw_ingestion": {
+      "duration_ms": 1195.7,
+      "rows_inserted": 0,
+      "rows_read": 50000,
+      "rows_rejected": 0,
+      "rows_updated": 0,
+      "run_id": "ec0569cc-8495-4a05-9b6a-b4d5e214e6f9",
+      "source_file_name": "rides_data.csv",
+      "source_file_sha256": "3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777",
+      "stage": "raw_ingestion",
+      "status": "SUCCESS"
+    },
+    "staging_transform": {
+      "duration_ms": 8323.29,
+      "rows_inserted": 0,
+      "rows_read": 50000,
+      "rows_rejected": 0,
+      "rows_updated": 0,
+      "run_id": "66893904-7f94-4b5f-a886-e55c4a9c595f",
+      "source_file_sha256": "3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777",
+      "stage": "staging_transform",
+      "status": "SUCCESS"
+    }
+  },
+  "provision": {
+    "cluster_status": "started",
+    "database": "rapidopulse",
+    "ddl_applied": [
+      "02_create_audit_tables.sql",
+      "03_create_raw_tables.sql",
+      "04_create_staging_tables.sql"
+    ],
+    "pg_data_dir": "D:\\RapidoPulse\\.pgdata",
+    "pg_version": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+    "roles_configured": [
+      "rapidopulse_admin",
+      "rapidopulse_etl",
+      "rapidopulse_bi_ro"
+    ]
+  },
+  "raw_integrity_after": {
+    "is_intact": true,
+    "missing_files": [],
+    "modified_files": [],
+    "unexpected_files": [],
+    "verified_file_count": 3
+  },
+  "raw_integrity_before": {
+    "is_intact": true,
+    "missing_files": [],
+    "modified_files": [],
+    "unexpected_files": [],
+    "verified_file_count": 3
+  },
+  "rbac_checks": [
+    {
+      "actual": "DENIED (permission denied for schema raw)",
+      "check_code": "RBAC-01",
+      "description": "bi_ro cannot SELECT from raw.rides_source",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "DENIED (permission denied for schema staging)",
+      "check_code": "RBAC-02",
+      "description": "bi_ro cannot SELECT from staging.rides_cleaned",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "DENIED (permission denied for schema audit)",
+      "check_code": "RBAC-03",
+      "description": "bi_ro cannot SELECT from audit.etl_runs",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "DENIED (permission denied for schema analytics)",
+      "check_code": "RBAC-04",
+      "description": "bi_ro cannot CREATE table in analytics",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "ALLOWED",
+      "check_code": "RBAC-05",
+      "description": "bi_ro has USAGE privilege on analytics schema",
+      "expected": "ALLOWED",
+      "role": "bi_ro",
+      "status": "PASS"
+    },
+    {
+      "actual": "DENIED (permission denied for table rides_source)",
+      "check_code": "RBAC-06",
+      "description": "etl cannot DELETE from raw.rides_source",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "etl",
+      "status": "PASS"
+    },
+    {
+      "actual": "DENIED (permission denied for table rides_source)",
+      "check_code": "RBAC-07",
+      "description": "etl cannot UPDATE raw.rides_source",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "etl",
+      "status": "PASS"
+    },
+    {
+      "actual": "DENIED (permission denied for table etl_runs)",
+      "check_code": "RBAC-08",
+      "description": "etl cannot DELETE from audit.etl_runs",
+      "expected": "DENIED (InsufficientPrivilege)",
+      "role": "etl",
+      "status": "PASS"
+    },
+    {
+      "actual": "ALLOWED",
+      "check_code": "RBAC-09",
+      "description": "etl can SELECT from raw.rides_source and staging.rides_cleaned",
+      "expected": "ALLOWED",
+      "role": "etl",
+      "status": "PASS"
+    }
+  ],
+  "validations": {
+    "financial_failures": [],
+    "financial_reconciliation": [
+      {
+        "control_code": "FIN-001",
+        "control_name": "Raw source total_fare vs Staging all-booking total_fare",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Independent raw-to-staging decimal/paise verification.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-002",
+        "control_name": "Staging base ride_charge + misc_charge vs completed total_fare",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Component additive reconciliation in exact BIGINT paise.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-003",
+        "control_name": "All-booking recorded fare vs completed-only gross booking value",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Confirms zero fare leakage on all 5,036 cancelled bookings.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-004",
+        "control_name": "Cancelled booking recorded fare equals zero paise",
+        "diff_paise": 0,
+        "lhs_inr": 0.0,
+        "lhs_paise": 0,
+        "notes": "Reproduces Phase 1 zero-cancelled-fare finding directly in PostgreSQL.",
+        "rhs_inr": 0.0,
+        "rhs_paise": 0,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-005",
+        "control_name": "Passenger Mobility + Parcel Logistics vs Completed Gross Booking Value",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Verifies exact service-line additivity (Passenger 85.02% + Parcel 14.98%).",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-006",
+        "control_name": "Sum of 5 Service Categories vs Completed Gross Booking Value",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Cross-dimension service rollup reconciliation.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-007",
+        "control_name": "Sum of 4 Digital Payment Rails vs Completed Gross Booking Value",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Cross-dimension payment rollup reconciliation (completed rides only).",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-008",
+        "control_name": "Sum of Monthly Rollups vs Completed Gross Booking Value",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Cross-dimension calendar month rollup reconciliation.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      },
+      {
+        "control_code": "FIN-009",
+        "control_name": "NUMERIC(10,2) total_fare_inr vs BIGINT total_fare_paise parity",
+        "diff_paise": 0,
+        "lhs_inr": 24612983.05,
+        "lhs_paise": 2461298305,
+        "notes": "Confirms zero rounding divergence between NUMERIC(10,2) and BIGINT paise columns.",
+        "rhs_inr": 24612983.05,
+        "rhs_paise": 2461298305,
+        "status": "PASS"
+      }
+    ],
+    "postgres_independent_summary": {
+      "base_paise": "2349048878",
+      "cancelled_bookings": 5036,
+      "cancelled_fare_paise": "0",
+      "cancelled_telemetry": 5036,
+      "completed_bookings": 44964,
+      "completed_gross_paise": "2461298305",
+      "distinct_dates": 61,
+      "earliest_date": "2024-06-17",
+      "latest_date": "2024-08-16",
+      "misc_paise": "112249427",
+      "parcel_paise": "368651415",
+      "passenger_paise": "2092646890",
+      "payment_literal_nan": 5036,
+      "self_loop_base": 340,
+      "self_loop_raw": 4,
+      "speed_gt100": 3293,
+      "speed_gt60": 7559,
+      "speed_implausible": 9855,
+      "speed_lt3": 2296,
+      "total_bookings": 50000,
+      "total_fare_float_drift": 10671
+    },
+    "run_id": "25ad0fbd-5802-4aee-b202-e4a5d1f41c9d",
+    "validation_checks": [
+      {
+        "actual_value": "50000",
+        "check_code": "VAL-001",
+        "check_name": "Raw table exact row count",
+        "details": "Verifies all 50,000 source CSV records landed in raw.rides_source.",
+        "expected_value": "50000",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "50000",
+        "check_code": "VAL-002",
+        "check_name": "Staging table exact row count",
+        "details": "Verifies zero records dropped during staging transformation.",
+        "expected_value": "50000",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0",
+        "check_code": "VAL-003",
+        "check_name": "Zero missing raw records in staging",
+        "details": "Every ride_id in raw.rides_source exists in staging.rides_cleaned.",
+        "expected_value": "0",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "50000",
+        "check_code": "VAL-004",
+        "check_name": "Unique ride_id count matches row count",
+        "details": "Confirms 1:1 grain per ride_id with zero duplicate keys.",
+        "expected_value": "50000",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0",
+        "check_code": "VAL-005",
+        "check_name": "Zero invalid service or status categories",
+        "details": "Validates allowed domain values for services and ride_status.",
+        "expected_value": "0",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "raw_nan=5036, staging_na=5036, staging_nan=0",
+        "check_code": "VAL-006",
+        "check_name": "Cancelled payment normalization preserves raw literal nan",
+        "details": "Raw layer preserves literal nan; staging maps cancelled payments cleanly without touching raw.",
+        "expected_value": "raw_nan=5036, staging_na=5036, staging_nan=0",
+        "severity": "HIGH",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0",
+        "check_code": "VAL-007",
+        "check_name": "No FLOAT or DOUBLE PRECISION columns in staging",
+        "details": "Enforces exact NUMERIC and BIGINT paise types for financial and distance precision.",
+        "expected_value": "0",
+        "severity": "CRITICAL",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0 mismatches",
+        "check_code": "VAL-008",
+        "check_name": "Speed anomaly flags match exact mathematical rules",
+        "details": "Verifies is_speed_gt_60_kmh, is_speed_extreme_gt_100_kmh, is_speed_low_lt_3_kmh, and is_speed_implausible.",
+        "expected_value": "0 mismatches",
+        "severity": "HIGH",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0 mismatches",
+        "check_code": "VAL-009",
+        "check_name": "Self-loop and cancelled-telemetry flags match rules",
+        "details": "Verifies exact self-loop, base-locality intra-area, and cancelled-telemetry flags.",
+        "expected_value": "0 mismatches",
+        "severity": "HIGH",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "src=152, dst=152, blanks=0",
+        "check_code": "VAL-010",
+        "check_name": "Derived base localities non-empty and exact cardinality",
+        "details": "Confirms deterministic SQL locality parsing matches 152 base localities with zero blanks.",
+        "expected_value": "src=152, dst=152, blanks=0",
+        "severity": "MEDIUM",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "0 tables",
+        "check_code": "VAL-011",
+        "check_name": "Analytics schema reserved and empty in Phase 2",
+        "details": "Ensures Phase 3 dimensional modeling has not begun prematurely.",
+        "expected_value": "0 tables",
+        "severity": "INFO",
+        "status": "PASS"
+      },
+      {
+        "actual_value": "speed_gt60=7559, speed_gt100=3293, speed_lt3=2296, self_loop=4, base_intra=340, canc_telem=5036",
+        "check_code": "VAL-012",
+        "check_name": "Synthetic data quality flags retained (non-destructive)",
+        "details": "Dataset contains verified synthetic anomalies retained via flags; must not be represented as real Rapido telemetry.",
+        "expected_value": "All 50,000 rows retained with flags",
+        "severity": "INFO",
+        "status": "WARNING"
+      }
+    ],
+    "validation_failures": [],
+    "validation_warnings": [
+      {
+        "actual_value": "speed_gt60=7559, speed_gt100=3293, speed_lt3=2296, self_loop=4, base_intra=340, canc_telem=5036",
+        "check_code": "VAL-012",
+        "check_name": "Synthetic data quality flags retained (non-destructive)",
+        "details": "Dataset contains verified synthetic anomalies retained via flags; must not be represented as real Rapido telemetry.",
+        "expected_value": "All 50,000 rows retained with flags",
+        "severity": "INFO",
+        "status": "WARNING"
+      }
+    ]
+  }
+}

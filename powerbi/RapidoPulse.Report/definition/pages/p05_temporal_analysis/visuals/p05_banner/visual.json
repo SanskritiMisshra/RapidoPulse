@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p05_banner",
+  "position": {
+    "x": 198,
+    "y": 676,
+    "z": 2500,
+    "width": 1068,
+    "height": 34
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "TEMPORAL GOVERNANCE: Only July 2024 (31/31d) is complete; June (14/30d) and August (16/31d) are partial months. Daily & hourly distributions are statistically uniform — zero seasonality or rush-hour claims.",
+                    "textStyle": {
+                      "color": "#374151",
+                      "fontSize": "8.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "vcObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": "#FEFCE8"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

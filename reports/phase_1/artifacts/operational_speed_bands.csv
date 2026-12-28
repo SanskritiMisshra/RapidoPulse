@@ -1,0 +1,8 @@
+speed_band,all_bookings,all_share_pct,completed_bookings,completed_share_pct,is_anomaly_band
+< 3 km/h (Crawl Anomaly),2303,4.61,2062,4.59,True
+3 - 20 km/h (Congested Urban),18427,36.85,16664,37.06,False
+20 - 40 km/h (Normal Urban),15990,31.98,14343,31.9,False
+40 - 60 km/h (Fast Arterial),5721,11.44,5118,11.38,False
+60 - 80 km/h (Implausible Urban),2623,5.25,2362,5.25,True
+80 - 100 km/h (Severe Anomaly),1643,3.29,1471,3.27,True
+> 100 km/h (Physically Impossible),3293,6.59,2944,6.55,True

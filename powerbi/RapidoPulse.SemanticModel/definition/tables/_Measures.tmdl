@@ -1,0 +1,263 @@
+table _Measures
+	lineageTag: 22222222-0008-4000-8000-000000000001
+
+	/// Total ride and parcel bookings across all statuses (50,000 overall). Keeps cancelled bookings in total volume. Validation: analytics.vw_executive_ride_summary.total_bookings.
+	measure 'Total Rides' = COUNTROWS ( fact_rides )
+		formatString: #,##0
+		displayFolder: 01 Executive
+		lineageTag: 33333333-0001-4000-8000-000000000001
+
+	/// Completed ride and parcel bookings only (44,964 overall). Validation: analytics.vw_executive_ride_summary.completed_bookings.
+	measure 'Completed Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_completed] = TRUE () )
+		formatString: #,##0
+		displayFolder: 01 Executive
+		lineageTag: 33333333-0001-4000-8000-000000000002
+
+	/// Cancelled bookings only (5,036 overall). Validation: analytics.vw_executive_ride_summary.cancelled_bookings.
+	measure 'Cancelled Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_cancelled] = TRUE () )
+		formatString: #,##0
+		displayFolder: 01 Executive
+		lineageTag: 33333333-0001-4000-8000-000000000003
+
+	/// Share of total bookings successfully completed (89.93% overall). Validation: analytics.vw_executive_ride_summary.completion_rate_pct.
+	measure 'Completion Rate' = DIVIDE ( [Completed Rides], [Total Rides] )
+		formatString: 0.00%
+		displayFolder: 01 Executive
+		lineageTag: 33333333-0001-4000-8000-000000000004
+
+	/// Share of total bookings cancelled (10.07% overall). Validation: analytics.vw_executive_ride_summary.cancellation_rate_pct.
+	measure 'Cancellation Rate' = DIVIDE ( [Cancelled Rides], [Total Rides] )
+		formatString: 0.00%
+		displayFolder: 01 Executive
+		lineageTag: 33333333-0001-4000-8000-000000000005
+
+	/// Exact integer-paise Gross Completed Booking Value (2,461,298,305 paise). Excludes cancelled rides. NOT Rapido net revenue. Validation: analytics.vw_executive_ride_summary.gross_completed_booking_value_paise.
+	measure 'Gross Completed Booking Value (Paise)' = CALCULATE ( SUM ( fact_rides[total_fare_paise] ), fact_rides[is_completed] = TRUE () )
+		formatString: #,##0
+		isHidden
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000001
+
+	/// Gross Completed Booking Value in Assumed INR (INR 24,612,983.05 overall) computed from exact integer paise. Excludes cancelled bookings. NEVER call Rapido net revenue. Validation: analytics.vw_executive_ride_summary.gross_completed_booking_value_inr.
+	measure 'Gross Completed Booking Value' = DIVIDE ( [Gross Completed Booking Value (Paise)], 100 )
+		formatString: "INR "#,##0.00
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000002
+
+	/// Total recorded customer fare across all booking rows in Assumed INR (INR 24,612,983.05; equals Completed Gross Booking Value because cancelled fare = INR 0.00). Validation: analytics.vw_executive_ride_summary.total_recorded_fare_inr.
+	measure 'Total Recorded Fare' = DIVIDE ( SUM ( fact_rides[total_fare_paise] ), 100 )
+		formatString: "INR "#,##0.00
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000003
+
+	/// Completed-ride base ride charge in Assumed INR (INR 23,490,488.78; 95.44% of gross completed value). Validation: analytics.vw_executive_ride_summary.completed_base_ride_charge_inr.
+	measure 'Base Ride Charge' = DIVIDE ( CALCULATE ( SUM ( fact_rides[base_ride_charge_paise] ), fact_rides[is_completed] = TRUE () ), 100 )
+		formatString: "INR "#,##0.00
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000004
+
+	/// Completed-ride miscellaneous surcharges in Assumed INR (INR 1,122,494.27; 4.56% of gross completed value). Validation: analytics.vw_executive_ride_summary.completed_misc_charge_inr.
+	measure 'Miscellaneous Charge' = DIVIDE ( CALCULATE ( SUM ( fact_rides[misc_charge_paise] ), fact_rides[is_completed] = TRUE () ), 100 )
+		formatString: "INR "#,##0.00
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000005
+
+	/// Recorded fare on cancelled bookings (verified INR 0.00). Validation: analytics.vw_executive_ride_summary.cancelled_recorded_fare_paise.
+	measure 'Cancelled Recorded Fare' = COALESCE ( DIVIDE ( CALCULATE ( SUM ( fact_rides[total_fare_paise] ), fact_rides[is_cancelled] = TRUE () ), 100 ), 0 )
+		formatString: "INR "#,##0.00
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000006
+
+	/// Average gross fare per completed booking (INR 547.39 overall). Denominator strictly excludes cancelled rides. Validation: analytics.vw_executive_ride_summary.avg_completed_fare_inr.
+	measure 'Average Completed Fare' = DIVIDE ( [Gross Completed Booking Value], [Completed Rides] )
+		formatString: "INR "#,##0.00
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000007
+
+	/// Base ride charge share of gross completed booking value (95.44%).
+	measure 'Base Charge Share' = DIVIDE ( [Base Ride Charge], [Gross Completed Booking Value] )
+		formatString: 0.00%
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000008
+
+	/// Miscellaneous charge share of gross completed booking value (4.56%).
+	measure 'Misc Charge Share' = DIVIDE ( [Miscellaneous Charge], [Gross Completed Booking Value] )
+		formatString: 0.00%
+		displayFolder: 02 Financial (Gross Booking Value)
+		lineageTag: 33333333-0002-4000-8000-000000000009
+
+	/// Share of total Gross Completed Booking Value across all services (filter-context safe). Validation: analytics.vw_service_category_performance.gross_booking_value_share_pct.
+	measure 'Gross Booking Value Share' = DIVIDE ( [Gross Completed Booking Value], CALCULATE ( [Gross Completed Booking Value], ALLSELECTED ( dim_service ) ) )
+		formatString: 0.00%
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000001
+
+	/// Passenger Mobility total bookings (bike, auto, cab economy, bike lite = 42,541). Validation: analytics.vw_service_line_performance.
+	measure 'Passenger Mobility Rides' = CALCULATE ( [Total Rides], dim_service[service_line] = "Passenger Mobility" )
+		formatString: #,##0
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000002
+
+	/// Parcel Logistics total bookings (parcel = 7,459). Validation: analytics.vw_service_line_performance.
+	measure 'Parcel Logistics Rides' = CALCULATE ( [Total Rides], dim_service[service_line] = "Parcel Logistics" )
+		formatString: #,##0
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000003
+
+	/// Passenger Mobility Gross Completed Booking Value (INR 20,926,468.90). Validation: analytics.vw_service_line_performance.
+	measure 'Passenger Gross Booking Value' = CALCULATE ( [Gross Completed Booking Value], dim_service[service_line] = "Passenger Mobility" )
+		formatString: "INR "#,##0.00
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000004
+
+	/// Parcel Logistics Gross Completed Booking Value (INR 3,686,514.15). Validation: analytics.vw_service_line_performance.
+	measure 'Parcel Gross Booking Value' = CALCULATE ( [Gross Completed Booking Value], dim_service[service_line] = "Parcel Logistics" )
+		formatString: "INR "#,##0.00
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000005
+
+	/// Passenger Mobility share of Gross Completed Booking Value (85.02%).
+	measure 'Passenger Value Share' = DIVIDE ( [Passenger Gross Booking Value], [Gross Completed Booking Value] )
+		formatString: 0.00%
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000006
+
+	/// Parcel Logistics share of Gross Completed Booking Value (14.98%).
+	measure 'Parcel Value Share' = DIVIDE ( [Parcel Gross Booking Value], [Gross Completed Booking Value] )
+		formatString: 0.00%
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000007
+
+	/// Average completed-ride distance in km (25.50 km overall). Excludes cancelled rides. Validation: analytics.vw_executive_ride_summary.avg_completed_distance_km.
+	measure 'Avg Completed Distance (km)' = CALCULATE ( AVERAGE ( fact_rides[distance_km] ), fact_rides[is_completed] = TRUE () )
+		formatString: #,##0.00
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000008
+
+	/// Average completed-ride duration in minutes (64.37 min overall). Excludes cancelled rides. Validation: analytics.vw_executive_ride_summary.avg_completed_duration_min.
+	measure 'Avg Completed Duration (min)' = CALCULATE ( AVERAGE ( fact_rides[duration_min] ), fact_rides[is_completed] = TRUE () )
+		formatString: #,##0.00
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000009
+
+	/// Pickup booking count using active pickup_location_key -> dim_location relationship (50,000 total). Validation: analytics.vw_pickup_drop_locality_analysis.pickup_bookings.
+	measure 'Pickup Rides' = [Total Rides]
+		formatString: #,##0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000001
+
+	/// Drop booking count activating inactive drop_location_key -> dim_location via USERELATIONSHIP (50,000 total; prevents pickup/drop double counting). Validation: analytics.vw_pickup_drop_locality_analysis.drop_bookings.
+	measure 'Drop Rides' = CALCULATE ( [Total Rides], USERELATIONSHIP ( fact_rides[drop_location_key], dim_location[location_key] ) )
+		formatString: #,##0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000002
+
+	/// Net locality flow balance (Pickup Rides minus Drop Rides). Positive = net origin; negative = net destination.
+	measure 'Net Pickup vs Drop Flow' = [Pickup Rides] - [Drop Rides]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000003
+
+	/// Gross Completed Booking Value attributed to Drop locality via USERELATIONSHIP. Validation: analytics.vw_pickup_drop_locality_analysis.drop_gross_booking_value_inr.
+	measure 'Drop Gross Booking Value' = CALCULATE ( [Gross Completed Booking Value], USERELATIONSHIP ( fact_rides[drop_location_key], dim_location[location_key] ) )
+		formatString: "INR "#,##0.00
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000004
+
+	/// Pickup bookings originating in the 7 generator-duplicated base localities (~2x synthetic artifact).
+	measure 'Duplicate-Generator Locality Pickups' = CALCULATE ( [Pickup Rides], dim_location[is_duplicate_generator_base_locality] = TRUE () )
+		formatString: #,##0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000005
+
+	/// Distinct active calendar dates in the current filter context (61 overall; 14 June, 31 July, 16 August).
+	measure 'Active Calendar Days' = DISTINCTCOUNT ( dim_date[actual_date] )
+		formatString: #,##0
+		displayFolder: 05 Temporal Analysis
+		lineageTag: 33333333-0005-4000-8000-000000000001
+
+	/// Normalized average rides per active calendar day (prevents partial-month and 9-weekday vs 8-weekend distortion). Validation: analytics.vw_daily_ride_distribution.
+	measure 'Avg Rides per Active Day' = DIVIDE ( [Total Rides], [Active Calendar Days] )
+		formatString: #,##0.00
+		displayFolder: 05 Temporal Analysis
+		lineageTag: 33333333-0005-4000-8000-000000000002
+
+	/// Normalized Gross Completed Booking Value per active calendar day. Validation: analytics.vw_gross_completed_booking_value.avg_gross_booking_value_per_active_day_inr.
+	measure 'Avg Gross Booking Value per Active Day' = DIVIDE ( [Gross Completed Booking Value], [Active Calendar Days] )
+		formatString: "INR "#,##0.00
+		displayFolder: 05 Temporal Analysis
+		lineageTag: 33333333-0005-4000-8000-000000000003
+
+	/// Implausible-speed bookings (<3 km/h or >60 km/h exact decimal = 9,855). Validation: analytics.vw_data_quality_monitoring (DQF-01).
+	measure 'Implausible Speed Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_speed_implausible] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000001
+
+	/// Share of bookings with implausible implied speed (<3 or >60 km/h = 19.71%).
+	measure 'Implausible Speed Rate' = DIVIDE ( [Implausible Speed Rides], [Total Rides] )
+		formatString: 0.00%
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000002
+
+	/// Urban speed > 60 km/h bookings (7,559). Validation: analytics.vw_data_quality_monitoring (DQF-02).
+	measure 'Speed > 60 km/h Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_speed_gt_60_kmh] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000003
+
+	/// Extreme speed > 100 km/h bookings (3,293). Validation: analytics.vw_data_quality_monitoring (DQF-03).
+	measure 'Extreme Speed (>100 km/h) Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_speed_extreme_gt_100_kmh] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000004
+
+	/// Low crawl speed < 3 km/h bookings (2,296 exact decimal). Validation: analytics.vw_data_quality_monitoring (DQF-04).
+	measure 'Low Speed (<3 km/h) Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_speed_low_lt_3_kmh] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000005
+
+	/// Exact raw self-loop trips where pickup_location_key = drop_location_key (4 rows). Validation: analytics.vw_data_quality_monitoring (DQF-05).
+	measure 'Raw Self-Loop Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_self_loop_raw] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000006
+
+	/// Intra-area trips sharing the same derived base Bangalore locality (340 rows). Validation: analytics.vw_data_quality_monitoring (DQF-06).
+	measure 'Intra-Area (Base Locality) Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_self_loop_base_locality] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000007
+
+	/// Cancelled bookings retaining populated distance & duration telemetry (5,036 rows). Validation: analytics.vw_data_quality_monitoring (DQF-07).
+	measure 'Cancelled Rides with Telemetry' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_cancelled_with_telemetry] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000008
+
+	/// Completed rides with extreme implied fare-per-km (>100 or <5 INR/km = 7,214 rows). Validation: analytics.vw_data_quality_monitoring (DQF-12).
+	measure 'Extreme Fare-per-km Rides' = CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_fare_per_km_extreme] = TRUE () )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000009
+
+	/// Mandatory synthetic-data disclosure text displayed on dashboard banners and tooltips.
+	measure 'Synthetic Governance Banner' = "SYNTHETIC DATASET DISCLOSURE: Bangalore Rapido Ride Services Dataset (MIT License, 50,000 bookings, 2024-06-17 to 2024-08-16). Financial values represent Gross Completed Booking Value (Assumed INR) — NOT Rapido net revenue. Zero fabricated GPS, Cash/Card, driver, or customer data."
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000010
+
+	column _placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 22222222-0008-4000-8000-000000000099
+		summarizeBy: none
+		sourceColumn: _placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = Table.FromRows({{1}}, type table [_placeholder = Int64.Type])
+			in
+				Source

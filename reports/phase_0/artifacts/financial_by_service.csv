@@ -1,0 +1,6 @@
+cancellation_rate_pct,cancelled_rides,completed_rides,fare_distance_pearson_r,gross_total_fare,max_total_fare,mean_distance_km,mean_duration_min,mean_misc_charge,mean_ride_charge,mean_total_fare,median_fare_per_km,median_total_fare,min_total_fare,service,share_of_gross_fare_pct,std_total_fare,total_rides
+9.84,1213,11114,-0.013079,6099731.32,1047.77,25.53,65.04,24.93,523.9,548.83,21.39,549.96,51.08,auto,24.78,276.58,12327
+10.32,1561,13567,-0.009747,7432783.95,1047.8,25.35,64.04,24.98,522.88,547.86,21.62,542.43,53.75,bike,30.2,275.42,15128
+10.16,496,4388,-0.013331,2387720.59,1048.73,25.65,63.97,24.85,519.29,544.15,21.48,540.37,58.37,bike lite,9.7,273.4,4884
+10.33,1054,9148,0.003244,5006233.04,1044.48,25.5,64.18,24.77,522.48,547.25,21.62,545.35,52.53,cab economy,20.34,273.76,10202
+9.55,712,6747,0.013953,3686514.15,1048.8,25.65,64.42,25.34,521.06,546.39,21.64,543.79,50.58,parcel,14.98,274.97,7459

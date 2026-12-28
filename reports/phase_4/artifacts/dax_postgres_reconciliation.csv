@@ -1,0 +1,25 @@
+check_code,dax_measure,postgres_reference,dax_equivalent_value,postgres_view_value,unit,paise_variance,status
+P4-REC-01,Total Rides,vw_executive_ride_summary.total_bookings,50000,50000,bookings,,PASS
+P4-REC-02,Completed Rides,vw_executive_ride_summary.completed_bookings,44964,44964,bookings,,PASS
+P4-REC-03,Cancelled Rides,vw_executive_ride_summary.cancelled_bookings,5036,5036,bookings,,PASS
+P4-REC-04,Completion Rate,vw_executive_ride_summary.completion_rate_pct,89.93%,89.93%,pct,,PASS
+P4-REC-05,Cancellation Rate,vw_executive_ride_summary.cancellation_rate_pct,10.07%,10.07%,pct,,PASS
+P4-REC-06,Gross Completed Booking Value,vw_executive_ride_summary.gross_completed_booking_value_paise,INR 24612983.05,INR 24612983.05,INR (paise exact),0,PASS
+P4-REC-07,Total Recorded Fare,vw_executive_ride_summary.total_recorded_fare_paise,INR 24612983.05,INR 24612983.05,INR (paise exact),0,PASS
+P4-REC-08,Base Ride Charge,vw_executive_ride_summary.completed_base_ride_charge_paise,INR 23490488.78,INR 23490488.78,INR (paise exact),0,PASS
+P4-REC-09,Miscellaneous Charge,vw_executive_ride_summary.completed_misc_charge_paise,INR 1122494.27,INR 1122494.27,INR (paise exact),0,PASS
+P4-REC-10,Cancelled Recorded Fare,vw_executive_ride_summary.cancelled_recorded_fare_paise,INR 0.00,INR 0.00,INR (paise exact),0,PASS
+P4-REC-11,Average Completed Fare,vw_executive_ride_summary.avg_completed_fare_inr,INR 547.39,INR 547.39,INR,,PASS
+P4-REC-12,Passenger Gross Booking Value,vw_service_line_performance (Passenger Mobility),"INR 20926468.90 (42,541 rides)","INR 20926468.90 (42,541 rides)",INR (paise exact),0,PASS
+P4-REC-13,Parcel Gross Booking Value,vw_service_line_performance (Parcel Logistics),"INR 3686514.15 (7,459 rides)","INR 3686514.15 (7,459 rides)",INR (paise exact),0,PASS
+P4-REC-14,Service-Category Total Gross Value (5 categories),vw_service_category_performance,"INR 24612983.05 (50,000)","INR 24612983.05 (50,000)",INR (paise exact),0,PASS
+P4-REC-15,Payment-Method Total Gross Value (5 normalized rows),vw_payment_method_breakdown,"INR 24612983.05 (50,000)","INR 24612983.05 (50,000)",INR (paise exact),0,PASS
+P4-REC-16,Pickup & Drop Rides (Active + USERELATIONSHIP),vw_pickup_drop_locality_analysis,"pickup=50,000, drop=50,000","pickup=50,000, drop=50,000",bookings,0,PASS
+P4-REC-17,Daily & Hourly Ride + Gross Value Totals,vw_daily & vw_hourly_ride_distribution,"50,000 rides / INR 24612983.05","50,000 rides / INR 24612983.05",INR (paise exact),0,PASS
+P4-REC-18,Implausible Speed Rides,vw_data_quality_monitoring.is_speed_implausible,9855,9855,flagged rows,,PASS
+P4-REC-19,Speed > 60 km/h Rides,vw_data_quality_monitoring.is_speed_gt_60_kmh,7559,7559,flagged rows,,PASS
+P4-REC-20,Extreme Speed (>100 km/h) Rides,vw_data_quality_monitoring.is_speed_extreme_gt_100_kmh,3293,3293,flagged rows,,PASS
+P4-REC-21,Low Speed (<3 km/h) Rides,vw_data_quality_monitoring.is_speed_low_lt_3_kmh,2296,2296,flagged rows,,PASS
+P4-REC-22,Raw Self-Loop Rides,vw_data_quality_monitoring.is_self_loop_raw,4,4,flagged rows,,PASS
+P4-REC-23,Intra-Area (Base Locality) Rides,vw_data_quality_monitoring.is_self_loop_base_locality,340,340,flagged rows,,PASS
+P4-REC-24,Cancelled Rides with Telemetry,vw_data_quality_monitoring.is_cancelled_with_telemetry,5036,5036,flagged rows,,PASS

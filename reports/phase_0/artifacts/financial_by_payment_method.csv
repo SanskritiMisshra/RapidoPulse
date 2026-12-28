@@ -1,0 +1,5 @@
+completed_rides,gross_total_fare,mean_total_fare,median_total_fare,payment_method,share_of_completed_pct,share_of_gross_fare_pct
+11225,6131641.87,546.25,542.86,Amazon Pay,24.96,24.91
+11268,6171005.26,547.66,549.04,GPay,25.06,25.07
+11315,6201171.55,548.05,544.18,Paytm,25.16,25.19
+11156,6109164.37,547.61,542.78,QR scan,24.81,24.82

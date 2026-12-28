@@ -1,0 +1,6 @@
+service,service_line,total_bookings,booking_share_pct,completed_bookings,cancelled_bookings,completion_rate_pct,cancellation_rate_pct,base_ride_charge_inr,misc_charge_inr,completed_gross_fare_inr,completed_gross_fare_paise,gross_fare_share_pct,avg_completed_fare_inr,median_completed_fare_inr,std_completed_fare_inr,p25_completed_fare_inr,p75_completed_fare_inr,avg_completed_distance_km,median_completed_distance_km,avg_completed_duration_min,median_completed_duration_min,speed_gt_60_kmh_pct_all
+bike,Passenger Mobility,15128,30.26,13567,1561,89.68,10.32,7093913.61,338870.34,7432783.95,743278395,30.2,547.86,542.43,275.42,309.73,785.39,25.35,25.17,64.04,64.0,15.23
+auto,Passenger Mobility,12327,24.65,11114,1213,90.16,9.84,5822674.12,277057.2,6099731.32,609973132,24.78,548.83,549.96,276.58,306.54,791.01,25.53,25.39,65.04,65.0,14.63
+cab economy,Passenger Mobility,10202,20.4,9148,1054,89.67,10.33,4779674.86,226558.18,5006233.04,500623304,20.34,547.25,545.35,273.76,308.25,785.03,25.5,25.44,64.18,64.0,15.59
+parcel,Parcel Logistics,7459,14.92,6747,712,90.45,9.55,3515565.24,170948.91,3686514.15,368651415,14.98,546.39,543.79,274.97,310.5,784.0,25.65,25.88,64.42,64.0,14.87
+bike lite,Passenger Mobility,4884,9.77,4388,496,89.84,10.16,2278660.95,109059.64,2387720.59,238772059,9.7,544.15,540.37,273.4,308.18,775.39,25.65,25.38,63.97,64.0,15.4

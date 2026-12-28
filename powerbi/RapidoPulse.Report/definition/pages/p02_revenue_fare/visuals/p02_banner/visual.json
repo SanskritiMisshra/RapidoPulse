@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p02_banner",
+  "position": {
+    "x": 198,
+    "y": 676,
+    "z": 2500,
+    "width": 1068,
+    "height": 34
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "FINANCIAL GOVERNANCE: Gross Completed Booking Value (INR 24,612,983.05) = Base Charge (95.44%) + Misc Charge (4.56%); Cancelled Fare = INR 0.00. Fares are decoupled from distance (r = -0.0047).",
+                    "textStyle": {
+                      "color": "#374151",
+                      "fontSize": "8.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "vcObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": "#FEFCE8"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

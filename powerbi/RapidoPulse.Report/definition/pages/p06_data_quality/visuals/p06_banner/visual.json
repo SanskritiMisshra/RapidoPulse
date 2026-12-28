@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p06_banner",
+  "position": {
+    "x": 198,
+    "y": 676,
+    "z": 2500,
+    "width": 1068,
+    "height": 34
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "QUALITY GOVERNANCE: Zero rows dropped. All 50,000 rows preserved in analytics.fact_rides with 12 explicit boolean quality flags; PostgreSQL exact decimal arithmetic classifies 2,296 rows strictly < 3 km/h.",
+                    "textStyle": {
+                      "color": "#374151",
+                      "fontSize": "8.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "vcObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": "#FEFCE8"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

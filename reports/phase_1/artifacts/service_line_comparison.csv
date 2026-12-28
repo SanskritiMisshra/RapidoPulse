@@ -1,0 +1,3 @@
+service_line,total_bookings,booking_share_pct,completed_bookings,cancelled_bookings,completion_rate_pct,cancellation_rate_pct,completed_gross_fare_inr,completed_gross_fare_paise,gross_fare_share_pct,avg_completed_fare_inr,median_completed_fare_inr,avg_completed_distance_km,avg_completed_duration_min
+Passenger Mobility,42541,85.08,38217,4324,89.84,10.16,20926468.9,2092646890,85.02,547.57,545.16,25.47,64.36
+Parcel Logistics,7459,14.92,6747,712,90.45,9.55,3686514.15,368651415,14.98,546.39,543.79,25.65,64.42

@@ -1,0 +1,14 @@
+index_name,table_name,index_bytes
+audit.etl_runs_pkey,audit.etl_runs,16384
+audit.idx_audit_etl_runs_started_at,audit.etl_runs,16384
+audit.etl_validation_results_pkey,audit.etl_validation_results,16384
+audit.financial_reconciliation_pkey,audit.financial_reconciliation,16384
+audit.raw_rejected_records_pkey,audit.raw_rejected_records,8192
+raw.rides_source_pkey,raw.rides_source,2547712
+raw.rides_source_source_row_number_key,raw.rides_source,1138688
+staging.idx_staging_rides_base_localities,staging.rides_cleaned,1310720
+staging.idx_staging_rides_date_status,staging.rides_cleaned,385024
+staging.idx_staging_rides_payment_completed,staging.rides_cleaned,1531904
+staging.idx_staging_rides_service_status,staging.rides_cleaned,3112960
+staging.idx_staging_rides_speed_anomaly,staging.rides_cleaned,360448
+staging.rides_cleaned_pkey,staging.rides_cleaned,2547712

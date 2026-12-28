@@ -1,0 +1,117 @@
+{
+  "name": "RapidoPulseBrandLight",
+  "dataColors": [
+    "#FACC15",
+    "#141518",
+    "#EAB308",
+    "#374151",
+    "#10B981",
+    "#EF4444",
+    "#F59E0B",
+    "#6B7280"
+  ],
+  "background": "#F4F5F7",
+  "foreground": "#111827",
+  "foregroundNeutralSecondary": "#6B7280",
+  "backgroundLight": "#FFFFFF",
+  "backgroundNeutral": "#E5E7EB",
+  "tableAccent": "#FACC15",
+  "good": "#10B981",
+  "neutral": "#FACC15",
+  "bad": "#EF4444",
+  "maximum": "#FACC15",
+  "center": "#FDE047",
+  "minimum": "#E5E7EB",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#6B7280"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#111827"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "visualTooltip": [
+          {
+            "type": "ReportPage",
+            "section": "p08_kpi_tooltip"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F7"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

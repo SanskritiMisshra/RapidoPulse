@@ -1,0 +1,61 @@
+table dim_time
+	lineageTag: 22222222-0002-4000-8000-000000000001
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0002-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column hour_24
+		dataType: int64
+		formatString: 00
+		lineageTag: 22222222-0002-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: hour_24
+
+	column minute_of_hour
+		dataType: int64
+		formatString: 00
+		lineageTag: 22222222-0002-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: minute_of_hour
+
+	column minute_of_day
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22222222-0002-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: minute_of_day
+
+	column time_label
+		dataType: string
+		lineageTag: 22222222-0002-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: time_label
+		sortByColumn: minute_of_day
+
+	column hour_bucket
+		dataType: string
+		lineageTag: 22222222-0002-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: hour_bucket
+		sortByColumn: hour_24
+
+	column time_of_day_classification
+		dataType: string
+		lineageTag: 22222222-0002-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: time_of_day_classification
+
+	partition dim_time = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+				analytics_dim_time = Source{[Schema="analytics",Item="dim_time"]}[Data]
+			in
+				analytics_dim_time

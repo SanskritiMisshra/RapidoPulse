@@ -1,0 +1,383 @@
+{
+  "booking_status_distribution": {
+    "Canceled by Customer": 7214,
+    "Canceled by Driver": 12728,
+    "Driver Not Found": 6988,
+    "Success": 44271
+  },
+  "canceled_by_customer_reasons": {
+    "AC is Not working": 1055,
+    "Change of plans": 1469,
+    "Driver asked to cancel": 1851,
+    "Driver is not moving towards pickup location": 2161,
+    "Wrong Address": 678
+  },
+  "canceled_by_driver_reasons": {
+    "Customer related issue": 3752,
+    "Customer was coughing/sick": 2538,
+    "More than permitted people in there": 1989,
+    "Personal & Car related issue": 4449
+  },
+  "column_count": 20,
+  "columns": [
+    {
+      "column_name": "Date",
+      "distinct_non_null": 34852,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "datetime64[us]"
+    },
+    {
+      "column_name": "Time",
+      "distinct_non_null": 1440,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "object"
+    },
+    {
+      "column_name": "Booking_ID",
+      "distinct_non_null": 71201,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Booking_Status",
+      "distinct_non_null": 4,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Customer_ID",
+      "distinct_non_null": 68516,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Vehicle_Type",
+      "distinct_non_null": 7,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Pickup_Location",
+      "distinct_non_null": 50,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Drop_Location",
+      "distinct_non_null": 50,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "V_TAT",
+      "distinct_non_null": 40,
+      "effective_missing_pct": 37.8225,
+      "empty_count": 0,
+      "literal_null_count": 26930,
+      "literal_null_tokens": {
+        "null": 26930
+      },
+      "pandas_dtype": "float64"
+    },
+    {
+      "column_name": "C_TAT",
+      "distinct_non_null": 25,
+      "effective_missing_pct": 37.8225,
+      "empty_count": 0,
+      "literal_null_count": 26930,
+      "literal_null_tokens": {
+        "null": 26930
+      },
+      "pandas_dtype": "float64"
+    },
+    {
+      "column_name": "Canceled_Rides_by_Customer",
+      "distinct_non_null": 5,
+      "effective_missing_pct": 89.8681,
+      "empty_count": 0,
+      "literal_null_count": 63987,
+      "literal_null_tokens": {
+        "null": 63987
+      },
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Canceled_Rides_by_Driver",
+      "distinct_non_null": 4,
+      "effective_missing_pct": 82.1238,
+      "empty_count": 0,
+      "literal_null_count": 58473,
+      "literal_null_tokens": {
+        "null": 58473
+      },
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Incomplete_Rides",
+      "distinct_non_null": 2,
+      "effective_missing_pct": 37.8225,
+      "empty_count": 0,
+      "literal_null_count": 26930,
+      "literal_null_tokens": {
+        "null": 26930
+      },
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Incomplete_Rides_Reason",
+      "distinct_non_null": 3,
+      "effective_missing_pct": 96.229,
+      "empty_count": 0,
+      "literal_null_count": 68516,
+      "literal_null_tokens": {
+        "null": 68516
+      },
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Booking_Value",
+      "distinct_non_null": 2813,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "int64"
+    },
+    {
+      "column_name": "Payment_Method",
+      "distinct_non_null": 4,
+      "effective_missing_pct": 37.8225,
+      "empty_count": 0,
+      "literal_null_count": 26930,
+      "literal_null_tokens": {
+        "null": 26930
+      },
+      "pandas_dtype": "str"
+    },
+    {
+      "column_name": "Ride_Distance",
+      "distinct_non_null": 50,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "int64"
+    },
+    {
+      "column_name": "Driver_Ratings",
+      "distinct_non_null": 21,
+      "effective_missing_pct": 37.8225,
+      "empty_count": 0,
+      "literal_null_count": 26930,
+      "literal_null_tokens": {
+        "null": 26930
+      },
+      "pandas_dtype": "float64"
+    },
+    {
+      "column_name": "Customer_Rating",
+      "distinct_non_null": 21,
+      "effective_missing_pct": 37.8225,
+      "empty_count": 0,
+      "literal_null_count": 26930,
+      "literal_null_tokens": {
+        "null": 26930
+      },
+      "pandas_dtype": "float64"
+    },
+    {
+      "column_name": "Vehicle Images",
+      "distinct_non_null": 0,
+      "effective_missing_pct": 0.0,
+      "empty_count": 0,
+      "literal_null_count": 0,
+      "literal_null_tokens": {},
+      "pandas_dtype": "float64"
+    }
+  ],
+  "date_summary": {
+    "distinct_dates": 31,
+    "earliest": "2024-07-01 00:00:00",
+    "invalid_dates": 0,
+    "latest": "2024-07-31 00:00:00"
+  },
+  "drop_location_distinct": 50,
+  "exact_duplicate_rows": 0,
+  "excel_non_empty_booking_rows_july": 71201,
+  "excel_trailing_blank_rows_july": 31823,
+  "excel_xml_allocated_rows_july": 103024,
+  "file_info": {
+    "bom": null,
+    "column_count": 21,
+    "columns": [
+      "Date",
+      "Time",
+      "Booking_ID",
+      "Booking_Status",
+      "Customer_ID",
+      "Vehicle_Type",
+      "Pickup_Location",
+      "Drop_Location",
+      "V_TAT",
+      "C_TAT",
+      "Canceled_Rides_by_Customer",
+      "Canceled_Rides_by_Driver",
+      "Incomplete_Rides",
+      "Incomplete_Rides_Reason",
+      "Booking_Value",
+      "Payment_Method",
+      "Ride_Distance",
+      "Driver_Ratings",
+      "Customer_Rating",
+      "Vehicle Images",
+      ""
+    ],
+    "delimiter": null,
+    "encoding": null,
+    "file_name": "Sheet_1 (Bookings Data).xlsx",
+    "format": "xlsx",
+    "line_ending": null,
+    "read_errors": [],
+    "relative_path": "Sheet_1 (Bookings Data).xlsx",
+    "row_count": 105022,
+    "sha256": "e9df490fa8d90d83c327babef7010133ad52af8c23444c001d3666ccdea87530",
+    "sheet_names": [
+      "July",
+      "Sheet1",
+      "Sheet2"
+    ],
+    "sheet_profiles": [
+      {
+        "column_count": 21,
+        "columns": [
+          "Date",
+          "Time",
+          "Booking_ID",
+          "Booking_Status",
+          "Customer_ID",
+          "Vehicle_Type",
+          "Pickup_Location",
+          "Drop_Location",
+          "V_TAT",
+          "C_TAT",
+          "Canceled_Rides_by_Customer",
+          "Canceled_Rides_by_Driver",
+          "Incomplete_Rides",
+          "Incomplete_Rides_Reason",
+          "Booking_Value",
+          "Payment_Method",
+          "Ride_Distance",
+          "Driver_Ratings",
+          "Customer_Rating",
+          "Vehicle Images",
+          ""
+        ],
+        "row_count": 103024,
+        "sheet_name": "July"
+      },
+      {
+        "column_count": 9,
+        "columns": [
+          "Date",
+          "",
+          "",
+          "",
+          "Vehicle_Type",
+          "Avg Distance",
+          "",
+          "Booking_Status",
+          ""
+        ],
+        "row_count": 999,
+        "sheet_name": "Sheet1"
+      },
+      {
+        "column_count": 2,
+        "columns": [
+          "",
+          ""
+        ],
+        "row_count": 999,
+        "sheet_name": "Sheet2"
+      }
+    ],
+    "size_bytes": 12302785,
+    "size_mb": 11.7329
+  },
+  "financial_and_distance_diagnostics": {
+    "booking_value_max": 2999.0,
+    "booking_value_min": 100.0,
+    "booking_value_non_null_rows": 71201,
+    "cancelled_or_unsuccessful_with_positive_booking_value": 26930,
+    "completed_booking_value_vs_distance_pearson_r": 0.000299,
+    "ride_distance_max": 49.0,
+    "ride_distance_min": 0.0
+  },
+  "has_coordinates": false,
+  "has_customer_id_column": true,
+  "has_driver_id_column": false,
+  "id_summary": {
+    "Booking_ID": {
+      "avg_rows_per_id": 1.0,
+      "distinct_count": 71201,
+      "duplicate_rows": 0
+    },
+    "Customer_ID": {
+      "avg_rows_per_id": 1.0392,
+      "distinct_count": 68516,
+      "duplicate_rows": 2685
+    }
+  },
+  "incomplete_rides_reasons": {
+    "Customer Demand": 1104,
+    "Other Issue": 500,
+    "Vehicle Breakdown": 1081
+  },
+  "main_data_sheet": "July",
+  "payment_method_distribution": {
+    "Cash": 24166,
+    "Credit Card": 1683,
+    "Debit Card": 448,
+    "UPI": 17974
+  },
+  "pickup_location_distinct": 50,
+  "row_count": 71201,
+  "sheet_names": [
+    "July",
+    "Sheet1",
+    "Sheet2"
+  ],
+  "vehicle_type_distribution": {
+    "Auto": 10178,
+    "Bike": 10193,
+    "Mini": 10017,
+    "Prime Plus": 10174,
+    "Prime SUV": 10108,
+    "Prime Sedan": 10260,
+    "eBike": 10271
+  }
+}

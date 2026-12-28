@@ -1,0 +1,3 @@
+dataset_role,file_name,relative_path,format,size_bytes,size_mb,row_count,column_count,encoding,delimiter,line_ending,sheet_names,sha256,read_errors
+primary,rides_data.csv,rides_data.csv,csv,6998303,6.6741,50000,13,utf-8,"','",CRLF,,3e544687a007a46d0ed9f1d2b2916ecadca99e65088c8c6f4d895e1302e4a777,
+secondary_reference,Sheet_1 (Bookings Data).xlsx,Sheet_1 (Bookings Data).xlsx,xlsx,12302785,11.7329,105022,21,,,,July;Sheet1;Sheet2,e9df490fa8d90d83c327babef7010133ad52af8c23444c001d3666ccdea87530,
