@@ -250,11 +250,11 @@
   "pbip_validation": {
     "is_valid": true,
     "issues": [],
-    "measure_count": 41,
+    "measure_count": 49,
     "relationship_count": 7,
     "table_count": 8,
     "total_page_count": 8,
-    "total_visual_count": 119,
+    "total_visual_count": 131,
     "visible_page_count": 6
   },
   "pbir_build": {
@@ -264,7 +264,7 @@
       "Locality Detail (Drillthrough)",
       "KPI Definitions Tooltip"
     ],
-    "total_visuals": 119,
+    "total_visuals": 131,
     "visible_pages": [
       "Overview",
       "Revenue & Fares",

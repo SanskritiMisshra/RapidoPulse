@@ -35,7 +35,7 @@ def parse_tmdl_model(model_dir: Path = SEMANTIC_MODEL_DIR) -> dict[str, Any]:
                 continue
             if raw_line.startswith("\tcolumn "):
                 current_meas = None
-                cname = stripped[len("column "):].strip().strip("'")
+                cname = stripped[len("column "):].split("=", 1)[0].strip().strip("'")
                 current_col = cname
                 cols[cname] = {"isHidden": False, "dataType": None}
                 last_doc = []
@@ -166,7 +166,7 @@ def validate_pbip_project(powerbi_dir: Path = POWERBI_DIR) -> dict[str, Any]:
     total_visuals = 0
     for pid in pages_meta["pageOrder"]:
         pjson = json.loads((REPORT_DIR / "definition" / "pages" / pid / "page.json").read_text(encoding="utf-8"))
-        is_vis = pjson.get("visibility") == "Visible"
+        is_vis = pjson.get("visibility", "AlwaysVisible") != "HiddenInViewMode"
         if is_vis:
             visible_pages += 1
         boxes: list[tuple[str, int, int, int, int]] = []

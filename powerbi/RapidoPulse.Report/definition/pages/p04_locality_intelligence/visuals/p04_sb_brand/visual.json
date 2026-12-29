@@ -5,8 +5,9 @@
     "x": 0,
     "y": 0,
     "z": 3000,
-    "width": 184,
-    "height": 72
+    "width": 180,
+    "height": 66,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -20,8 +21,9 @@
                   {
                     "value": "rapidoPulse",
                     "textStyle": {
-                      "color": "#FACC15",
-                      "fontSize": "18pt"
+                      "color": "#FFD500",
+                      "fontSize": "18pt",
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -31,7 +33,7 @@
         }
       ]
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "background": [
         {
           "properties": {
@@ -44,12 +46,46 @@
             },
             "color": {
               "solid": {
-                "color": "#141518"
+                "color": "#151515"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

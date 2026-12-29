@@ -36,8 +36,9 @@ table dim_service
 	partition dim_service = m
 		mode: import
 		source =
-			let
-				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
-				analytics_dim_service = Source{[Schema="analytics",Item="dim_service"]}[Data]
-			in
-				analytics_dim_service
+				let
+					Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+					analytics_dim_service = Source{[Schema="analytics",Item="dim_service"]}[Data]
+				in
+					analytics_dim_service
+

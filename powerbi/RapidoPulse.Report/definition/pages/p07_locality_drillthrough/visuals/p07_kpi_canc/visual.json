@@ -4,9 +4,10 @@
   "position": {
     "x": 956,
     "y": 24,
-    "z": 1000,
+    "z": 1004,
     "width": 304,
-    "height": 88
+    "height": 88,
+    "tabOrder": 1004
   },
   "visual": {
     "visualType": "card",
@@ -31,7 +32,42 @@
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -48,10 +84,23 @@
                   "Value": "'Locality Cancellation Rate'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#737373"
+              }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

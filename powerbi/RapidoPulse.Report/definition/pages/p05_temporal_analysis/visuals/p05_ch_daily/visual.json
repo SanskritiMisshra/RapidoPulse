@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p05_ch_daily",
   "position": {
-    "x": 198,
-    "y": 208,
-    "z": 1000,
-    "width": 526,
-    "height": 222
+    "x": 194,
+    "y": 204,
+    "z": 1010,
+    "width": 530,
+    "height": 228,
+    "tabOrder": 1010
   },
   "visual": {
     "visualType": "lineChart",
@@ -48,7 +49,35 @@
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -62,13 +91,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Daily Ride Volume (2024-06-17 to 2024-08-16; Flat Uniform chi2 p=0.866)'"
+                  "Value": "'Daily Ride Trend (61 Continuous Days — Flat Uniform)'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RapidoPulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "60ea5a5e-878e-4f0e-9107-bc70ebf22f57"
+  }
+}

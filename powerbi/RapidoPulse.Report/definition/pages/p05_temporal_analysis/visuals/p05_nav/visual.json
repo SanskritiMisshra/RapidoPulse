@@ -3,10 +3,11 @@
   "name": "p05_nav",
   "position": {
     "x": 0,
-    "y": 72,
+    "y": 66,
     "z": 3000,
-    "width": 184,
-    "height": 420
+    "width": 180,
+    "height": 420,
+    "tabOrder": 3001
   },
   "visual": {
     "visualType": "pageNavigator",
@@ -38,7 +39,7 @@
         }
       ]
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "background": [
         {
           "properties": {
@@ -51,12 +52,46 @@
             },
             "color": {
               "solid": {
-                "color": "#141518"
+                "color": "#151515"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

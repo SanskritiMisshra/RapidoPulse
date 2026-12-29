@@ -3,10 +3,11 @@
   "name": "p05_ch_hourly",
   "position": {
     "x": 734,
-    "y": 208,
-    "z": 1000,
-    "width": 532,
-    "height": 222
+    "y": 204,
+    "z": 1011,
+    "width": 534,
+    "height": 228,
+    "tabOrder": 1011
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -48,7 +49,35 @@
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -62,13 +91,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hourly Ride Distribution (00-23; Statistically Flat chi2 p=0.455)'"
+                  "Value": "'Hourly Ride Distribution (00–23 — No Rush Hour)'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -3,7 +3,8 @@
 **Project**: RapidoPulse — Mobility Intelligence & Operations Analytics Platform  
 **Model Path**: `powerbi/RapidoPulse.SemanticModel/definition/tables/_Measures.tmdl`  
 **Source Database**: PostgreSQL `17.12` (`rapidopulse`, schema `analytics`, role `rapidopulse_bi_ro`)  
-**Total Measures**: `41` (`40` visible consumer measures + `1` hidden integer-paise base measure)  
+**Total Measures**: `49` (`48` visible consumer measures + `1` hidden exact-paise base measure) + `2` calculated columns on `fact_rides` (`fare_band`, hidden `fare_band_sort`)  
+**Engine Verification**: Compiled and evaluated live inside **Microsoft Power BI Desktop `2.161.851.0`** Analysis Services (`msmdsrv.exe`) with **`0` paise variance**  
 **Implicit Measures**: Disabled (`discourageImplicitMeasures` in `model.tmdl`; all fact/dimension columns `summarizeBy: none`)
 
 > **Governance Disclosure**: All monetary measures compute **Gross Completed Booking Value (Assumed INR)** from exact `int64` integer-paise columns (`total_fare_paise`, `base_ride_charge_paise`, `misc_charge_paise`) divided by `100`. Because the underlying MIT-licensed dataset is synthetic and contains zero commission, incentive, or operating cost fields, no platform net-income or take-rate metric is defined.
@@ -100,7 +101,15 @@
 | **Intra-Area (Base Locality) Rides** | `#,##0` | `CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_self_loop_base_locality] = TRUE () )` | Identical derived base Bangalore locality (`340` rows; `0.68%`). | `analytics.vw_data_quality_monitoring` (`DQF-06`) |
 | **Cancelled Rides with Telemetry** | `#,##0` | `CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_cancelled_with_telemetry] = TRUE () )` | Cancelled bookings retaining non-zero distance and duration telemetry (`5,036` rows; `10.07%`). | `analytics.vw_data_quality_monitoring` (`DQF-07`) |
 | **Extreme Fare-per-km Rides** | `#,##0` | `CALCULATE ( COUNTROWS ( fact_rides ), fact_rides[is_fare_per_km_extreme] = TRUE () )` | Completed rides with fare-per-km `> 100` or `< 5 INR/km` (`7,214` rows; `14.43%`). | `analytics.vw_data_quality_monitoring` (`DQF-12`) |
-| **Synthetic Governance Banner** | *(Text)* | `"SYNTHETIC DATASET DISCLOSURE: Bangalore Rapido Ride Services Dataset (MIT License, 50,000 bookings, 2024-06-17 to 2024-08-16). Financial values represent Gross Completed Booking Value (Assumed INR) — NOT Rapido net revenue. Zero fabricated GPS, Cash/Card, driver, or customer data."` | Standardized disclosure string for report banners and dynamic tooltips. | Phase 0–4 Governance Charter |
+| **Synthetic Governance Banner** | *(Text)* | `"RapidoPulse uses a simulated Rapido-style dataset for independent analytical and educational purposes. It does not represent actual Rapido operational data."` | Standardized synthetic-data disclosure string displayed on report banners and tooltips. | Phase 0–4 Governance Charter |
+| **Passenger Mobility Share** | `0.00%` | `DIVIDE ( [Passenger Mobility Rides], [Total Rides] )` | Passenger Mobility share of total bookings (`85.08%`). | `analytics.vw_service_line_performance` |
+| **Parcel Logistics Share** | `0.00%` | `DIVIDE ( [Parcel Logistics Rides], [Total Rides] )` | Parcel Logistics share of total bookings (`14.92%`). | `analytics.vw_service_line_performance` |
+| **Derived Base Localities** | `#,##0` | `DISTINCTCOUNT ( dim_location[derived_base_locality] )` | Distinct derived Bangalore base localities (`152`). | `analytics.dim_location` |
+| **Unique Routes** | `#,##0` | `COUNTROWS ( SUMMARIZE ( fact_rides, fact_rides[pickup_location_key], fact_rides[drop_location_key] ) )` | Distinct raw origin-destination locality pairs (`49,993`). | `analytics.fact_rides` |
+| **Duplicate-Generator Localities** | `#,##0` | `CALCULATE ( DISTINCTCOUNT ( dim_location[derived_base_locality] ), dim_location[is_duplicate_generator_base_locality] = TRUE () )` | Distinct base localities carrying the ~2x synthetic generator artifact (`7`). | `analytics.dim_location` |
+| **Avg Weekday Rides per Day** | `#,##0.00` | `DIVIDE ( CALCULATE ( [Total Rides], dim_date[is_weekend] = FALSE () ), CALCULATE ( [Active Calendar Days], dim_date[is_weekend] = FALSE () ) )` | Normalized average bookings per weekday (`819.47` across `45` weekdays). | `analytics.dim_date` + `analytics.fact_rides` |
+| **Avg Weekend Rides per Day** | `#,##0.00` | `DIVIDE ( CALCULATE ( [Total Rides], dim_date[is_weekend] = TRUE () ), CALCULATE ( [Active Calendar Days], dim_date[is_weekend] = TRUE () ) )` | Normalized average bookings per weekend day (`820.25` across `16` weekend days). | `analytics.dim_date` + `analytics.fact_rides` |
+| **Duplicate Ride IDs** | `#,##0` | `COUNTROWS ( fact_rides ) - DISTINCTCOUNT ( fact_rides[ride_id] )` | Duplicate `ride_id` audit control (`0`). | `analytics.fact_rides` |
 
 ---
 

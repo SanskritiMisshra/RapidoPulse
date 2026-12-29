@@ -2,14 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p05_ch_dow",
   "position": {
-    "x": 198,
-    "y": 440,
-    "z": 1000,
-    "width": 526,
-    "height": 226
+    "x": 194,
+    "y": 442,
+    "z": 1012,
+    "width": 290,
+    "height": 228,
+    "tabOrder": 1012
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -39,16 +40,57 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Rides per Active Day"
+                  "Property": "Total Rides"
                 }
               },
-              "queryRef": "_Measures.Avg Rides per Active Day"
+              "queryRef": "_Measures.Total Rides"
             }
           ]
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -62,13 +104,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Normalized Weekday vs Weekend Avg Rides / Day (9-WD vs 8-WE Corrected)'"
+                  "Value": "'Day-of-Week Distribution (Raw Bookings)'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

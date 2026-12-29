@@ -6,7 +6,8 @@
     "y": 172,
     "z": 2500,
     "width": 336,
-    "height": 36
+    "height": 38,
+    "tabOrder": 2500
   },
   "visual": {
     "visualType": "textbox",
@@ -18,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gross Completed Booking Value (Assumed INR) — Synthetic Dataset.",
+                    "value": "Gross Completed Booking Value (Assumed INR) — Simulated dataset, not actual Rapido data.",
                     "textStyle": {
-                      "color": "#374151",
-                      "fontSize": "8.5pt"
+                      "color": "#202124",
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -31,7 +32,7 @@
         }
       ]
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "background": [
         {
           "properties": {
@@ -44,12 +45,46 @@
             },
             "color": {
               "solid": {
-                "color": "#FEFCE8"
+                "color": "#FFFBEB"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

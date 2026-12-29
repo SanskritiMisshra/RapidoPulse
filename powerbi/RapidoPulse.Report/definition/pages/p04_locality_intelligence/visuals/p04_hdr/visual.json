@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p04_hdr",
   "position": {
-    "x": 198,
-    "y": 12,
+    "x": 194,
+    "y": 6,
     "z": 2600,
-    "width": 780,
-    "height": 48
+    "width": 760,
+    "height": 52,
+    "tabOrder": 2600
   },
   "visual": {
     "visualType": "textbox",
@@ -18,10 +19,22 @@
               {
                 "textRuns": [
                   {
-                    "value": "Locality Intelligence — Analyze pickup and drop demand across key localities (text-based, no GPS).",
+                    "value": "Locality Intelligence",
                     "textStyle": {
-                      "color": "#111827",
-                      "fontSize": "13pt"
+                      "color": "#202124",
+                      "fontSize": "12pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Text-based pickup and drop locality patterns (zero GPS coordinates).",
+                    "textStyle": {
+                      "color": "#737373",
+                      "fontSize": "8.5pt"
                     }
                   }
                 ]
@@ -31,7 +44,7 @@
         }
       ]
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "background": [
         {
           "properties": {
@@ -44,12 +57,46 @@
             },
             "color": {
               "solid": {
-                "color": "#F4F5F7"
+                "color": "#F5F6F8"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -40,6 +40,8 @@ pgdata/
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
 **/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+**/.pbi/unappliedChanges.json
 **/.pbi/cache.abf
 *.abf
 

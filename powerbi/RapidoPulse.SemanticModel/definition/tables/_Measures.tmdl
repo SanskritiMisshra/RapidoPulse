@@ -38,39 +38,39 @@ table _Measures
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000001
 
-	/// Gross Completed Booking Value in Assumed INR (INR 24,612,983.05 overall) computed from exact integer paise. Excludes cancelled bookings. NEVER call Rapido net revenue. Validation: analytics.vw_executive_ride_summary.gross_completed_booking_value_inr.
+	/// Gross Completed Booking Value in Assumed INR (INR 24,612,983.05 overall) computed from exact integer paise. Excludes cancelled bookings. Validation: analytics.vw_executive_ride_summary.gross_completed_booking_value_inr.
 	measure 'Gross Completed Booking Value' = DIVIDE ( [Gross Completed Booking Value (Paise)], 100 )
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000002
 
 	/// Total recorded customer fare across all booking rows in Assumed INR (INR 24,612,983.05; equals Completed Gross Booking Value because cancelled fare = INR 0.00). Validation: analytics.vw_executive_ride_summary.total_recorded_fare_inr.
 	measure 'Total Recorded Fare' = DIVIDE ( SUM ( fact_rides[total_fare_paise] ), 100 )
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000003
 
 	/// Completed-ride base ride charge in Assumed INR (INR 23,490,488.78; 95.44% of gross completed value). Validation: analytics.vw_executive_ride_summary.completed_base_ride_charge_inr.
 	measure 'Base Ride Charge' = DIVIDE ( CALCULATE ( SUM ( fact_rides[base_ride_charge_paise] ), fact_rides[is_completed] = TRUE () ), 100 )
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000004
 
 	/// Completed-ride miscellaneous surcharges in Assumed INR (INR 1,122,494.27; 4.56% of gross completed value). Validation: analytics.vw_executive_ride_summary.completed_misc_charge_inr.
 	measure 'Miscellaneous Charge' = DIVIDE ( CALCULATE ( SUM ( fact_rides[misc_charge_paise] ), fact_rides[is_completed] = TRUE () ), 100 )
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000005
 
 	/// Recorded fare on cancelled bookings (verified INR 0.00). Validation: analytics.vw_executive_ride_summary.cancelled_recorded_fare_paise.
 	measure 'Cancelled Recorded Fare' = COALESCE ( DIVIDE ( CALCULATE ( SUM ( fact_rides[total_fare_paise] ), fact_rides[is_cancelled] = TRUE () ), 100 ), 0 )
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000006
 
 	/// Average gross fare per completed booking (INR 547.39 overall). Denominator strictly excludes cancelled rides. Validation: analytics.vw_executive_ride_summary.avg_completed_fare_inr.
 	measure 'Average Completed Fare' = DIVIDE ( [Gross Completed Booking Value], [Completed Rides] )
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		displayFolder: 02 Financial (Gross Booking Value)
 		lineageTag: 33333333-0002-4000-8000-000000000007
 
@@ -243,9 +243,57 @@ table _Measures
 		lineageTag: 33333333-0006-4000-8000-000000000009
 
 	/// Mandatory synthetic-data disclosure text displayed on dashboard banners and tooltips.
-	measure 'Synthetic Governance Banner' = "SYNTHETIC DATASET DISCLOSURE: Bangalore Rapido Ride Services Dataset (MIT License, 50,000 bookings, 2024-06-17 to 2024-08-16). Financial values represent Gross Completed Booking Value (Assumed INR) — NOT Rapido net revenue. Zero fabricated GPS, Cash/Card, driver, or customer data."
+	measure 'Synthetic Governance Banner' = "RapidoPulse uses a simulated Rapido-style dataset for independent analytical and educational purposes. It does not represent actual Rapido operational data."
 		displayFolder: 06 Data Quality & Governance
 		lineageTag: 33333333-0006-4000-8000-000000000010
+
+	/// Passenger Mobility share of total bookings (85.08% overall). Validation: analytics.vw_service_line_performance.
+	measure 'Passenger Mobility Share' = DIVIDE ( [Passenger Mobility Rides], [Total Rides] )
+		formatString: 0.00%
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000010
+
+	/// Parcel Logistics share of total bookings (14.92% overall). Validation: analytics.vw_service_line_performance.
+	measure 'Parcel Logistics Share' = DIVIDE ( [Parcel Logistics Rides], [Total Rides] )
+		formatString: 0.00%
+		displayFolder: 03 Service Performance
+		lineageTag: 33333333-0003-4000-8000-000000000011
+
+	/// Distinct derived Bangalore base localities in dim_location (152 overall).
+	measure 'Derived Base Localities' = DISTINCTCOUNT ( dim_location[derived_base_locality] )
+		formatString: #,##0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000006
+
+	/// Distinct origin-destination raw locality pairs across fact_rides (49,993 overall).
+	measure 'Unique Routes' = COUNTROWS ( SUMMARIZE ( fact_rides, fact_rides[pickup_location_key], fact_rides[drop_location_key] ) )
+		formatString: #,##0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000007
+
+	/// Distinct derived base localities flagged as synthetic duplicate-generator artifacts (7 overall).
+	measure 'Duplicate-Generator Localities' = CALCULATE ( DISTINCTCOUNT ( dim_location[derived_base_locality] ), dim_location[is_duplicate_generator_base_locality] = TRUE () )
+		formatString: #,##0
+		displayFolder: 04 Locality Intelligence
+		lineageTag: 33333333-0004-4000-8000-000000000008
+
+	/// Normalized average bookings per active weekday (819.47 across 45 weekdays).
+	measure 'Avg Weekday Rides per Day' = DIVIDE ( CALCULATE ( [Total Rides], dim_date[is_weekend] = FALSE () ), CALCULATE ( [Active Calendar Days], dim_date[is_weekend] = FALSE () ) )
+		formatString: #,##0.00
+		displayFolder: 05 Temporal Analysis
+		lineageTag: 33333333-0005-4000-8000-000000000004
+
+	/// Normalized average bookings per active weekend day (820.25 across 16 weekend days).
+	measure 'Avg Weekend Rides per Day' = DIVIDE ( CALCULATE ( [Total Rides], dim_date[is_weekend] = TRUE () ), CALCULATE ( [Active Calendar Days], dim_date[is_weekend] = TRUE () ) )
+		formatString: #,##0.00
+		displayFolder: 05 Temporal Analysis
+		lineageTag: 33333333-0005-4000-8000-000000000005
+
+	/// Duplicate ride_id count in fact_rides (verified 0).
+	measure 'Duplicate Ride IDs' = COUNTROWS ( fact_rides ) - DISTINCTCOUNT ( fact_rides[ride_id] )
+		formatString: #,##0
+		displayFolder: 06 Data Quality & Governance
+		lineageTag: 33333333-0006-4000-8000-000000000011
 
 	column _placeholder
 		dataType: int64
@@ -257,7 +305,8 @@ table _Measures
 	partition _Measures = m
 		mode: import
 		source =
-			let
-				Source = Table.FromRows({{1}}, type table [_placeholder = Int64.Type])
-			in
-				Source
+				let
+					Source = Table.FromRows({{1}}, type table [_placeholder = Int64.Type])
+				in
+					Source
+

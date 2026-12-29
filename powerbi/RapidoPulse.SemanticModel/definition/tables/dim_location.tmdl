@@ -48,8 +48,9 @@ table dim_location
 	partition dim_location = m
 		mode: import
 		source =
-			let
-				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
-				analytics_dim_location = Source{[Schema="analytics",Item="dim_location"]}[Data]
-			in
-				analytics_dim_location
+				let
+					Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+					analytics_dim_location = Source{[Schema="analytics",Item="dim_location"]}[Data]
+				in
+					analytics_dim_location
+

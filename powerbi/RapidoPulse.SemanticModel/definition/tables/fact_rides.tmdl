@@ -65,11 +65,13 @@ table fact_rides
 		sourceColumn: drop_location_key
 
 	column distance_km
-		dataType: decimal
+		dataType: double
 		formatString: #,##0.00
 		lineageTag: 22222222-0007-4000-8000-000000000018
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: distance_km
+
+		annotation SummarizationSetBy = Automatic
 
 	column duration_min
 		dataType: int64
@@ -79,11 +81,13 @@ table fact_rides
 		sourceColumn: duration_min
 
 	column implied_speed_kmh
-		dataType: decimal
+		dataType: double
 		formatString: #,##0.00
 		lineageTag: 22222222-0007-4000-8000-000000000020
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: implied_speed_kmh
+
+		annotation SummarizationSetBy = Automatic
 
 	column fare_per_km_inr
 		dataType: decimal
@@ -95,7 +99,7 @@ table fact_rides
 	column base_ride_charge_inr
 		dataType: decimal
 		isHidden
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		lineageTag: 22222222-0007-4000-8000-000000000022
 		summarizeBy: none
 		sourceColumn: base_ride_charge_inr
@@ -103,7 +107,7 @@ table fact_rides
 	column misc_charge_inr
 		dataType: decimal
 		isHidden
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		lineageTag: 22222222-0007-4000-8000-000000000023
 		summarizeBy: none
 		sourceColumn: misc_charge_inr
@@ -111,7 +115,7 @@ table fact_rides
 	column total_recorded_fare_inr
 		dataType: decimal
 		isHidden
-		formatString: "INR "#,##0.00
+		formatString: "₹"#,##0.00
 		lineageTag: 22222222-0007-4000-8000-000000000024
 		summarizeBy: none
 		sourceColumn: total_recorded_fare_inr
@@ -230,27 +234,49 @@ table fact_rides
 		summarizeBy: none
 		sourceColumn: is_fare_per_km_extreme
 
+	column fare_band_sort = IF ( NOT fact_rides[is_completed], BLANK (), IF ( fact_rides[total_fare_paise] <= 20000, 1, IF ( fact_rides[total_fare_paise] <= 40000, 2, IF ( fact_rides[total_fare_paise] <= 60000, 3, IF ( fact_rides[total_fare_paise] <= 80000, 4, 5 ) ) ) ) )
+		dataType: int64
+		isHidden
+		lineageTag: 22222222-0007-4000-8000-000000000043
+		summarizeBy: none
+
+	column fare_band = IF ( NOT fact_rides[is_completed], BLANK (), IF ( fact_rides[total_fare_paise] <= 20000, "₹50–200", IF ( fact_rides[total_fare_paise] <= 40000, "₹200–400", IF ( fact_rides[total_fare_paise] <= 60000, "₹400–600", IF ( fact_rides[total_fare_paise] <= 80000, "₹600–800", "₹800–1,050" ) ) ) ) )
+		dataType: string
+		lineageTag: 22222222-0007-4000-8000-000000000044
+		summarizeBy: none
+		sortByColumn: fare_band_sort
+
 	partition fact_rides = m
 		mode: import
 		source =
-			let
-				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
-				analytics_fact_rides = Source{[Schema="analytics",Item="fact_rides"]}[Data],
-				SelectedColumns = Table.SelectColumns(
-					analytics_fact_rides,
-					{
-						"ride_id", "date_key", "time_key", "service_key", "status_key",
-						"payment_method_key", "pickup_location_key", "drop_location_key",
-						"distance_km", "duration_min", "implied_speed_kmh", "fare_per_km_inr",
-						"base_ride_charge_inr", "misc_charge_inr", "total_recorded_fare_inr",
-						"base_ride_charge_paise", "misc_charge_paise", "total_fare_paise",
-						"is_completed", "is_cancelled", "is_parcel_service",
-						"is_speed_implausible", "is_speed_gt_60_kmh", "is_speed_extreme_gt_100_kmh",
-						"is_speed_low_lt_3_kmh", "is_self_loop_raw", "is_self_loop_base_locality",
-						"is_cancelled_with_telemetry", "is_payment_literal_nan",
-						"has_total_fare_float_drift", "is_synthetic_suffix_source",
-						"is_synthetic_suffix_destination", "is_fare_per_km_extreme"
-					}
-				)
-			in
-				SelectedColumns
+				let
+					Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+					analytics_fact_rides = Source{[Schema="analytics",Item="fact_rides"]}[Data],
+					SelectedColumns = Table.SelectColumns(
+						analytics_fact_rides,
+						{
+							"ride_id", "date_key", "time_key", "service_key", "status_key",
+							"payment_method_key", "pickup_location_key", "drop_location_key",
+							"distance_km", "duration_min", "implied_speed_kmh", "fare_per_km_inr",
+							"base_ride_charge_inr", "misc_charge_inr", "total_recorded_fare_inr",
+							"base_ride_charge_paise", "misc_charge_paise", "total_fare_paise",
+							"is_completed", "is_cancelled", "is_parcel_service",
+							"is_speed_implausible", "is_speed_gt_60_kmh", "is_speed_extreme_gt_100_kmh",
+							"is_speed_low_lt_3_kmh", "is_self_loop_raw", "is_self_loop_base_locality",
+							"is_cancelled_with_telemetry", "is_payment_literal_nan",
+							"has_total_fare_float_drift", "is_synthetic_suffix_source",
+							"is_synthetic_suffix_destination", "is_fare_per_km_extreme"
+						}
+					),
+					TypedMoney = Table.TransformColumnTypes(
+						SelectedColumns,
+						{
+							{"base_ride_charge_inr", Currency.Type},
+							{"misc_charge_inr", Currency.Type},
+							{"total_recorded_fare_inr", Currency.Type},
+							{"fare_per_km_inr", Currency.Type}
+						}
+					)
+				in
+					TypedMoney
+

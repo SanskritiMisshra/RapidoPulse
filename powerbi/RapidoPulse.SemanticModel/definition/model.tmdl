@@ -11,6 +11,8 @@ annotation PBI_QueryOrder = ["PgHost","PgPort","PgDatabase","dim_date","dim_time
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table dim_date
 ref table dim_time
 ref table dim_service
@@ -21,3 +23,4 @@ ref table fact_rides
 ref table _Measures
 
 ref cultureInfo en-US
+

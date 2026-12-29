@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p02_sl_date",
   "position": {
-    "x": 988,
-    "y": 12,
-    "z": 2000,
-    "width": 278,
-    "height": 48
+    "x": 964,
+    "y": 8,
+    "z": 2601,
+    "width": 304,
+    "height": 48,
+    "tabOrder": 2601
   },
   "visual": {
     "visualType": "slicer",
@@ -36,7 +37,35 @@
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -50,13 +79,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Date Window'"
+                  "Value": "'Date Range'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#737373"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

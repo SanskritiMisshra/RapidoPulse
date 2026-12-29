@@ -6,6 +6,24 @@
   "height": 720,
   "width": 1280,
   "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "flt_base_locality",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_location"
+              }
+            },
+            "Property": "derived_base_locality"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  },
   "pageBinding": {
     "name": "drillthrough_locality",
     "type": "Drillthrough",

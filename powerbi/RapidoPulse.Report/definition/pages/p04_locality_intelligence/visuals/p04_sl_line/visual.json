@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p04_sl_line",
   "position": {
-    "x": 738,
-    "y": 66,
-    "z": 2000,
+    "x": 734,
+    "y": 64,
+    "z": 2604,
     "width": 260,
-    "height": 42
+    "height": 46,
+    "tabOrder": 2604
   },
   "visual": {
     "visualType": "slicer",
@@ -36,7 +37,35 @@
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -53,10 +82,23 @@
                   "Value": "'Service Line'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#737373"
+              }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

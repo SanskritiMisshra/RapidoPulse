@@ -4,9 +4,10 @@
   "position": {
     "x": 20,
     "y": 130,
-    "z": 1000,
+    "z": 1005,
     "width": 1240,
-    "height": 530
+    "height": 530,
+    "tabOrder": 1005
   },
   "visual": {
     "visualType": "tableEx",
@@ -109,7 +110,7 @@
         }
       }
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -126,10 +127,23 @@
                   "Value": "'Raw Synthetic Locality Strings & Suffix Breakdown for Selected Base Locality'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
+              }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

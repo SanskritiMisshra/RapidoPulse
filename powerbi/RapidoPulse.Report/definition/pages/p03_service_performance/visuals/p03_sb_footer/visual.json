@@ -3,10 +3,11 @@
   "name": "p03_sb_footer",
   "position": {
     "x": 0,
-    "y": 492,
-    "z": 3000,
-    "width": 184,
-    "height": 228
+    "y": 486,
+    "z": 3002,
+    "width": 180,
+    "height": 234,
+    "tabOrder": 3002
   },
   "visual": {
     "visualType": "textbox",
@@ -18,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mobility Intelligence · Bangalore",
+                    "value": "Mobility Intelligence\nBangalore Operations\nPostgreSQL · analytics\nRole: rapidopulse_bi_ro",
                     "textStyle": {
-                      "color": "#9CA3AF",
-                      "fontSize": "9pt"
+                      "color": "#A3A3A3",
+                      "fontSize": "8.5pt"
                     }
                   }
                 ]
@@ -31,7 +32,7 @@
         }
       ]
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "background": [
         {
           "properties": {
@@ -44,12 +45,46 @@
             },
             "color": {
               "solid": {
-                "color": "#141518"
+                "color": "#151515"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

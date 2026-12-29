@@ -54,8 +54,9 @@ table dim_time
 	partition dim_time = m
 		mode: import
 		source =
-			let
-				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
-				analytics_dim_time = Source{[Schema="analytics",Item="dim_time"]}[Data]
-			in
-				analytics_dim_time
+				let
+					Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+					analytics_dim_time = Source{[Schema="analytics",Item="dim_time"]}[Data]
+				in
+					analytics_dim_time
+

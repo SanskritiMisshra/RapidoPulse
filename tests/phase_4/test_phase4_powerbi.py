@@ -41,6 +41,19 @@ def test_all_six_dashboard_screenshots_and_artifacts_exist() -> None:
         assert p.exists(), f"Missing dashboard screenshot: {p}"
         assert p.stat().st_size > 20_000, f"Screenshot appears unexpectedly tiny: {p}"
 
+    native_pngs = [
+        "01_executive_overview_native.png",
+        "02_revenue_fare_analysis_native.png",
+        "03_service_performance_native.png",
+        "04_locality_intelligence_native.png",
+        "05_temporal_analysis_native.png",
+        "06_data_quality_monitoring_native.png",
+    ]
+    for fname in native_pngs:
+        np = SCREENSHOTS_PHASE4_DIR / "native" / fname
+        assert np.exists(), f"Missing native Power BI Desktop screenshot: {np}"
+        assert np.stat().st_size > 50_000, f"Native screenshot appears unexpectedly tiny: {np}"
+
     assert (ARTIFACTS_PHASE4_DIR / "phase4_powerbi_audit.json").exists()
     assert (ARTIFACTS_PHASE4_DIR / "dax_postgres_reconciliation.csv").exists()
     assert (ARTIFACTS_PHASE4_DIR / "dax_measure_catalog.csv").exists()

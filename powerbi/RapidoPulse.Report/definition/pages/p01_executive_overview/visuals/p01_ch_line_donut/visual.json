@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p01_ch_line_donut",
   "position": {
-    "x": 198,
-    "y": 208,
-    "z": 1000,
-    "width": 344,
-    "height": 458
+    "x": 1006,
+    "y": 204,
+    "z": 1012,
+    "width": 262,
+    "height": 228,
+    "tabOrder": 1012
   },
   "visual": {
     "visualType": "donutChart",
@@ -39,16 +40,45 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Gross Completed Booking Value"
+                  "Property": "Total Rides"
                 }
               },
-              "queryRef": "_Measures.Gross Completed Booking Value"
+              "queryRef": "_Measures.Total Rides"
             }
           ]
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -62,13 +92,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Passenger vs Parcel Gross Booking Value (Assumed INR)'"
+                  "Value": "'Passenger vs Parcel Split'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

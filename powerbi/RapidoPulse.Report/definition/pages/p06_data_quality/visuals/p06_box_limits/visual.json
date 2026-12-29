@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "p06_box_limits",
+  "position": {
+    "x": 734,
+    "y": 442,
+    "z": 1016,
+    "width": 534,
+    "height": 228,
+    "tabOrder": 1016
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "SYNTHETIC DATASET LIMITATIONS\n• RapidoPulse uses a simulated Rapido-style dataset for independent analytical and educational purposes. It does not represent actual Rapido operational data.\n• Zero driver or customer identifiers (ratings & LTV unsupported).\n• Zero GPS coordinates (no geographic maps or heatmaps).\n• Gross customer fare only (Cash & Card rails absent; fare-distance r = -0.0047).\n• All 50,000 rows retained non-destructively across 12 quality flags (2,296 exact < 3 km/h).",
+                    "textStyle": {
+                      "color": "#202124",
+                      "fontSize": "9.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": "#FFFBEB"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

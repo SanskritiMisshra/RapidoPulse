@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p04_kpi_dup",
   "position": {
-    "x": 738,
-    "y": 116,
-    "z": 1000,
-    "width": 260,
-    "height": 82
+    "x": 916,
+    "y": 118,
+    "z": 1003,
+    "width": 352,
+    "height": 76,
+    "tabOrder": 1003
   },
   "visual": {
     "visualType": "card",
@@ -22,16 +23,51 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Duplicate-Generator Locality Pickups"
+                  "Property": "Duplicate-Generator Localities"
                 }
               },
-              "queryRef": "_Measures.Duplicate-Generator Locality Pickups"
+              "queryRef": "_Measures.Duplicate-Generator Localities"
             }
           ]
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -45,13 +81,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top-7 Duplicate-Generator Pickups'"
+                  "Value": "'Duplicate-Generator Localities'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#737373"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

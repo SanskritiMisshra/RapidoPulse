@@ -12,7 +12,7 @@
 All Power Query partitions reference three shared Power Query parameters defined in `powerbi/RapidoPulse.SemanticModel/definition/expressions.tmdl`. **Zero passwords or credentials exist anywhere in the PBIP repository.**
 
 ```powerquery
-expression PgHost = "127.0.0.1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression PgHost = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 expression PgPort = "5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 expression PgDatabase = "rapidopulse" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 ```
@@ -75,10 +75,23 @@ let
             "has_total_fare_float_drift", "is_synthetic_suffix_source",
             "is_synthetic_suffix_destination", "is_fare_per_km_extreme"
         }
+    ),
+    TypedMoney = Table.TransformColumnTypes(
+        SelectedColumns,
+        {
+            {"base_ride_charge_inr", Currency.Type},
+            {"misc_charge_inr", Currency.Type},
+            {"total_recorded_fare_inr", Currency.Type},
+            {"fare_per_km_inr", Currency.Type}
+        }
     )
 in
-    SelectedColumns
+    TypedMoney
 ```
+
+### Storage & Refresh Behavior
+- **Mode**: **Import Mode** (`mode: import` across all `8` tables), chosen for sub-second interactive slicing across `50,000` rows.
+- **Refresh Policy**: Manual / scheduled refresh pulls updated rows from PostgreSQL `analytics` into the VertiPaq cache. Import mode is **not** real-time DirectQuery.
 
 ---
 

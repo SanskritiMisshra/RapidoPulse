@@ -30,8 +30,9 @@ table dim_payment_method
 	partition dim_payment_method = m
 		mode: import
 		source =
-			let
-				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
-				analytics_dim_payment_method = Source{[Schema="analytics",Item="dim_payment_method"]}[Data]
-			in
-				analytics_dim_payment_method
+				let
+					Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+					analytics_dim_payment_method = Source{[Schema="analytics",Item="dim_payment_method"]}[Data]
+				in
+					analytics_dim_payment_method
+

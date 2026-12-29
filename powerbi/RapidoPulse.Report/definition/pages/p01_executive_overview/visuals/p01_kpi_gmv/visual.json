@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p01_kpi_gmv",
   "position": {
-    "x": 963,
-    "y": 116,
-    "z": 1000,
-    "width": 152,
-    "height": 82
+    "x": 1026,
+    "y": 118,
+    "z": 1006,
+    "width": 242,
+    "height": 76,
+    "tabOrder": 1006
   },
   "visual": {
     "visualType": "card",
@@ -31,7 +32,42 @@
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -45,13 +81,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross Completed Value'"
+                  "Value": "'Gross Booking Value (Assumed INR)'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#737373"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

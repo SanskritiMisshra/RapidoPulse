@@ -36,8 +36,9 @@ table dim_ride_status
 	partition dim_ride_status = m
 		mode: import
 		source =
-			let
-				Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
-				analytics_dim_ride_status = Source{[Schema="analytics",Item="dim_ride_status"]}[Data]
-			in
-				analytics_dim_ride_status
+				let
+					Source = PostgreSQL.Database(PgHost & ":" & PgPort, PgDatabase),
+					analytics_dim_ride_status = Source{[Schema="analytics",Item="dim_ride_status"]}[Data]
+				in
+					analytics_dim_ride_status
+

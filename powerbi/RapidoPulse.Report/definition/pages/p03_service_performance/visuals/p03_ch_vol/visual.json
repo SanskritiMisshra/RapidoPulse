@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p03_ch_vol",
   "position": {
-    "x": 198,
-    "y": 208,
-    "z": 1000,
-    "width": 526,
-    "height": 222
+    "x": 194,
+    "y": 204,
+    "z": 1010,
+    "width": 262,
+    "height": 228,
+    "tabOrder": 1010
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -39,29 +40,57 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Completed Rides"
+                  "Property": "Total Rides"
                 }
               },
-              "queryRef": "_Measures.Completed Rides"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Cancelled Rides"
-                }
-              },
-              "queryRef": "_Measures.Cancelled Rides"
+              "queryRef": "_Measures.Total Rides"
             }
           ]
         }
       }
     },
-    "vcObjects": {
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -75,13 +104,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Service-Category Booking Volume (Completed vs Cancelled)'"
+                  "Value": "'Booking Volume by Service'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

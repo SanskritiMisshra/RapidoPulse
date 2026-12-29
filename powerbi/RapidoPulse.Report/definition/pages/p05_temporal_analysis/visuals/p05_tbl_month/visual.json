@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p05_tbl_month",
   "position": {
-    "x": 734,
-    "y": 440,
-    "z": 1000,
-    "width": 532,
-    "height": 226
+    "x": 774,
+    "y": 442,
+    "z": 1014,
+    "width": 494,
+    "height": 228,
+    "tabOrder": 1014
   },
   "visual": {
     "visualType": "tableEx",
@@ -78,38 +79,12 @@
                 }
               },
               "queryRef": "_Measures.Avg Rides per Active Day"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Gross Completed Booking Value"
-                }
-              },
-              "queryRef": "_Measures.Gross Completed Booking Value"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg Gross Booking Value per Active Day"
-                }
-              },
-              "queryRef": "_Measures.Avg Gross Booking Value per Active Day"
             }
           ]
         }
       }
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "title": [
         {
           "properties": {
@@ -123,13 +98,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Comparison with Explicit Complete vs Partial Month Labels'"
+                  "Value": "'Monthly Coverage (Jun 14d, Jul 31d, Aug 16d)'"
                 }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#202124"
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

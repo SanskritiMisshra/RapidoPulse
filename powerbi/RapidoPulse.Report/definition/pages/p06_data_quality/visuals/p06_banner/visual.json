@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
   "name": "p06_banner",
   "position": {
-    "x": 198,
-    "y": 676,
+    "x": 194,
+    "y": 678,
     "z": 2500,
-    "width": 1068,
-    "height": 34
+    "width": 1074,
+    "height": 34,
+    "tabOrder": 2500
   },
   "visual": {
     "visualType": "textbox",
@@ -18,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "QUALITY GOVERNANCE: Zero rows dropped. All 50,000 rows preserved in analytics.fact_rides with 12 explicit boolean quality flags; PostgreSQL exact decimal arithmetic classifies 2,296 rows strictly < 3 km/h.",
+                    "value": "RapidoPulse uses a simulated Rapido-style dataset for independent analytical and educational purposes. It does not represent actual Rapido operational data.",
                     "textStyle": {
-                      "color": "#374151",
-                      "fontSize": "8.5pt"
+                      "color": "#202124",
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -31,7 +32,7 @@
         }
       ]
     },
-    "vcObjects": {
+    "visualContainerObjects": {
       "background": [
         {
           "properties": {
@@ -44,12 +45,46 @@
             },
             "color": {
               "solid": {
-                "color": "#FEFCE8"
+                "color": "#FFFBEB"
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
